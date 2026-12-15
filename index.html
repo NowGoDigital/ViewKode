@@ -1,1 +1,1294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4C7C74">
+<title>LUMESKA — Klinik Kecantikan Estetika</title>
+<meta name="description" content="Klinik kecantikan estetika dengan dokter & terapis bersertifikat. Alat steril sekali pakai, konsultasi kulit sebelum treatment, jadwal pasti tanpa antre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --bg:#FAF9F6; --card:#FFFFFF;
+  --teal:#4C7C74; --teal-d:#3A615B; --teal-t:#E6EFEC; --teal-x:#F1F6F4;
+  --blush:#E8B9A3; --blush-d:#C08A6F; --blush-t:#F9ECE5;
+  --ink:#2B2B2B; --ink-2:#70706B; --line:#E5E1D8; --line-soft:#EFECE4;
+  --wa:#1E7A5A;
+  --disp:'Manrope',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+  --r:18px; --r-s:12px;
+  --shadow:0 22px 44px -24px rgba(43,43,43,.18);
+  --shadow-s:0 10px 24px -14px rgba(43,43,43,.14);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit}
+input,select,textarea{font-family:inherit}
+::selection{background:var(--teal);color:#fff}
+.wrap{max-width:1160px;margin:0 auto;padding:0 1.25rem}
+.sec{padding:5.2rem 0}
+h1,h2,h3,h4{font-family:var(--disp);line-height:1.18;letter-spacing:-.015em}
+.eyebrow{display:inline-flex;align-items:center;gap:.55rem;font:600 .7rem var(--disp);letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
+.eyebrow::before{content:"";width:22px;height:1.5px;background:var(--blush)}
+.sec-head{max-width:620px;margin-bottom:2.6rem}
+.sec-head h2{font-size:clamp(1.8rem,3.6vw,2.5rem);margin:.55rem 0 .6rem;font-weight:800}
+.sec-head p{color:var(--ink-2)}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.sec-head.center .eyebrow{justify-content:center}
+.sec-head.center .eyebrow::before{display:none}
+.tiny{font-size:.78rem;color:var(--ink-2)}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.7rem 1.2rem;z-index:200}
+.skip:focus{left:8px;top:8px}
 
+.noise{position:fixed;inset:0;z-index:88;pointer-events:none;opacity:.035;mix-blend-mode:multiply;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--teal);z-index:96}
+
+/* ============ MOTION ============ */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.split .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.1em;margin-bottom:-.1em}
+.split .wi{display:inline-block;transform:translateY(115%);transition:transform .85s var(--ease)}
+.split.in .wi{transform:none}
+@keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.1) translate(-1.4%,1%)}}
+.kenburns{overflow:hidden}
+.kenburns img{width:100%;height:100%;object-fit:cover;animation:kenburns 18s ease-in-out infinite alternate}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pulse-dot{0%{box-shadow:0 0 0 0 rgba(76,124,116,.45)}70%{box-shadow:0 0 0 9px rgba(76,124,116,0)}100%{box-shadow:0 0 0 0 rgba(76,124,116,0)}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes fadeSwap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ============ BUTTONS / BADGES / CHIPS ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.85rem 1.6rem;border-radius:999px;font:600 .9rem var(--disp);letter-spacing:.01em;border:1px solid transparent;transition:transform .3s var(--ease),box-shadow .3s,background .3s,color .3s,border-color .3s;white-space:nowrap}
+.btn svg{width:17px;height:17px;flex:none}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-teal{background:var(--teal);color:#fff;box-shadow:0 14px 28px -14px rgba(76,124,116,.65)}
+.btn-teal:hover{background:var(--teal-d)}
+.btn-outline{border-color:var(--line);color:var(--ink);background:#fff}
+.btn-outline:hover{border-color:var(--teal);color:var(--teal)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{background:#166146}
+.btn.wide{width:100%}
+.badge{display:inline-flex;align-items:center;gap:.35rem;font:600 .62rem var(--disp);letter-spacing:.12em;text-transform:uppercase;padding:.32rem .68rem;border-radius:999px;border:1px solid transparent}
+.cat-wajah{background:var(--teal-t);color:var(--teal-d)}
+.cat-tubuh{background:var(--blush-t);color:var(--blush-d)}
+.cat-laser{background:#2B2B2B;color:#F5F2EC}
+.cat-injeksi{background:var(--blush);color:#fff}
+.cat-paket{background:var(--teal);color:#fff}
+.flag{position:absolute;top:14px;left:14px;z-index:3;font:700 .6rem var(--disp);letter-spacing:.14em;text-transform:uppercase;padding:.4rem .75rem;border-radius:8px;color:#fff}
+.flag-best{background:var(--blush-d)}
+.flag-pop{background:var(--teal)}
+.flag-prem{background:#2B2B2B;color:var(--blush)}
+.flag-hemat{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+.chip{display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1.15rem;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 .84rem var(--disp);transition:all .3s var(--ease);color:var(--ink)}
+.chip svg{width:15px;height:15px;color:var(--teal)}
+.chip:hover{border-color:var(--teal);transform:translateY(-2px)}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.chip.on svg{color:#fff}
+.cred-badge{display:inline-flex;align-items:center;gap:.4rem;font:500 .68rem var(--body);letter-spacing:.02em;background:var(--teal-x);border:1px solid var(--line);color:var(--teal-d);padding:.32rem .6rem;border-radius:8px}
+.cred-badge svg{width:12px;height:12px;flex:none}
+
+/* ============ ANNOUNCE + NAV ============ */
+.ann{background:var(--teal);color:#fff;font:500 .8rem var(--disp);letter-spacing:.02em}
+.ann-in{display:flex;align-items:center;justify-content:center;gap:.6rem;padding:.55rem 1.25rem;text-align:center}
+.ann-dot{width:8px;height:8px;border-radius:50%;background:var(--blush);animation:pulse-dot 2.4s ease-out infinite;flex:none}
+.ann b{font-weight:700}
+.nav{position:sticky;top:0;z-index:70;background:rgba(250,249,246,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .4s,box-shadow .4s}
+.nav.scrolled{border-color:var(--line);box-shadow:0 12px 30px -26px rgba(43,43,43,.4)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 1.25rem;max-width:1240px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:.6rem}
+.logo-mark{width:36px;height:36px;flex:none;border-radius:11px;background:var(--teal);display:grid;place-items:center;color:#fff}
+.logo-mark svg{width:19px;height:19px}
+.logo-text{font:800 1.15rem var(--disp);letter-spacing:.14em;line-height:1}
+.logo-text small{display:block;font:500 .55rem var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);margin-top:.25rem}
+.nav-links{display:flex;align-items:center;gap:1.6rem}
+.nav-links a.nl{font:600 .88rem var(--disp);color:var(--ink-2);position:relative;padding:.3rem 0;transition:color .3s}
+.nav-links a.nl::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;border-radius:2px;background:var(--blush);transition:width .35s var(--ease)}
+.nav-links a.nl:hover,.nav-links a.nl.active{color:var(--ink)}
+.nav-links a.nl.active::after,.nav-links a.nl:hover::after{width:100%}
+.burger{display:none;flex-direction:column;gap:5px;padding:.5rem}
+.burger span{width:24px;height:2px;background:var(--ink);transition:.35s var(--ease)}
+body.menu-open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+body.menu-open .burger span:nth-child(2){opacity:0}
+body.menu-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:66;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:2rem 2.4rem;gap:.3rem;opacity:0;pointer-events:none;transition:opacity .4s}
+body.menu-open .mobile-menu{opacity:1;pointer-events:auto}
+.mobile-menu a.mm{font:700 1.7rem var(--disp);padding:.7rem 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.mobile-menu .mm-note{font-size:.82rem;color:var(--ink-2);margin-bottom:1.2rem}
+
+/* ============ HERO ============ */
+.hero{position:relative;overflow:hidden;padding:3.6rem 0 4.6rem}
+.hero::before{content:"";position:absolute;right:-14%;top:-30%;width:640px;height:640px;border-radius:50%;background:var(--teal-x);z-index:0}
+.hero::after{content:"";position:absolute;left:-120px;bottom:-180px;width:340px;height:340px;border-radius:50%;background:var(--blush-t);z-index:0}
+.hero-grid{position:relative;z-index:1;display:grid;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.3rem,5vw,3.7rem);font-weight:800;margin:.9rem 0 1.1rem}
+.hero h1 .hl{position:relative;white-space:nowrap}
+.hero h1 .hl::after{content:"";position:absolute;left:0;bottom:4px;width:100%;height:.32em;background:var(--blush-t);z-index:-1;border-radius:4px}
+.hero-sub{color:var(--ink-2);max-width:470px;font-size:1.03rem}
+.hero-cta{display:flex;gap:.9rem;flex-wrap:wrap;margin:1.8rem 0 1.3rem}
+.hero-proof{display:flex;gap:1.4rem;flex-wrap:wrap;font-size:.83rem;color:var(--ink-2)}
+.hero-proof b{color:var(--ink)}
+.hero-proof .st{color:var(--blush-d);letter-spacing:.1em}
+.hero-stage{position:relative}
+.hero-main{border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);aspect-ratio:4/3.4}
+.h-card{position:absolute;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:.9rem 1.1rem;animation:floaty 7s ease-in-out infinite}
+.h-card.small{padding:.65rem .95rem;animation-delay:1.4s}
+.h-card .row{display:flex;align-items:center;gap:.6rem;font:600 .8rem var(--disp)}
+.h-card .dot{width:9px;height:9px;border-radius:50%;background:var(--teal);animation:pulse-dot 2.2s ease-out infinite;flex:none}
+.h-card .sub{font-size:.7rem;color:var(--ink-2);margin-top:.15rem}
+.hc-slot{left:-14px;bottom:34px;z-index:3}
+.hc-steril{right:-10px;top:26px;z-index:3}
+.hc-steril svg{width:18px;height:18px;color:var(--teal)}
+.hero-reg{display:inline-flex;align-items:center;gap:.5rem;margin-top:1rem;font:500 .74rem var(--body);color:var(--ink-2)}
+.hero-reg .cred-badge{background:#fff}
+
+/* ============ TRUST ============ */
+.trust{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trust-grid{display:grid;gap:1.4rem;padding:2.3rem 1.25rem}
+.trust-item{display:flex;gap:1rem;align-items:flex-start}
+.trust-item .ic{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;border:1px solid var(--line)}
+.trust-item .ic svg{width:21px;height:21px}
+.trust-item h3{font-size:1.02rem;font-weight:700}
+.trust-item p{font-size:.83rem;color:var(--ink-2)}
+.ti-1 .ic{background:var(--teal-t);color:var(--teal-d)}
+.ti-2 .ic{background:var(--blush-t);color:var(--blush-d)}
+.ti-3 .ic{background:#F2EFE8;color:var(--ink)}
+
+/* ============ SERVICE CARDS ============ */
+.grid-cards{display:grid;gap:1.5rem}
+.svc-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:visible;transition:transform .45s var(--ease),box-shadow .45s,border-color .45s;position:relative;display:flex;flex-direction:column}
+.svc-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#D8D2C4}
+.svc-media{position:relative;display:block;border-radius:var(--r) var(--r) 0 0;overflow:hidden;aspect-ratio:4/3}
+.svc-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.svc-card:hover .svc-media img{transform:scale(1.06)}
+.svc-media .badge{position:absolute;left:14px;bottom:12px;background:rgba(255,255,255,.94)}
+.svc-body{padding:1.15rem 1.25rem 1.3rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.svc-title{font-size:1.14rem;font-weight:700}
+.svc-title a:hover{color:var(--teal)}
+.svc-doc{font-size:.76rem;color:var(--ink-2);display:flex;align-items:center;gap:.4rem}
+.svc-doc svg{width:13px;height:13px;color:var(--blush-d)}
+.svc-meta{display:flex;justify-content:space-between;align-items:flex-end;gap:.8rem;margin-top:auto;padding-top:.8rem;border-top:1px dashed var(--line)}
+.svc-dur{font-size:.78rem;color:var(--ink-2);display:inline-flex;gap:.4rem;align-items:center}
+.svc-dur svg{width:14px;height:14px}
+.svc-price{font:700 1.12rem var(--disp)}
+.svc-price small{display:block;font:500 .6rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.svc-price i{font:500 .74rem var(--body);font-style:normal;color:var(--ink-2)}
+.svc-book{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.7rem;padding-top:.75rem;border-top:1px solid var(--line-soft);font:600 .82rem var(--disp)}
+.svc-book a{color:var(--teal);display:inline-flex;align-items:center;gap:.35rem}
+.svc-book a svg{width:14px;height:14px;transition:transform .3s}
+.svc-book a:hover svg{transform:translateX(4px)}
+
+/* ============ STEPS ============ */
+.steps-grid{display:grid;gap:2rem;counter-reset:s}
+.step{position:relative;padding:0 .3rem}
+.step-ic{width:58px;height:58px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--teal);margin-bottom:1rem;box-shadow:var(--shadow-s)}
+.step-ic svg{width:24px;height:24px}
+.step b{position:absolute;top:-6px;left:44px;font:800 .72rem var(--disp);letter-spacing:.1em;color:var(--blush-d)}
+.step h3{font-size:1.12rem;font-weight:700;margin-bottom:.35rem}
+.step p{font-size:.86rem;color:var(--ink-2)}
+@media(min-width:900px){
+ .step:not(:last-child)::after{content:"";position:absolute;top:29px;left:70px;width:calc(100% - 56px);border-top:1px dashed var(--line)}
+}
+
+/* ============ KATEGORI ============ */
+.cat-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.cat-tile{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.3rem 1.4rem;display:flex;flex-direction:column;gap:.35rem;transition:all .4s var(--ease);position:relative;overflow:hidden}
+.cat-tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--tc,var(--teal))}
+.cat-tile:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#D8D2C4}
+.cat-tile h3{font-size:1.05rem;font-weight:700}
+.cat-tile p{font-size:.78rem;color:var(--ink-2)}
+.cat-tile .n{margin-left:auto;font:800 1.4rem var(--disp);color:var(--line)}
+.cat-tile .top{display:flex;align-items:center;gap:.6rem}
+
+/* ============ TESTIMONI ============ */
+.testi-grid{display:grid;gap:1.5rem}
+.testi{background:#fff;border:1px solid var(--line);border-top:3px solid var(--blush);border-radius:var(--r);padding:1.8rem 1.6rem 1.5rem;box-shadow:var(--shadow-s);transition:transform .45s var(--ease),box-shadow .45s}
+.testi:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.testi .stars{color:var(--blush-d);letter-spacing:.15em;font-size:.9rem;margin-bottom:.7rem}
+.testi p{font-size:.95rem}
+.testi-foot{display:flex;align-items:center;gap:.85rem;margin-top:1.2rem;padding-top:1rem;border-top:1px dashed var(--line)}
+.testi-foot img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--blush-t)}
+.testi-foot b{font:700 .9rem var(--disp);display:block}
+.testi-foot span{font-size:.74rem;color:var(--ink-2)}
+.testi .badge{position:absolute}
+@media(min-width:900px){
+ .testi:nth-child(2){transform:translateY(16px)}
+ .testi:nth-child(2):hover{transform:translateY(11px)}
+}
+
+/* ============ CTA BAND ============ */
+.cta-band{background:var(--teal);color:#fff;position:relative;overflow:hidden}
+.cta-band::before{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.25)}
+.cta-band::after{content:"";position:absolute;left:-90px;bottom:-140px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.06)}
+.cta-grid{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.6rem}
+.cta-band h2{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:800}
+.cta-band p{color:rgba(255,255,255,.82);max-width:460px;margin-top:.4rem}
+.cta-band .btn-outline{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
+.cta-band .btn-outline:hover{background:#fff;color:var(--teal)}
+.cta-band .btn-white{background:#fff;color:var(--teal-d)}
+.cta-band .btn-white:hover{background:var(--blush-t);color:var(--ink)}
+
+/* ============ PAGE HEAD ============ */
+.page-head{padding:3.6rem 0 2.4rem;text-align:center;position:relative}
+.page-head h1{font-size:clamp(2rem,4.6vw,3rem);font-weight:800;margin:.6rem 0 .8rem}
+.page-head .lead{max-width:600px;margin:0 auto;color:var(--ink-2)}
+
+/* ============ LAYANAN PAGE ============ */
+.filter-row{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-bottom:1.4rem}
+.lay-count{text-align:center;font-size:.86rem;color:var(--ink-2);margin-bottom:1.8rem}
+
+/* ============ DETAIL LAYANAN ============ */
+.crumbs{font-size:.78rem;color:var(--ink-2);padding:1.5rem 0 0}
+.crumbs a:hover{color:var(--teal)}
+.detail{display:grid;gap:2.4rem;padding:1.5rem 0 3.5rem}
+.det-hero{border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);aspect-ratio:4/3}
+.det-block{margin-top:2.6rem}
+.det-block h2{font-size:1.45rem;font-weight:800;margin-bottom:1rem;display:flex;align-items:center;gap:.6rem}
+.det-block h2 svg{width:20px;height:20px;color:var(--teal)}
+.det-desc{color:var(--ink-2);max-width:680px}
+.feat-grid{display:grid;gap:.65rem}
+.feat-grid li{list-style:none;display:flex;gap:.7rem;align-items:flex-start;background:#fff;border:1px solid var(--line);padding:.8rem 1.05rem;border-radius:var(--r-s);font-size:.88rem}
+.feat-grid svg{width:16px;height:16px;color:var(--teal);flex:none;margin-top:.2rem}
+.flow{display:grid;gap:.7rem}
+.flow li{list-style:none;display:flex;gap:.9rem;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--r-s);padding:.85rem 1.1rem;font-size:.88rem}
+.flow li b{font:800 .8rem var(--disp);color:var(--blush-d);flex:none;width:26px;height:26px;border-radius:50%;background:var(--blush-t);display:grid;place-items:center}
+.prep-box{background:var(--blush-t);border:1px solid #F0D9CC;border-radius:var(--r);padding:1.7rem}
+.prep-grid{display:grid;gap:1.5rem}
+.prep-grid h4{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blush-d);margin-bottom:.6rem;display:flex;gap:.45rem;align-items:center}
+.prep-grid h4 svg{width:15px;height:15px}
+.prep-grid ul{list-style:none;display:grid;gap:.4rem;font-size:.86rem;color:#5A4A41}
+.prep-grid li{display:flex;gap:.5rem}
+.prep-grid li::before{content:"—";color:var(--blush-d);flex:none}
+.after-grid{display:grid;gap:.65rem}
+.det-panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.7rem;box-shadow:var(--shadow);align-self:start}
+.det-panel .price-big{font:800 1.9rem var(--disp);color:var(--teal-d);margin:.9rem 0 .1rem}
+.det-panel .price-big i{font:500 .8rem var(--body);font-style:normal;color:var(--ink-2)}
+.meta-list{list-style:none;margin:1.2rem 0;border-top:1px dashed var(--line)}
+.meta-list li{display:flex;justify-content:space-between;gap:1rem;padding:.62rem 0;border-bottom:1px dashed var(--line);font-size:.85rem}
+.meta-list li span{color:var(--ink-2)}
+.meta-list li b{font-weight:600;text-align:right}
+.meta-list li.hl{background:var(--teal-x);margin:0 -.8rem;padding:.62rem .8rem;border-radius:10px;border-bottom:none}
+.meta-list li.hl b{color:var(--teal-d)}
+.panel-ava{display:flex;align-items:center;gap:.7rem;margin:.9rem 0}
+.panel-ava img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--teal-t)}
+.panel-ava div{font-size:.8rem;line-height:1.35}
+.panel-ava b{font:700 .84rem var(--disp);display:block}
+.panel-actions{display:grid;gap:.65rem;margin-top:1.1rem}
+.steril-note{display:flex;gap:.6rem;align-items:flex-start;margin-top:1.1rem;padding:.85rem 1rem;background:var(--teal-x);border-radius:var(--r-s);font-size:.78rem;color:var(--teal-d)}
+.steril-note svg{width:16px;height:16px;flex:none;margin-top:.15rem}
+
+/* ============ BOOKING ============ */
+.bk-grid{display:grid;gap:2rem;align-items:start;padding-bottom:5rem}
+.bk-step{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.5rem;margin-bottom:1.3rem;transition:border-color .3s,box-shadow .3s}
+.bk-step.done{border-color:#CFE0DB}
+.bk-step-head{display:flex;align-items:center;gap:.9rem;margin-bottom:1.1rem}
+.bk-num{width:38px;height:38px;flex:none;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:800 .95rem var(--disp);color:var(--ink-2);transition:.3s}
+.bk-step.done .bk-num{background:var(--teal);border-color:var(--teal);color:#fff}
+.bk-step-head h3{font-size:1.12rem;font-weight:700}
+.bk-step-head .tiny{margin-left:auto}
+.bk-list{display:grid;gap:.6rem}
+.bk-opt{display:flex;align-items:center;gap:.85rem;border:1px solid var(--line);border-radius:var(--r-s);padding:.7rem .85rem;text-align:left;transition:.3s var(--ease);background:#fff;width:100%}
+.bk-opt:hover{border-color:var(--teal)}
+.bk-opt.on{border-color:var(--teal);background:var(--teal-x);box-shadow:0 0 0 1px var(--teal)}
+.bk-opt img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none}
+.bk-opt .o-info{flex:1;min-width:0}
+.bk-opt .o-info b{font:700 .92rem var(--disp);display:block}
+.bk-opt .o-info span{font-size:.72rem;color:var(--ink-2)}
+.bk-opt .o-price{font:700 .88rem var(--disp);color:var(--teal-d);white-space:nowrap}
+.bk-opt .o-check{width:20px;height:20px;flex:none;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:#fff;transition:.3s}
+.bk-opt.on .o-check{background:var(--teal);border-color:var(--teal)}
+.bk-opt .o-check svg{width:11px;height:11px;opacity:0}
+.bk-opt.on .o-check svg{opacity:1}
+.date-strip{display:flex;gap:.55rem;overflow-x:auto;padding:.2rem .2rem .8rem;scrollbar-width:thin}
+.date-pill{flex:none;width:72px;border:1px solid var(--line);border-radius:14px;padding:.6rem .3rem;text-align:center;transition:.3s var(--ease);background:#fff;position:relative}
+.date-pill span{font:600 .62rem var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2);display:block}
+.date-pill b{font:800 1.25rem var(--disp);display:block;line-height:1.25}
+.date-pill i{font:500 .62rem var(--body);font-style:normal;color:var(--ink-2)}
+.date-pill:hover{border-color:var(--teal)}
+.date-pill.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.date-pill.on span,.date-pill.on i{color:rgba(255,255,255,.75)}
+.date-pill .av{position:absolute;top:7px;right:8px;width:6px;height:6px;border-radius:50%;background:#5FAE8F}
+.date-pill.off{opacity:.45;pointer-events:none}
+.slot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;animation:fadeSwap .4s var(--ease)}
+.slot{border:1px solid var(--line);border-radius:10px;padding:.62rem .3rem;font:600 .84rem var(--disp);text-align:center;background:#fff;transition:.25s var(--ease)}
+.slot:hover:not(.off){border-color:var(--teal);color:var(--teal-d)}
+.slot.on{background:var(--teal);border-color:var(--teal);color:#fff;animation:pop .4s var(--ease)}
+.slot.off{background:var(--line-soft);color:#A9A59A;text-decoration:line-through;pointer-events:none}
+.slot-leg{display:flex;gap:1.3rem;margin-top:.9rem;font-size:.72rem;color:var(--ink-2)}
+.slot-leg span{display:inline-flex;align-items:center;gap:.4rem}
+.slot-leg .sq{width:10px;height:10px;border-radius:3px;border:1px solid var(--line);background:#fff}
+.slot-leg .sq.full{background:var(--line-soft);border-color:var(--line-soft)}
+.slot-leg .sq.sel{background:var(--teal);border-color:var(--teal)}
+.live-note{display:inline-flex;align-items:center;gap:.5rem;font-size:.74rem;color:var(--teal-d);margin-top:.9rem}
+.live-note .dot{width:8px;height:8px;border-radius:50%;background:#5FAE8F;animation:pulse-dot 2s ease-out infinite}
+.bk-summary{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.6rem;box-shadow:var(--shadow)}
+.bk-summary h3{font-size:1.15rem;font-weight:800;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center}
+.bk-summary h3 .live-note{margin:0}
+.sum-row{display:flex;justify-content:space-between;gap:1rem;font-size:.86rem;padding:.55rem 0;border-bottom:1px dashed var(--line)}
+.sum-row span{color:var(--ink-2)}
+.sum-row b{font-weight:600;text-align:right}
+.sum-row.total{border-bottom:none;font:800 1.05rem var(--disp)}
+.sum-row.total b{color:var(--teal-d)}
+.field{margin-top:.9rem}
+.field label{display:block;font:600 .68rem var(--disp);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin-bottom:.35rem}
+.field input,.field textarea{width:100%;padding:.75rem .95rem;border:1px solid var(--line);border-radius:var(--r-s);font:400 .9rem var(--body);background:var(--bg);color:var(--ink);transition:border-color .3s}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--teal)}
+.bk-trust{display:flex;gap:.5rem;align-items:center;font-size:.72rem;color:var(--ink-2);margin-top:.9rem}
+.bk-trust svg{width:14px;height:14px;color:var(--teal);flex:none}
+.bk-bar{position:fixed;left:0;right:0;bottom:0;z-index:64;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:.7rem 1.1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;transform:translateY(110%);transition:transform .45s var(--ease)}
+body.on-booking .bk-bar{transform:none}
+.bk-bar .txt{font-size:.78rem;line-height:1.3}
+.bk-bar .txt b{font:700 .86rem var(--disp);display:block}
+.bk-bar .btn{padding:.6rem 1.1rem;font-size:.8rem}
+
+/* ============ TIM ============ */
+.verif-banner{background:var(--teal-x);border:1px solid #D5E3DF;border-radius:var(--r);padding:1.2rem 1.5rem;display:flex;gap:.9rem;align-items:flex-start;max-width:760px;margin:0 auto 2.6rem;font-size:.88rem}
+.verif-banner svg{width:20px;height:20px;color:var(--teal);flex:none;margin-top:.15rem}
+.team-grid{display:grid;gap:1.5rem}
+.tm-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .45s var(--ease),box-shadow .45s}
+.tm-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.tm-photo{position:relative;aspect-ratio:4/4.1;overflow:hidden}
+.tm-photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.tm-card:hover .tm-photo img{transform:scale(1.05)}
+.tm-photo .badge{position:absolute;left:14px;bottom:12px;background:rgba(255,255,255,.95);color:var(--teal-d)}
+.tm-body{padding:1.3rem 1.35rem 1.4rem}
+.tm-body h3{font-size:1.2rem;font-weight:800}
+.tm-body .role{font-size:.8rem;color:var(--ink-2);margin:.1rem 0 .8rem}
+.tm-creds{display:flex;flex-direction:column;gap:.4rem;margin:.8rem 0}
+.tm-days{display:flex;flex-wrap:wrap;gap:.4rem;margin:.8rem 0 1rem}
+.tm-days span{font:600 .68rem var(--disp);background:var(--blush-t);color:var(--blush-d);padding:.28rem .65rem;border-radius:999px}
+.tm-bio{font-size:.82rem;color:var(--ink-2)}
+
+/* ============ TENTANG ============ */
+.stats-row{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.5rem;text-align:center}
+.stat b{font:800 2.1rem var(--disp);color:var(--teal-d);display:block;letter-spacing:-.02em}
+.stat span{font-size:.78rem;color:var(--ink-2)}
+.values{display:grid;gap:1.4rem}
+.value{background:#fff;border:1px solid var(--line);border-left:4px solid var(--vc,var(--teal));border-radius:var(--r);padding:1.6rem}
+.value h3{font-size:1.15rem;font-weight:700;margin-bottom:.35rem}
+.value p{font-size:.87rem;color:var(--ink-2)}
+.fac-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.fac{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;border:1px solid var(--line)}
+.fac img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.fac:hover img{transform:scale(1.06)}
+.fac span{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.94);font:600 .72rem var(--disp);padding:.35rem .7rem;border-radius:8px}
+.izin-card{background:#fff;border:1px dashed var(--blush-d);border-radius:var(--r);padding:1.5rem;display:flex;gap:1rem;align-items:flex-start;max-width:720px;margin:2.5rem auto 0}
+.izin-card svg{width:24px;height:24px;color:var(--blush-d);flex:none;margin-top:.2rem}
+.izin-card b{font:700 .95rem var(--disp)}
+.izin-card p{font-size:.82rem;color:var(--ink-2)}
+
+/* ============ MARQUEE ============ */
+.mq{background:var(--teal-x);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+.mq-track{display:flex;width:max-content;animation:marq 30s linear infinite}
+.mq span{display:inline-flex;align-items:center;gap:2.2rem;padding:.85rem 1.1rem 0.85rem 2.2rem;font:600 .74rem var(--disp);letter-spacing:.16em;text-transform:uppercase;color:var(--teal-d);white-space:nowrap}
+.mq i{font-style:normal;color:var(--blush)}
+
+/* ============ KONTAK ============ */
+.kontak-grid{display:grid;gap:1.6rem}
+.cabang{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s}
+.cabang:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.cabang img{height:170px;width:100%;object-fit:cover}
+.cabang .cb{padding:1.3rem 1.4rem 1.4rem}
+.cabang h3{font-size:1.15rem;font-weight:800}
+.cabang p{font-size:.84rem;color:var(--ink-2);margin:.4rem 0 .9rem}
+.cabang .row{display:flex;gap:.5rem;align-items:center;font-size:.8rem;margin-bottom:.4rem}
+.cabang .row svg{width:14px;height:14px;color:var(--teal);flex:none}
+.form-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.9rem;box-shadow:var(--shadow-s)}
+
+/* ============ FOOTER ============ */
+footer{background:#22312E;color:rgba(250,249,246,.8);margin-top:0}
+.foot-grid{display:grid;gap:2.2rem;padding:3.8rem 1.25rem 2.8rem}
+.foot h4{font:700 .68rem var(--disp);letter-spacing:.2em;text-transform:uppercase;color:var(--blush);margin-bottom:1rem}
+.foot ul{list-style:none;display:grid;gap:.55rem;font-size:.85rem}
+.foot a:hover{color:#fff}
+.foot-brand p{font-size:.84rem;margin-top:.9rem;max-width:280px}
+.foot-brand .logo-text{color:#fff}
+.foot-bottom{border-top:1px solid rgba(250,249,246,.12);padding:1.3rem 1.25rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.78rem;color:rgba(250,249,246,.5)}
+.foot-bottom b{color:#fff}
+
+/* toast / misc */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,24px);opacity:0;z-index:100;background:var(--ink);color:#fff;padding:.85rem 1.5rem;border-radius:999px;font:500 .85rem var(--body);box-shadow:var(--shadow);transition:.4s var(--ease);pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{position:fixed;right:20px;bottom:20px;z-index:65;width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line);color:var(--teal);box-shadow:var(--shadow-s);display:grid;place-items:center;opacity:0;pointer-events:none;transition:.4s}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top svg{width:17px;height:17px}
+
+/* ============ RESPONSIVE ============ */
+@media(min-width:640px){
+ .grid-cards{grid-template-columns:repeat(2,1fr)}
+ .trust-grid{grid-template-columns:repeat(3,1fr)}
+ .steps-grid{grid-template-columns:repeat(2,1fr)}
+ .testi-grid{grid-template-columns:repeat(3,1fr)}
+ .team-grid{grid-template-columns:repeat(2,1fr)}
+ .prep-grid{grid-template-columns:repeat(3,1fr)}
+ .slot-grid{grid-template-columns:repeat(4,1fr)}
+ .cat-tiles{grid-template-columns:repeat(3,1fr)}
+ .stats-row{grid-template-columns:repeat(4,1fr)}
+ .fac-grid{grid-template-columns:repeat(4,1fr)}
+ .feat-grid{grid-template-columns:1fr 1fr}
+ .kontak-grid{grid-template-columns:1fr 1fr}
+}
+@media(min-width:960px){
+ .hero-grid{grid-template-columns:1.05fr 1fr}
+ .grid-cards{grid-template-columns:repeat(3,1fr)}
+ .steps-grid{grid-template-columns:repeat(4,1fr)}
+ .team-grid{grid-template-columns:repeat(3,1fr)}
+ .detail{grid-template-columns:1.05fr .9fr}
+ .det-panel{position:sticky;top:92px}
+ .bk-grid{grid-template-columns:1.15fr .85fr}
+ .bk-summary{position:sticky;top:92px}
+ .foot-grid{grid-template-columns:1.3fr 1fr 1fr 1fr}
+ .values{grid-template-columns:repeat(3,1fr)}
+ .cat-tiles{grid-template-columns:repeat(5,1fr)}
+}
+@media(max-width:959px){
+ .nav-links a.nl{display:none}
+ .nav .nav-cta-desktop{display:none}
+ .burger{display:flex}
+}
+@media(max-width:639px){
+ .sec{padding:3.6rem 0}
+ .hero{padding:2.6rem 0 3.6rem}
+ .hc-slot{left:6px;bottom:-18px}
+ .hc-steril{right:6px;top:-16px}
+ .hero-main{aspect-ratio:4/3.6}
+ body.on-booking{padding-bottom:74px}
+}
+@media(max-width:959px){ .bk-bar .btn.hide-mobile{display:inline-flex} }
+
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion: reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .reveal,.split .wi{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Langsung ke konten</a>
+<div id="progress"></div>
+<div class="noise" aria-hidden="true"></div>
+
+<!-- Announcement -->
+<div class="ann"><div class="ann-in"><span class="ann-dot"></span>Konsultasi kulit <b>GRATIS</b> untuk booking treatment pertama.</div></div>
+
+<!-- Nav -->
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="logo" href="#/">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 3c1.8 3.6 1.8 7.2 0 10.8C10.2 10.2 10.2 6.6 12 3z"/><path d="M5 9c3.4.6 5.8 2.6 7 6-3.9.4-6.6-1.6-7-6z"/><path d="M19 9c-3.4.6-5.8 2.6-7 6 3.9.4 6.6-1.6 7-6z"/><path d="M7 18.5c3.2-1.2 6.8-1.2 10 0"/></svg></span>
+      <span class="logo-text">LUMESKA<small>Klinik Kecantikan Estetika</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#/layanan" class="nl" data-nav="layanan">Layanan</a>
+      <a href="#/tim-dokter" class="nl" data-nav="tim-dokter">Tim Dokter</a>
+      <a href="#/tentang" class="nl" data-nav="tentang">Tentang</a>
+      <a class="btn btn-teal nav-cta-desktop" href="#/booking">Booking Sekarang</a>
+      <button class="burger" id="burger" aria-label="Buka menu"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<nav class="mobile-menu" id="mobileMenu" aria-label="Menu seluler">
+  <p class="mm-note">Kulit sehat, percaya diri yang terjaga.</p>
+  <a class="mm" href="#/layanan">Layanan <span>→</span></a>
+  <a class="mm" href="#/booking">Booking Jadwal <span>→</span></a>
+  <a class="mm" href="#/tim-dokter">Tim Dokter <span>→</span></a>
+  <a class="mm" href="#/tentang">Tentang <span>→</span></a>
+  <a class="mm" href="#/kontak">Kontak & Cabang <span>→</span></a>
+  <div style="margin-top:1.6rem"><a class="btn btn-teal wide" href="#/booking">Booking Sekarang</a></div>
+</nav>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-brand foot">
+      <a class="logo" href="#/">
+        <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 3c1.8 3.6 1.8 7.2 0 10.8C10.2 10.2 10.2 6.6 12 3z"/><path d="M5 9c3.4.6 5.8 2.6 7 6-3.9.4-6.6-1.6-7-6z"/><path d="M19 9c-3.4.6-5.8 2.6-7 6 3.9.4 6.6-1.6 7-6z"/><path d="M7 18.5c3.2-1.2 6.8-1.2 10 0"/></svg></span>
+        <span class="logo-text">LUMESKA<small style="color:rgba(250,249,246,.55)">Klinik Kecantikan Estetika</small></span>
+      </a>
+      <p>Treatment estetika yang tenang dan terukur: konsultasi dulu, alat steril, jadwal pasti. Cabang Kemang & BSD.</p>
+    </div>
+    <div class="foot">
+      <h4>Cabang Kami</h4>
+      <ul>
+        <li>LUMESKA Kemang<br>Jl. Kemang Raya No. 88, Jakarta Selatan</li>
+        <li style="margin-top:.6rem">LUMESKA BSD<br>Riva Lane Blok A2/5, BSD City, Tangerang</li>
+      </ul>
+    </div>
+    <div class="foot">
+      <h4>Jam Operasional</h4>
+      <ul>
+        <li>Senin–Sabtu · 09.00–20.00 WIB</li>
+        <li>Minggu · 10.00–16.00 WIB (Kemang)</li>
+        <li>Konsultasi gratis sebelum treatment</li>
+      </ul>
+    </div>
+    <div class="foot">
+      <h4>Legal & Tautan</h4>
+      <ul>
+        <li>Izin Praktik Klinik: 503/1247/DPMPTSP/2024 <em>(fiktif)</em></li>
+        <li>STR tenaga kesehatan tersedia di resepsionis</li>
+        <li><a href="#/layanan">Layanan</a></li>
+        <li><a href="#/booking">Booking Jadwal</a></li>
+        <li><a href="#/kontak">Kontak</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom wrap">
+    <span>© 2026 <b>LUMESKA</b>. Semua hak dilindungi.</span>
+    <span>Situs demo — semua data, izin & testimoni fiktif.</span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Kembali ke atas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div class="toast" id="toast" role="status"></div>
+<div class="bk-bar" id="bkBar"><div class="txt" id="bkBarTxt"><b>Belum ada pilihan</b>Mulai dari pilih treatment</div><button class="btn btn-teal" id="bkBarBtn">Lihat Ringkasan</button></div>
+
+<script>
+/* ================= DATA ================= */
+const WA_NUM='6281123456789';
+const WA_DEFAULT='Halo LUMESKA! Saya mau tanya-tanya dulu soal treatment yang cocok untuk kulit saya.';
+const REDUCED=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const IC={
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>',
+ shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4.5"/></svg>',
+ steril:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg>',
+ consult:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-8 8H4l2.2-2.8A8 8 0 1121 12z"/><path d="M9 11h6M9 14h3.5"/></svg>',
+ cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',
+ clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.4-3.2 4.2-5 7.5-5s6.1 1.8 7.5 5"/></svg>',
+ doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M12 8v6M9 11h6"/></svg>',
+ pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.1-7-11a7 7 0 1114 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>',
+ wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>',
+ arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+ sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>',
+ body:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="5" r="2.4"/><path d="M12 8v7M12 15l-3 6M12 15l3 6M6 10.5c4 2 8 2 12 0"/></svg>',
+ laser:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>',
+ syringe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2l4 4M19 7l-2-2M6 18l-3 3M3 15l6 6M8 12l6-6M5 15l4 4M12 8l4 4"/></svg>',
+ pack:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v8h14v-8M12 8v12M12 8c-2 0-4.5-1-4.5-3A2 2 0 0112 5.5 2 2 0 0116.5 5c0 2-2.5 3-4.5 3z"/></svg>',
+ alert:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>',
+ leaf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 20c0-9 6-15 16-16-1 10-7 16-16 16z"/><path d="M4 20c4-6 8-9 12-11"/></svg>'
+};
+const CATS=[
+ {key:'wajah',label:'Perawatan Wajah',icon:IC.sun,desc:'Facial, peeling & hidrasi'},
+ {key:'tubuh',label:'Perawatan Tubuh',icon:IC.body,desc:'Contouring & relaksasi'},
+ {key:'laser',label:'Laser & Teknologi',icon:IC.laser,desc:'Diode laser & RF'},
+ {key:'injeksi',label:'Injeksi Estetika',icon:IC.syringe,desc:'Ditangani langsung dokter'},
+ {key:'paket',label:'Paket Bulanan',icon:IC.pack,desc:'Rutin terencana, lebih hemat'}
+];
+const STAFF=[
+ {id:'nadia',nama:'dr. Nadia Prameswari',peran:'Dokter Estetika',str:'STR 51.20.110988 (fiktif)',sertif:'Certified Aesthetic Medicine — IAM, 2019',fokus:'Wajah · Injeksi Estetika',hari:['Senin','Rabu','Jumat'],seed:'lumeska-dr-nadia',
+  bio:'9 tahun praktik estetika medis. Percaya hasil natural: “perawatan yang baik tidak mengubah wajahmu, hanya merawatnya.”'},
+ {id:'bagus',nama:'dr. Bagus Wicaksono',peran:'Dokter Laser & Teknologi',str:'STR 51.20.220477 (fiktif)',sertif:'Laser Safety Officer — PDPNI, 2021',fokus:'Laser · Teknologi RF',hari:['Selasa','Kamis','Sabtu'],seed:'lumeska-dr-bagus',
+  bio:'Fokus pada teknologi laser aman untuk kulit Indonesia, dengan pengaturan dosis personal tiap pasien.'},
+ {id:'sinta',nama:'dr. Sinta Maharani, Sp.DVE',peran:'Spesialis Dermatologi',str:'STR 33.10.330655 (fiktif)',sertif:'Sp.DVE — Universitas Indonesia, 2018',fokus:'Kulit sensitif · Pendampingan peeling',hari:['Senin','Kamis'],seed:'lumeska-dr-sinta',
+  bio:'Pendamping medis untuk kasus kulit sensitif dan berjerawat. Selalu memulai dari diagnosis, bukan promosi.'},
+ {id:'rani',nama:'Rani Safitri',peran:'Terapis Estetika Bersertifikat',str:'Sertifikat CIDESCO Indonesia No. 2210-458 (fiktif)',sertif:'CIDESCO International, 2022',fokus:'Facial · Chemical Peeling',hari:['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],seed:'lumeska-terapis-rani',
+  bio:'Terapis facial dengan 6 tahun pengalaman. Dikenal pasien karena tangan yang tenang dan penjelasan yang runtut.'},
+ {id:'yoga',nama:'Yoga Pratama',peran:'Terapis Perawatan Tubuh',str:'Sertifikat BNSP Spa & Wellness No. 4471 (fiktif)',sertif:'BNSP Skema Body Therapy, 2023',fokus:'Body Contouring · Relaksasi',hari:['Selasa','Rabu','Jumat','Sabtu'],seed:'lumeska-terapis-yoga',
+  bio:'Spesialis perawatan tubuh berbasis teknologi RF. Menjaga tekanan dan tempo treatment sesuai kenyamanan pasien.'}
+];
+const LAYANAN=[
+ {slug:'facial-brightening',nama:'Facial Brightening',kategori:'wajah',durasi:'60 menit',harga:350000,hargaLabel:'Rp350.000',satuan:'',flag:'BEST SELLER',flagCls:'flag-best',pengampu:['nadia','rani'],rating:'4,9',ulasan:312,
+  singkat:'Facial dua tahap untuk kulit kusam: pembersihan mendalam, serum pencerah, dan masker penenang.',
+  desc:'Treatment paling favorit di LUMESKA. Kulit dibersihkan mendalam dengan double cleansing dan eksfoliasi lembut, lalu diberi serum vitamin pencerah yang didorong dengan alat dingin agar menyerap optimal. Ditutup masker penenang — kulit tampak lebih cerah dan kenyal sejak sesi pertama, tanpa downtime.',
+  manfaat:['Kulit tampak lebih cerah sejak sesi pertama','Pori-pori lebih bersih, komedo berkurang','Makeup lebih mudah menempel','Aman untuk kulit sensitif (formula gentle)','Tidak ada downtime'],
+  langkah:[['Cek kulit & konsultasi','Terapis/dokter memeriksa kondisi kulitmu — 10 menit'],['Pembersihan & eksfoliasi','Double cleansing + eksfoliasi lembut mengangkat sel kulit mati — 15 menit'],['Serum & alat dingin','Serum pencerah didorong alat dingin untuk penyerapan maksimal — 20 menit'],['Masker & proteksi','Masker penenang, pelembap, dan SPF — 15 menit']],
+  pantangan:['Hindari retinol / AHA-BHA 3 hari sebelum','Jangan facial lain dalam 2 minggu terakhir','Datang tanpa makeup tebal (atau datang apa adanya, kami bersihkan)'],
+  pemulihan:'Tidak ada downtime. Kemerahan ringan 1–2 jam itu normal. Makeup boleh setelah 6 jam.',
+  setelah:['Gunakan SPF minimal SPF 30 setiap hari','Hindari panas berlebih 24 jam pertama','Lanjutkan skincare gentle 3 hari'],
+  hasil:'Hasil terlihat setelah 1 sesi; optimal dengan rutinitas 2–4 minggu sekali.',
+  seed:'lumeska-facial-brightening'},
+ {slug:'chemical-peeling',nama:'Chemical Peeling',kategori:'wajah',durasi:'45 menit',harga:450000,hargaLabel:'Rp450.000',satuan:'',flag:null,pengampu:['rani','sinta'],rating:'4,8',ulasan:187,
+  singkat:'Peeling medis sesuai jenis kulit untuk bekas jerawat dan warna kulit tidak merata.',
+  desc:'Peeling medis dengan jenis dan kekuatan asam yang dipilih sesuai hasil pemeriksaan kulitmu — bukan satu formula untuk semua orang. Dipimpin terapis bersertifikat dengan pendampingan dokter, treatment ini membantu memudarkan bekas jerawat, meratakan warna kulit, dan memperbaiki tekstur.',
+  manfaat:['Bekas jerawat memudar bertahap','Warna kulit lebih merata','Tekstur kulit lebih halus','Produksi minyak lebih terkontrol'],
+  langkah:[['Konsultasi & cek kulit','Dokter/terapis menentukan jenis peeling yang aman untukmu — 10 menit'],['Pre-peel','Pembersihan dan degreasing kulit — 10 menit'],['Aplikasi peeling','Larutan peeling diaplikasikan bertahap, sensasi cekit ringan normal — 10 menit'],['Netralisasi & serum','Netralisasi, serum calming, dan SPF — 15 menit']],
+  pantangan:['Stop retinol / AHA-BHA 5 hari sebelum','Tidak ada jerawat meradang parah atau luka terbuka','Hindari paparan matahari intens 1 minggu sebelum','Tidak sedang hamil/menyusui (konsultasikan dulu)'],
+  pemulihan:'Fase flaking (kulit mengelupas halus) 3–5 hari. Jangan dikelupas manual. Cuci muka dengan sabun lembut.',
+  setelah:['SPF wajib setiap hari, re-apply bila lama di luar','Gunakan pelembap intensif','Hindari sauna / air panas 3 hari','Jangan tambah eksfolian sendiri selama 1 minggu'],
+  hasil:'Perubahan terlihat mulai minggu ke-2; seri 3–4 sesi (jeda 3–4 minggu) untuk hasil optimal.',
+  seed:'lumeska-chemical-peeling'},
+ {slug:'laser-hair-removal',nama:'Laser Hair Removal',kategori:'laser',durasi:'30 menit',harga:600000,hargaLabel:'Rp600.000',satuan:'area',flag:'POPULER',flagCls:'flag-pop',pengampu:['bagus'],rating:'4,9',ulasan:224,
+  singkat:'Diode laser untuk mengurangi rambut berlebih secara bertahap — aman untuk kulit Indonesia.',
+  desc:'Menggunakan diode laser dengan panjang gelombang yang aman untuk tone kulit Indonesia. Energi laser menargetkan folikel rambut sehingga pertumbuhan melambat bertahap. Area bisa dipilih: ketiak, lengan, kaki, atau area lain — konsultasi dulu untuk menentukan jumlah sesi yang realistis.',
+  manfaat:['Rambut berkurang bertahap & permanen pada sebagian besar folikel','Bebas iritasi akibat cukur/waxing','Kulit area treatment lebih halus','Proses cepat: 30 menit per area'],
+  langkah:[['Konsultasi & penilaian kulit','dr. Bagus menilai warna kulit & ketebalan rambut — 5 menit'],['Persiapan area','Area dibersihkan & dioles gel dingin — 5 menit'],['Sesi laser','Tembakan laser terukur dengan pendingin — 15 menit'],['Aftercare','Gel penenang + penjelasan jadwal sesi berikutnya — 5 menit']],
+  pantangan:['Cukur area H-1 (jangan waxing/cabut 3 minggu sebelum)','Hindari tanning / terbakar matahari','Tidak pakai deodoran/losion di area pada hari-H','Informasikan bila sedang konsumsi obat tertentu'],
+  pemulihan:'Tidak ada downtime. Sensasi hangat 2–4 jam adalah normal. Area mungkin sedikit merah muda sehari.',
+  setelah:['Hindari pakaian ketat di area treatment 24 jam','Gunakan SPF bila area terpapar matahari','Hindari air panas & sauna 24 jam','Jadwalkan sesi berikutnya 4–6 minggu kemudian'],
+  hasil:'Umumnya butuh 6–8 sesi (jeda 4–6 minggu) untuk pengurangan 80–90%.',
+  seed:'lumeska-laser-hair'},
+ {slug:'botox-tipis',nama:'Botox Tipis',kategori:'injeksi',durasi:'20 menit',harga:1800000,hargaLabel:'Rp1.800.000',satuan:'',flag:'PREMIUM',flagCls:'flag-prem',pengampu:['nadia'],rating:'4,9',ulasan:98,
+  singkat:'Mikro-botox hasil natural: garis halus tersamarkan, ekspresi wajah tetap hidup.',
+  desc:'Pendekatan “tipis” berarti dosis presisi untuk hasil yang tetap natural — garis halus di dahi, antara alis, atau sekitar mata tersamarkan tanpa membuat wajah kaku. Seluruh tindakan dilakukan langsung oleh dokter, diawali konsultasi pemetaan otot wajah.',
+  manfaat:['Garis halus dahi & sekitar mata tersamarkan','Wajah tetap ekspresif, tidak kaku','Proses cepat ± 20 menit','Kontrol evaluasi 2 minggu termasuk'],
+  langkah:[['Konsultasi & pemetaan','dr. Nadia memetakan otot & mendengar ekspektasimu — 10 menit'],['Persiapan','Pembersihan & anestesi topikal bila perlu — 5 menit'],['Injeksi presisi','Injeksi titik-titik terukur — 5 menit'],['Instruksi pasca','Penjelasan aftercare & jadwal kontrol — 5 menit']],
+  pantangan:['Hindari alkohol & obat pengencer darah 24 jam (konsultasikan bila rutin minum obat)','Tidak olahraga intens di hari treatment','Informasikan riwayat alergi / kehamilan'],
+  pemulihan:'Jangan berbaring 4 jam pertama. Hindari pijat wajah / facial 1 minggu. Hasil mulai tampak 3–7 hari, maksimal di minggu ke-2.',
+  setelah:['Jangan tekan-tekan area injeksi 24 jam','Hindari sauna & panas berlebih 48 jam','Kontrol evaluasi gratis di minggu ke-2'],
+  hasil:'Bertahan rata-rata 3–4 bulan, bervariasi per individu.',
+  seed:'lumeska-botox'},
+ {slug:'body-contouring-rf',nama:'Body Contouring RF',kategori:'tubuh',durasi:'60 menit',harga:750000,hargaLabel:'Rp750.000',satuan:'',flag:null,pengampu:['yoga'],rating:'4,8',ulasan:143,
+  singkat:'Radiofrekuensi untuk mengencangkan & membentuk kontur tubuh — hangat, nyaman, tanpa jarum.',
+  desc:'Energi radiofrekuensi (RF) menghangatkan lapisan kulit untuk merangsang kolagen dan membantu kontur area perut, lengan, atau paha. Terasa seperti pijat hangat — nyaman, tanpa jarum, dan bisa langsung beraktivitas setelahnya.',
+  manfaat:['Kulit terasa lebih kencang bertahap','Membantu kontur area perut / lengan / paha','Rasa hangat nyaman, tanpa jarum','Tanpa downtime'],
+  langkah:[['Konsultasi & pengukuran','Terapis Yoga mencatat lingkar area sebagai baseline — 10 menit'],['Persiapan area','Area dibersihkan, tanpa losion/minyak — 5 menit'],['Sesi RF','Pergerakan alat RF terukur dengan monitor suhu — 40 menit'],['Penutup','Gel penenang & rekomendasi seri treatment — 5 menit']],
+  pantangan:['Minum air cukup sebelum sesi','Hindari makan berat tepat sebelum treatment','Tidak memakai losion/minyak di area treatment','Lepas perhiasan logam di sekitar area'],
+  pemulihan:'Tidak ada downtime. Rasa hangat bisa bertahan 1–2 jam. Hidrasi cukup membantu hasil.',
+  setelah:['Minum air putih lebih banyak hari itu','Aktivitas ringan seperti jalan kaki membantu','Gunakan pelembap tubuh seperti biasa'],
+  hasil:'Umumnya seri 4–6 sesi (jeda 1 minggu) untuk hasil yang terlihat; hasil bervariasi per individu.',
+  seed:'lumeska-body-rf'},
+ {slug:'paket-glow-4x',nama:'Paket Glow 4x Sesi',kategori:'paket',durasi:'4 × 60 menit',harga:1200000,hargaLabel:'Rp1.200.000',satuan:'paket',flag:'HEMAT',flagCls:'flag-hemat',pengampu:['nadia','rani'],rating:'4,9',ulasan:76,
+  singkat:'Empat sesi Facial Brightening + evaluasi kulit tiap kunjungan. Hemat Rp200.000 vs satuan.',
+  desc:'Untuk kamu yang ingin hasil nyata dan terencana: 4 sesi Facial Brightening dengan evaluasi kulit di setiap kunjungan, plus pengingat jadwal otomatis via WhatsApp. Lebih hemat Rp200.000 dibanding membayar satuan, dan masa berlaku paket panjang — 3 bulan.',
+  manfaat:['Hemat Rp200.000 dibanding 4× sesi satuan','Evaluasi kondisi kulit setiap kunjungan','Reminder jadwal otomatis via WhatsApp','Masa berlaku 3 bulan — fleksibel untuk jadwal sibuk','Termasuk konsultasi kulit gratis di sesi pertama'],
+  langkah:[['Aktivasi paket','Booking sesi pertama & konsultasi kulit gratis'],['Sesi 1–4','Facial Brightening lengkap tiap kunjungan'],['Evaluasi berkala','Progres kulit dicatat & dibandingkan tiap sesi'],['Perencanaan lanjutan','Rekomendasi rutinitas berikutnya bila perlu']],
+  pantangan:['Sama dengan Facial Brightening: hindari retinol/AHA-BHA 3 hari sebelum tiap sesi','Jadwalkan sesi dengan jeda minimal 2 minggu'],
+  pemulihan:'Tidak ada downtime — sama seperti Facial Brightening.',
+  setelah:['Gunakan SPF harian','Jaga hidrasi & tidur cukup untuk mendukung hasil'],
+  hasil:'Kulit konsisten lebih cerah & sehat dalam 2 bulan rutin.',
+  seed:'lumeska-paket-glow'}
+];
+const TESTI=[
+ {nama:'Amanda P.',usia:'29 · Karyawana',svc:'Facial Brightening',avatar:'lumeska-testi-amanda',
+  teks:'“Tiga kali facial di sini, bekas jerawat pudar dan wajah jauh lebih cerah. Yang bikin tenang: alatnya selalu baru dibuka di depan mata, bandana pun sekali pakai.”'},
+ {nama:'Rio Aditya',usia:'34 · Product Manager',svc:'Laser Hair Removal',avatar:'lumeska-testi-rio',
+  teks:'“Awalnya ragu karena belum pernah laser. dr. Bagus menjelaskan detail dan ada konsultasi dulu sebelum mulai. Jadwalnya tepat — datang, dilayani, tidak ada antre.”'},
+ {nama:'Clarissa W.',usia:'31 · Pengusaha',svc:'Paket Glow 4x',avatar:'lumeska-testi-clarissa',
+  teks:'“Ambil Paket Glow dan itu worth it banget. Sebelum sesi selalu diingatkan lewat WA, terapisnya ramah, dan kulit rasanya konsisten sehat tiap bulan.”'}
+];
+const HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const waLink=t=>'https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(t);
+const getLay=s=>LAYANAN.find(l=>l.slug===s);
+const getStaff=id=>STAFF.find(s=>s.id===id);
+const catBadge=k=>'<span class="badge cat-'+k+'">'+CATS.find(c=>c.key===k).label+'</span>';
+
+/* ================= UTIL ================= */
+const $=s=>document.querySelector(s);
+let toastTimer;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600);}
+let io;
+function observeAll(scope){
+ if(REDUCED){scope.querySelectorAll('.reveal,.split').forEach(e=>e.classList.add('in'));return;}
+ if(!io){io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});}
+ scope.querySelectorAll('.reveal:not(.in),.split:not(.in)').forEach(el=>io.observe(el));
+}
+function initSplit(scope){
+ scope.querySelectorAll('[data-split]').forEach(el=>{
+  if(el.dataset.done)return;el.dataset.done='1';
+  el.innerHTML=el.textContent.trim().split(/\s+/).map((w,i)=>'<span class="w"><span class="wi" style="transition-delay:'+(i*55)+'ms">'+w+'</span></span>').join(' ');
+  el.classList.add('split');
+ });
+}
+function initCounters(scope){
+ scope.querySelectorAll('[data-count]').forEach(el=>{
+  if(el.dataset.cd)return;el.dataset.cd='1';
+  const target=parseFloat(el.dataset.count),dec=!!el.dataset.dec,suf=el.dataset.suf||'';
+  const fmt=v=>(dec?v.toFixed(1).replace('.',','):Math.round(v).toLocaleString('id-ID'))+suf;
+  if(REDUCED){el.textContent=fmt(target);return;}
+  const o=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){o.unobserve(el);
+   const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1400),v=target*(1-Math.pow(1-p,3));el.textContent=fmt(v);if(p<1)requestAnimationFrame(f);})(t0);
+  }});},{threshold:.5});o.observe(el);
+ });
+}
+
+/* ================= SHARED COMPONENTS ================= */
+function svcCard(l,i){
+ const doc=l.pengampu.length>1?'Tim LUMESKA':getStaff(l.pengampu[0]).nama;
+ return '<article class="svc-card reveal" style="transition-delay:'+(i%3)*80+'ms">'
+ +(l.flag?'<span class="flag '+l.flagCls+'">'+l.flag+'</span>':'')
+ +'<a class="svc-media" href="#/layanan/'+l.slug+'"><img src="https://picsum.photos/seed/'+l.seed+'/640/480" alt="'+l.nama+'" loading="lazy">'+catBadge(l.kategori)+'</a>'
+ +'<div class="svc-body"><h3 class="svc-title"><a href="#/layanan/'+l.slug+'">'+l.nama+'</a></h3>'
+ +'<p class="svc-doc">'+IC.doc+' '+doc+'</p>'
+ +'<div class="svc-meta"><span class="svc-dur">'+IC.clock+' '+l.durasi+'</span><div class="svc-price"><small>mulai dari</small>'+l.hargaLabel+(l.satuan&&l.satuan!=='paket'?' <i>/'+l.satuan+'</i>':'')+'</div></div>'
+ +'<div class="svc-book"><span>★ '+l.rating+' · '+l.ulasan+' ulasan</span><a href="#/booking?layanan='+l.slug+'">Booking '+IC.arrow+'</a></div>'
+ +'</div></article>';
+}
+function ctaBand(title,sub){
+ return '<section class="cta-band sec"><div class="wrap cta-grid">'
+ +'<div class="reveal"><h2>'+title+'</h2><p>'+sub+'</p></div>'
+ +'<div class="reveal" style="display:flex;gap:.8rem;flex-wrap:wrap"><a class="btn btn-white" href="#/booking">'+IC.cal+' Cek Jadwal & Booking</a>'
+ +'<a class="btn btn-outline" target="_blank" rel="noopener" href="'+waLink(WA_DEFAULT)+'">'+IC.wa+' Tanya Dulu</a></div>'
+ +'</div></section>';
+}
+function mqStrip(){
+ const items=['Terdaftar Kemenkes RI','STR Dokter Terverifikasi','Terapis Bersertifikat CIDESCO','BNSP Certified','Alat Steril Sekali Pakai','Autoclave Class-B','Konsultasi Gratis'];
+ const one='<span>'+items.map(t=>t+' <i>✦</i>').join(' ')+'</span>';
+ return '<div class="mq" aria-hidden="true"><div class="mq-track">'+one+one+'</div></div>';
+}
+
+/* ================= HOME ================= */
+function viewHome(){
+ return `
+ <section class="hero">
+  <div class="wrap hero-grid">
+   <div>
+    <span class="eyebrow reveal">Klinik estetika · Kemang & BSD</span>
+    <h1 data-split>Kulit sehat, percaya diri yang terjaga.</h1>
+    <p class="hero-sub reveal" style="transition-delay:.15s">Ditangani dokter & terapis bersertifikat. Alat steril sekali pakai, jadwal pasti tanpa antre lama — konsultasi kulit selalu dimulai sebelum treatment apa pun.</p>
+    <div class="hero-cta reveal" style="transition-delay:.25s">
+     <a class="btn btn-teal" href="#/layanan">Lihat Layanan</a>
+     <a class="btn btn-outline" href="#/booking">${IC.cal} Booking Jadwal</a>
+    </div>
+    <div class="hero-proof reveal" style="transition-delay:.35s">
+     <span><span class="st">★★★★★</span> <b>4,9/5</b> dari 2.100+ ulasan</span>
+     <span><b>12.400+</b> sesi treatment</span>
+    </div>
+    <div class="hero-reg reveal" style="transition-delay:.45s"><span class="cred-badge">${IC.shield} Izin praktik resmi</span> Semua tenaga kesehatan kami memiliki STR/sertifikat aktif.</div>
+   </div>
+   <div class="hero-stage reveal" style="transition-delay:.2s">
+    <div class="hero-main kenburns"><img src="https://picsum.photos/seed/lumeska-treatment-room-light/900/760" alt="Ruang treatment LUMESKA yang terang dan bersih"></div>
+    <div class="h-card hc-slot">
+     <div class="row"><span class="dot"></span> Slot tersedia hari ini</div>
+     <div class="sub">15.00 · dr. Nadia — Facial Brightening</div>
+    </div>
+    <div class="h-card small hc-steril"><div class="row">${IC.steril} Alat steril, sekali pakai</div></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="trust">
+  <div class="wrap trust-grid">
+   <div class="trust-item ti-1 reveal"><span class="ic">${IC.doc}</span><div><h3>Dokter & terapis bersertifikat</h3><p>STR dan nomor sertifikasi tercantum di tiap profil — bisa dicek.</p></div></div>
+   <div class="trust-item ti-2 reveal" style="transition-delay:.1s"><span class="ic">${IC.steril}</span><div><h3>Alat sekali pakai, steril</h3><p>Alat kontak dibuka di depanmu; non-kontak disterilkan autoclave.</p></div></div>
+   <div class="trust-item ti-3 reveal" style="transition-delay:.2s"><span class="ic">${IC.consult}</span><div><h3>Konsultasi sebelum treatment</h3><p>Kulitmu dicek dulu. Kalau tidak cocok, kami bilang apa adanya.</p></div></div>
+  </div>
+ </section>
+
+ <section class="sec">
+  <div class="wrap">
+   <div class="sec-head reveal" style="display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;max-width:none;flex-wrap:wrap">
+    <div><span class="eyebrow">paling sering dibooking</span><h2>Layanan Populer</h2><p>Harga transparan, durasi jelas, ditangani pengampu bersertifikat.</p></div>
+    <a class="btn btn-outline" href="#/layanan">Semua layanan ${IC.arrow}</a>
+   </div>
+   <div class="grid-cards">${LAYANAN.map(svcCard).join('')}</div>
+  </div>
+ </section>
+
+ <section class="sec" style="padding-top:0">
+  <div class="wrap">
+   <div class="sec-head center reveal"><span class="eyebrow">mulai dari kategori</span><h2>Mau merawat yang mana dulu?</h2></div>
+   <div class="cat-tiles">
+    ${CATS.map((c,i)=>{const n=LAYANAN.filter(l=>l.kategori===c.key).length;
+     return '<a class="cat-tile reveal" style="--tc:'+(i%2?'var(--blush)':'var(--teal)')+';transition-delay:'+i*70+'ms" href="#/layanan?kategori='+c.key+'"><div class="top"><span style="color:var(--teal)">'+c.icon+'</span><span class="n">0'+n+'</span></div><h3>'+c.label+'</h3><p>'+c.desc+'</p></a>';}).join('')}
+   </div>
+  </div>
+ </section>
+
+ <section class="sec" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+   <div class="sec-head center reveal"><span class="eyebrow">alur yang tenang</span><h2>Dari booking sampai perawatan</h2><p>Dirancang untuk kamu yang sibuk: sedikit langkah, sedikit menunggu, banyak kepastian.</p></div>
+   <div class="steps-grid">
+    <div class="step reveal"><span class="ic-w"><b>01</b><span class="step-ic">${IC.cal}</span></span><h3>Booking online</h3><p>Pilih treatment, dokter/terapis, dan slot jam. Konfirmasi langsung via WhatsApp.</p></div>
+    <div class="step reveal" style="transition-delay:.1s"><b>02</b><span class="step-ic">${IC.consult}</span><h3>Konsultasi kulit gratis</h3><p>Kondisi kulit dicek sebelum mulai. Tidak cocok? Kami jujur dan sarankan alternatif.</p></div>
+    <div class="step reveal" style="transition-delay:.2s"><b>03</b><span class="step-ic">${IC.steril}</span><h3>Sesi treatment</h3><p>Alat steril dibuka di depanmu, jadwal mulai tepat waktu — tanpa antre panjang.</p></div>
+    <div class="step reveal" style="transition-delay:.3s"><b>04</b><span class="step-ic">${IC.leaf}</span><h3>Aftercare & evaluasi</h3><p>Check-in H+3 via WhatsApp dan pengingat sesi lanjutan bila dibutuhkan.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec">
+  <div class="wrap">
+   <div class="sec-head center reveal"><span class="eyebrow">kata pasien kami</span><h2>Hasil terlihat, pelayanan menenangkan</h2></div>
+   <div class="testi-grid">
+    ${TESTI.map((t,i)=>'<figure class="testi reveal" style="transition-delay:'+i*90+'ms;position:relative"><div class="stars">★★★★★</div><p>'+t.teks+'</p><figcaption class="testi-foot"><img src="https://picsum.photos/seed/'+t.avatar+'/96/96" alt="'+t.nama+'"><div><b>'+t.nama+'</b><span>'+t.usia+' · '+t.svc+'</span></div></figcaption></figure>').join('')}
+   </div>
+  </div>
+ </section>
+
+ ${mqStrip()}
+ ${ctaBand('Slot terbatas per hari.','Maksimal 8–10 pasien per pengampu setiap harinya, supaya setiap treatment dikerjakan tanpa terburu-buru. Amankan jadwalmu sekarang.')}`;
+}
+
+/* ================= LAYANAN ================= */
+let layState='semua';
+function viewLayanan(){
+ return `
+ <section class="page-head wrap">
+  <span class="eyebrow reveal">menu treatment</span>
+  <h1 data-split>Layanan LUMESKA</h1>
+  <p class="lead reveal">Semua treatment diawali konsultasi kulit gratis. Harga, durasi, dan pengampu tertulis apa adanya — tanpa biaya tersembunyi.</p>
+ </section>
+ <section class="wrap" style="padding-bottom:5rem">
+  <div class="filter-row reveal" id="layChips">
+   <button class="chip on" data-k="semua">Semua</button>
+   ${CATS.map(c=>'<button class="chip" data-k="'+c.key+'">'+c.icon+' '+c.label+'</button>').join('')}
+  </div>
+  <p class="lay-count" id="layCount"></p>
+  <div class="grid-cards" id="layGrid"></div>
+ </section>
+ ${ctaBand('Belum yakin pilih yang mana?','Konsultasi kulit gratis — ceritakan keluhanmu, kami bantu pilih treatment yang paling masuk akal (dan jujur kalau kamu belum butuh apa-apa).')}`;
+}
+function renderLayGrid(){
+ const list=LAYANAN.filter(l=>layState==='semua'||l.kategori===layState);
+ $('#layCount').textContent=list.length+' layanan'+(layState!=='semua'?' di kategori '+CATS.find(c=>c.key===layState).label:'');
+ $('#layGrid').innerHTML=list.map(svcCard).join('');
+ observeAll(document);
+}
+function bindLayanan(q){
+ layState=(q&&q.kategori&&CATS.some(c=>c.key===q.kategori))?q.kategori:'semua';
+ document.querySelectorAll('#layChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.k===layState));
+ $('#layChips').addEventListener('click',e=>{
+  const b=e.target.closest('[data-k]');if(!b)return;
+  layState=b.dataset.k;
+  document.querySelectorAll('#layChips .chip').forEach(c=>c.classList.toggle('on',c===b));
+  renderLayGrid();
+ });
+ renderLayGrid();
+}
+
+/* ================= DETAIL LAYANAN ================= */
+function viewDetail(slug){
+ const l=getLay(slug);if(!l)return view404();
+ const rel=LAYANAN.filter(x=>x.slug!==slug).sort((a,b)=>(b.kategori===l.kategori)-(a.kategori===l.kategori)).slice(0,3);
+ const peng=l.pengampu.length>1?null:getStaff(l.pengampu[0]);
+ return `
+ <div class="wrap crumbs"><a href="#/layanan">Layanan</a> &nbsp;›&nbsp; ${l.nama}</div>
+ <section class="wrap detail">
+  <div>
+   <div class="det-hero kenburns"><img src="https://picsum.photos/seed/${l.seed}/900/680" alt="${l.nama}"></div>
+
+   <div class="det-block">
+    <h2 class="reveal">${IC.consult} Tentang treatment ini</h2>
+    <p class="det-desc reveal">${l.desc}</p>
+   </div>
+
+   <div class="det-block">
+    <h2 class="reveal">${IC.check} Manfaat yang bisa kamu harapkan</h2>
+    <ul class="feat-grid">${l.manfaat.map((m,i)=>'<li class="reveal" style="transition-delay:'+(i%4)*60+'ms">'+IC.check+'<span>'+m+'</span></li>').join('')}</ul>
+    <p class="tiny reveal" style="margin-top:.8rem">Hasil bervariasi per individu. Ekspektasi realistis selalu dibahas saat konsultasi.</p>
+   </div>
+
+   <div class="det-block">
+    <h2 class="reveal">${IC.clock} Alur sesi (${l.durasi})</h2>
+    <ol class="flow">${l.langkah.map((s,i)=>'<li class="reveal" style="transition-delay:'+i*70+'ms"><b>'+(i+1)+'</b><div><strong style="font-weight:600">'+s[0]+'</strong><br><span style="color:var(--ink-2)">'+s[1]+'</span></div></li>').join('')}</ol>
+   </div>
+
+   <div class="det-block">
+    <h2 class="reveal">${IC.alert} Sebelum kamu datang</h2>
+    <div class="prep-box reveal">
+     <div class="prep-grid">
+      <div><h4>${IC.alert} Pantangan</h4><ul>${l.pantangan.map(p=>'<li>'+p+'</li>').join('')}</ul></div>
+      <div><h4>${IC.clock} Pemulihan</h4><ul><li>${l.pemulihan}</li></ul></div>
+      <div><h4>${IC.leaf} Setelah treatment</h4><ul>${l.setelah.map(p=>'<li>'+p+'</li>').join('')}</ul></div>
+     </div>
+     <p style="font-size:.8rem;color:#5A4A41;margin-top:1.2rem;border-top:1px dashed #E4C9BA;padding-top:.9rem">💡 Kami kirim ulang ringkasan persiapan ini via WhatsApp H-1 sebelum jadwalmu.</p>
+    </div>
+   </div>
+  </div>
+
+  <aside class="det-panel reveal">
+   ${catBadge(l.kategori)} ${l.flag?'<span class="badge" style="background:'+(l.flag==='PREMIUM'?'#2B2B2B':'var(--blush)')+';color:'+(l.flag==='PREMIUM'?'var(--blush)':'#fff')+'">'+l.flag+'</span>':''}
+   <h1 style="font-size:1.7rem;font-weight:800;margin:.7rem 0 .2rem">${l.nama}</h1>
+   <div style="font-size:.82rem;color:var(--ink-2)">★ ${l.rating} · ${l.ulasan} ulasan pasien</div>
+   <div class="price-big">${l.hargaLabel}${l.satuan&&l.satuan!=='paket'?' <i>/ '+l.satuan+'</i>':''}</div>
+   <ul class="meta-list">
+    <li><span>Durasi</span><b>${l.durasi}</b></li>
+    <li><span>Kategori</span><b>${CATS.find(c=>c.key===l.kategori).label}</b></li>
+    <li><span>Pengampu</span><b>${l.pengampu.length>1?'Tim LUMESKA':peng.nama}</b></li>
+    <li><span>Ekspektasi hasil</span><b style="font-size:.8rem">${l.hasil.split(';')[0]}</b></li>
+    <li class="hl"><span>Sudah termasuk</span><b>Konsultasi kulit gratis</b></li>
+   </ul>
+   ${peng?'<div class="panel-ava"><img src="https://picsum.photos/seed/'+peng.seed+'/120/120" alt="'+peng.nama+'"><div><b>'+peng.nama+'</b><span style="color:var(--ink-2)">'+peng.peran+'</span><br><span class="cred-badge" style="margin-top:.3rem">'+IC.shield+' '+peng.str+'</span></div></div>':''}
+   <div class="panel-actions">
+    <a class="btn btn-teal wide" href="#/booking?layanan=${l.slug}">${IC.cal} Booking Treatment Ini</a>
+    <a class="btn btn-outline wide" target="_blank" rel="noopener" href="${waLink('Halo LUMESKA! Saya mau konsultasi dulu soal '+l.nama+'. Apakah cocok untuk kondisi kulit saya?')}">${IC.wa} Konsultasi Dulu (Gratis)</a>
+   </div>
+   <div class="steril-note">${IC.steril}<span><b>Higienitas terjamin:</b> alat kontak sekali pakai dibuka di depanmu; alat non-kontak disterilkan autoclave Class-B setiap pergantian pasien.</span></div>
+  </aside>
+ </section>
+
+ <section class="sec" style="padding-top:1rem">
+  <div class="wrap">
+   <div class="sec-head reveal" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;max-width:none">
+    <div><span class="eyebrow">layanan lain</span><h2>Mungkin juga cocok untukmu</h2></div>
+    <a class="btn btn-outline" href="#/layanan">Semua layanan ${IC.arrow}</a>
+   </div>
+   <div class="grid-cards">${rel.map(svcCard).join('')}</div>
+  </div>
+ </section>`;
+}
+
+/* ================= BOOKING ================= */
+const bk={lay:null,stf:null,date:null,time:null};
+function dayNameShort(d){return HARI[d.getDay()].slice(0,3);}
+function monShort(d){return d.toLocaleDateString('id-ID',{month:'short'});}
+function iso(d){const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function hashStr(s){let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h);}
+function slotTimes(d){return d.getDay()===0?[10,11,12,13,14,15]:[9,10,11,12,13,14,15,16,17,18,19];}
+function isBooked(dateISO,stf,time){return hashStr(dateISO+'|'+stf+'|'+time)%10<3;}
+function availCount(dateISO,stf){const d=new Date(dateISO+'T00:00:00');return slotTimes(d).filter(h=>!isBooked(dateISO,stf,h+':00')).length;}
+function fmtDateLong(d){return d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
+
+function viewBooking(){
+ return `
+ <section class="page-head wrap">
+  <span class="eyebrow reveal">jadwal pasti, tanpa antre</span>
+  <h1 data-split>Booking Jadwal</h1>
+  <p class="lead reveal">Tiga langkah singkat: pilih treatment, pilih pengampu, pilih slot. Konfirmasi langsung dikirim ke WhatsApp klinik.</p>
+ </section>
+ <section class="wrap">
+  <div class="bk-grid">
+   <div>
+    <div class="bk-step" id="bkS1">
+     <div class="bk-step-head"><span class="bk-num">1</span><h3>Pilih treatment</h3><span class="tiny">gratis konsultasi kulit</span></div>
+     <div class="bk-list" id="bkLayanan"></div>
+    </div>
+    <div class="bk-step" id="bkS2">
+     <div class="bk-step-head"><span class="bk-num">2</span><h3>Pilih dokter / terapis</h3><span class="tiny">bersertifikat</span></div>
+     <div class="bk-list" id="bkTerapis"></div>
+    </div>
+    <div class="bk-step" id="bkS3">
+     <div class="bk-step-head"><span class="bk-num">3</span><h3>Pilih tanggal & jam</h3><span class="tiny">10 hari ke depan</span></div>
+     <div class="date-strip" id="bkTanggal"></div>
+     <div class="slot-grid" id="bkSlot" style="margin-top:.4rem"></div>
+     <div class="slot-leg"><span><span class="sq"></span> Tersedia</span><span><span class="sq full"></span> Penuh</span><span><span class="sq sel"></span> Pilihanmu</span></div>
+     <div class="live-note"><span class="dot"></span> Ketersediaan slot diperbarui real-time</div>
+    </div>
+   </div>
+
+   <aside class="bk-summary" id="bkSummary">
+    <h3>Ringkasan Booking <span class="live-note"><span class="dot"></span>live</span></h3>
+    <div class="sum-row"><span>Treatment</span><b id="smLay">—</b></div>
+    <div class="sum-row"><span>Pengampu</span><b id="smStf">—</b></div>
+    <div class="sum-row"><span>Tanggal</span><b id="smDate">—</b></div>
+    <div class="sum-row"><span>Jam</span><b id="smTime">—</b></div>
+    <div class="sum-row"><span>Durasi</span><b id="smDur">—</b></div>
+    <div class="sum-row total"><span>Estimasi biaya</span><b id="smPrice">—</b></div>
+    <div class="field"><label for="bkNama">Nama lengkap</label><input id="bkNama" placeholder="mis. Amanda Putri"></div>
+    <div class="field"><label for="bkWa">No. WhatsApp (opsional)</label><input id="bkWa" placeholder="08xx-xxxx-xxxx"></div>
+    <div class="field"><label for="bkNote">Catatan keluhan kulit (opsional)</label><textarea id="bkNote" rows="2" placeholder="mis. kulit sensitif, bekas jerawat di pipi…"></textarea></div>
+    <button class="btn btn-wa wide" id="bkConfirm" style="margin-top:1.1rem">${IC.wa} Konfirmasi via WhatsApp</button>
+    <div class="bk-trust">${IC.shield}<span>Pembayaran di klinik (QRIS/kartu/tunai) · Reschedule gratis maks. H-1 · Slot kamu kami tahan 15 menit setelah jam mulai.</span></div>
+   </aside>
+  </div>
+ </section>
+ <div style="height:3rem"></div>`;
+}
+
+function renderBkLayanan(){
+ const box=$('#bkLayanan');if(!box)return;
+ let list=LAYANAN;
+ if(bk.stf&&bk.stf!=='flex')list=LAYANAN.filter(l=>l.pengampu.includes(bk.stf));
+ box.innerHTML=list.map(l=>'<button class="bk-opt'+(bk.lay===l.slug?' on':'')+'" data-l="'+l.slug+'">'
+  +'<img src="https://picsum.photos/seed/'+l.seed+'/120/120" alt="">'
+  +'<div class="o-info"><b>'+l.nama+'</b><span>'+l.durasi+' · '+CATS.find(c=>c.key===l.kategori).label+'</span></div>'
+  +'<span class="o-price">'+l.hargaLabel+(l.satuan&&l.satuan!=='paket'?'<span class="tiny">/'+l.satuan+'</span>':'')+'</span>'
+  +'<span class="o-check">'+IC.check+'</span></button>').join('');
+}
+function renderBkTerapis(){
+ const box=$('#bkTerapis');if(!box)return;
+ const l=bk.lay?getLay(bk.lay):null;
+ const ids=l?l.pengampu:STAFF.map(s=>s.id);
+ let html='<button class="bk-opt'+(bk.stf==='flex'?' on':'')+'" data-s="flex">'
+  +'<img src="https://picsum.photos/seed/lumeska-reception-desk/120/120" alt="">'
+  +'<div class="o-info"><b>Atur otomatis oleh klinik</b><span>Kami pilihkan pengampu tersedia tercepat</span></div>'
+  +'<span class="o-check">'+IC.check+'</span></button>';
+ html+=ids.map(id=>{const s=getStaff(id);
+  return '<button class="bk-opt'+(bk.stf===id?' on':'')+'" data-s="'+id+'">'
+  +'<img src="https://picsum.photos/seed/'+s.seed+'/120/120" alt="">'
+  +'<div class="o-info"><b>'+s.nama+'</b><span>'+s.peran+' · praktik: '+s.hari.map(h=>h.slice(0,3)).join('/')+'</span></div>'
+  +'<span class="o-check">'+IC.check+'</span></button>';}).join('');
+ box.innerHTML=html;
+}
+function renderBkTanggal(){
+ const box=$('#bkTanggal');if(!box)return;
+ const today=new Date();let html='';
+ for(let i=0;i<10;i++){
+  const d=new Date(today);d.setDate(today.getDate()+i);
+  const dISO=iso(d),name=HARI[d.getDay()];
+  let off=false;
+  if(bk.stf&&bk.stf!=='flex'){const s=getStaff(bk.stf);if(!s.hari.includes(name))off=true;}
+  if(!off&&availCount(dISO,bk.stf||'flex')===0)off=true;
+  html+='<button class="date-pill'+(bk.date===dISO?' on':'')+(off?' off':'')+'" data-d="'+dISO+'">'
+   +'<span>'+dayNameShort(d)+'</span><b>'+d.getDate()+'</b><i>'+monShort(d)+'</i>'+(off?'':'<span class="av"></span>')+'</button>';
+ }
+ box.innerHTML=html;
+}
+function renderBkSlot(){
+ const box=$('#bkSlot');if(!box)return;
+ if(!bk.date){box.innerHTML='<p class="tiny" style="grid-column:1/-1;padding:.6rem 0">Pilih tanggal dulu untuk melihat slot yang tersedia.</p>';return;}
+ if(bk.stf&&bk.stf!=='flex'){const s=getStaff(bk.stf);if(!s.hari.includes(HARI[new Date(bk.date+'T00:00:00').getDay()])){box.innerHTML='<p class="tiny" style="grid-column:1/-1;padding:.6rem 0">'+s.nama+' tidak praktik di hari ini — silakan pilih tanggal lain.</p>';return;}}
+ const d=new Date(bk.date+'T00:00:00');
+ box.innerHTML=slotTimes(d).map(h=>{
+  const t=h+':00',off=isBooked(bk.date,bk.stf||'flex',t);
+  return '<button class="slot'+(off?' off':'')+(bk.time===t?' on':'')+'" data-t="'+t+'"'+(off?' aria-disabled="true"':'')+'>'+t+'</button>';}).join('');
+}
+function updateBkSummary(){
+ const set=(id,v)=>{const el=$(id);if(el)el.textContent=v;};
+ const l=bk.lay?getLay(bk.lay):null;
+ set('#smLay',l?l.nama:'—');
+ set('#smStf',bk.stf?(bk.stf==='flex'?'Diatur klinik':getStaff(bk.stf).nama):'—');
+ set('#smDate',bk.date?fmtDateLong(new Date(bk.date+'T00:00:00')):'—');
+ set('#smTime',bk.time||'—');
+ set('#smDur',l?l.durasi:'—');
+ set('#smPrice',l?l.hargaLabel+(l.satuan&&l.satuan!=='paket'?' / '+l.satuan:''):'—');
+ document.querySelectorAll('.bk-step').forEach((el,i)=>{
+  const done=[bk.lay,bk.stf,bk.date&&bk.time][i];
+  el.classList.toggle('done',!!done);
+ });
+ const barTxt=$('#bkBarTxt');
+ if(barTxt){
+  if(l&&bk.date&&bk.time){barTxt.innerHTML='<b>'+l.nama+' · '+bk.time+'</b>'+fmtDateLong(new Date(bk.date+'T00:00:00'));}
+  else if(l){barTxt.innerHTML='<b>'+l.nama+'</b>Lanjut pilih pengampu & slot';}
+  else{barTxt.innerHTML='<b>Belum ada pilihan</b>Mulai dari pilih treatment';}
+ }
+}
+function bkRefresh(){renderBkLayanan();renderBkTerapis();renderBkTanggal();renderBkSlot();updateBkSummary();}
+function bindBooking(q){
+ bk.lay=null;bk.stf=null;bk.date=null;bk.time=null;
+ const ql=getLay(q&&q.layanan),qs=q&&q.terapis?getStaff(q.terapis):null;
+ if(qs){bk.stf=qs.id;}
+ if(ql){bk.lay=ql.slug;}
+ else if(qs){const first=LAYANAN.find(l=>l.pengampu.includes(qs.id));if(first)bk.lay=first.slug;}
+ if(bk.lay&&!qs){const l=getLay(bk.lay);if(l&&l.pengampu.length===1)bk.stf=l.pengampu[0];}
+ bkRefresh();
+ if(qs&&!ql)toast('Menampilkan layanan bersama '+qs.nama);
+}
+
+/* ================= TIM ================= */
+function viewTim(){
+ return `
+ <section class="page-head wrap">
+  <span class="eyebrow reveal">wajah di balik masker</span>
+  <h1 data-split>Tim Dokter & Terapis</h1>
+  <p class="lead reveal">Kredensial bukan pajangan: nomor STR dan sertifikasi tiap pengampu kami cantumkan terbuka — silakan verifikasi.</p>
+ </section>
+ <section class="wrap" style="padding-bottom:4rem">
+  <div class="verif-banner reveal">${IC.shield}<span><b>Transparansi kredensial.</b> Semua tenaga kesehatan LUMESKA memiliki STR/sertifikat aktif. Salinan dokumen tersedia di resepsionis dan boleh kamu minta kapan saja.</span></div>
+  <div class="team-grid">
+   ${STAFF.map((s,i)=>`
+   <article class="tm-card reveal" style="transition-delay:${i%3*80}ms">
+    <div class="tm-photo"><img src="https://picsum.photos/seed/${s.seed}/560/574" alt="${s.nama}" loading="lazy"><span class="badge">${s.fokus.split('·')[0].trim()}</span></div>
+    <div class="tm-body">
+     <h3>${s.nama}</h3><div class="role">${s.peran} · fokus: ${s.fokus}</div>
+     <div class="tm-creds">
+      <span class="cred-badge">${IC.shield} ${s.str}</span>
+      <span class="cred-badge">${IC.check} ${s.sertif}</span>
+     </div>
+     <div class="tm-days">${s.hari.map(h=>'<span>'+h+'</span>').join('')}</div>
+     <p class="tm-bio">${s.bio}</p>
+     <a class="btn btn-outline wide" style="margin-top:1rem" href="#/booking?terapis=${s.id}">${IC.cal} Booking dengan ${s.nama.split(',')[0].replace('dr. ','dr. ')}</a>
+    </div>
+   </article>`).join('')}
+  </div>
+ </section>
+ ${ctaBand('Pilih pengampu favoritmu, amankan slotnya.','Jadwal tiap dokter dan terapis tampil real-time di halaman booking — tinggal pilih tanggal dan jam.')}`;
+}
+
+/* ================= TENTANG ================= */
+function viewTentang(){
+ return `
+ <section class="page-head wrap">
+  <span class="eyebrow reveal">sejak 2021</span>
+  <h1 data-split>Klinik yang tenang, hasil yang terukur</h1>
+  <p class="lead reveal">LUMESKA dibangun dari satu keyakinan sederhana: perawatan kulit tidak boleh bikin cemas — bukan cemas soal hasil, bukan pula soal kebersihan.</p>
+ </section>
+ <section class="wrap sec-tight sec" style="padding-top:1rem">
+  <div class="sec-head center reveal"><span class="eyebrow">dalam angka</span><h2>Lima tahun, ribuan sesi, satu standar</h2></div>
+  <div class="stats-row">
+   <div class="stat reveal"><b data-count="5" data-suf="+">0</b><span>tahun beroperasi</span></div>
+   <div class="stat reveal" style="transition-delay:.08s"><b data-count="12400" data-suf="+">0</b><span>sesi treatment selesai</span></div>
+   <div class="stat reveal" style="transition-delay:.16s"><b data-count="4.9" data-dec="1" data-suf="/5">0</b><span>rating dari 2.100+ ulasan</span></div>
+   <div class="stat reveal" style="transition-delay:.24s"><b data-count="5" data-suf=" org">0</b><span>pengampu bersertifikat</span></div>
+  </div>
+ </section>
+ <section class="sec" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+   <div class="sec-head center reveal"><span class="eyebrow">pegangan kami</span><h2>Tiga prinsip, dijalankan setiap pasien</h2></div>
+   <div class="values">
+    <div class="value reveal" style="--vc:var(--teal)"><h3>Steril dulu, selalu</h3><p>Alat kontak sekali pakai dan dibuka di depanmu. Alat non-kontak masuk autoclave Class-B tiap pergantian pasien. Kebersihan bukan fitur — itu syarat.</p></div>
+    <div class="value reveal" style="--vc:var(--blush);transition-delay:.1s"><h3>Konsultasi jujur</h3><p>Kulitmu diperiksa sebelum treatment apa pun. Kalau kami rasa kamu belum butuh sesuatu, kami bilang apa adanya — bahkan jika itu berarti kamu pulang tanpa bayar.</p></div>
+    <div class="value reveal" style="--vc:#A9A59A;transition-delay:.2s"><h3>Jadwal yang pasti</h3><p>Slot per pengampu dibatasi 8–10 pasien per hari. Datang sesuai jam, langsung dilayani. Kami kirim pengingat H-1 dan konfirmasi H+3.</p></div>
+   </div>
+  </div>
+ </section>
+ <section class="sec">
+  <div class="wrap">
+   <div class="sec-head center reveal"><span class="eyebrow">fasilitas</span><h2>Bersih yang bisa kamu lihat</h2></div>
+   <div class="fac-grid">
+    <div class="fac reveal"><div class="kenburns" style="height:100%"><img src="https://picsum.photos/seed/lumeska-room-treatment/640/480" alt=""></div><span>Ruang treatment</span></div>
+    <div class="fac reveal" style="transition-delay:.08s"><div class="kenburns" style="height:100%"><img src="https://picsum.photos/seed/lumeska-sterilization-room/640/480" alt=""></div><span>Ruang sterilisasi</span></div>
+    <div class="fac reveal" style="transition-delay:.16s"><div class="kenburns" style="height:100%"><img src="https://picsum.photos/seed/lumeska-lounge-waiting/640/480" alt=""></div><span>Lounge tunggu</span></div>
+    <div class="fac reveal" style="transition-delay:.24s"><div class="kenburns" style="height:100%"><img src="https://picsum.photos/seed/lumeska-laser-machine/640/480" alt=""></div><span>Mesin laser diode</span></div>
+   </div>
+   <div class="izin-card reveal">${IC.shield}<div><b>Izin Praktik Klinik Utama No. 503/1247/DPMPTSP/2024 (fiktif)</b><p>Terdaftar di Kementerian Kesehatan RI. Salinan izin dan STR tenaga kesehatan dapat diminta di resepsionis kapan saja.</p></div></div>
+  </div>
+ </section>
+ ${mqStrip()}
+ ${ctaBand('Datang sebagai tamu, pulang dengan rencana.','Konsultasi pertama selalu gratis — kenal dulu dengan kulitmu, baru bicara treatment.')}`;
+}
+
+/* ================= KONTAK ================= */
+function viewKontak(){
+ return `
+ <section class="page-head wrap">
+  <span class="eyebrow reveal">dua lokasi, satu standar</span>
+  <h1 data-split>Kontak & Cabang</h1>
+  <p class="lead reveal">Booking tercepat lewat WhatsApp — tapi kamu juga boleh mampir, lihat-lihat ruangannya, dan ngobrol dulu.</p>
+ </section>
+ <section class="wrap sec-tight sec" style="padding-top:0">
+  <div class="kontak-grid">
+   <div class="cabang reveal">
+    <img src="https://picsum.photos/seed/lumeska-branch-kemang/720/340" alt="LUMESKA Kemang">
+    <div class="cb">
+     <h3>LUMESKA Kemang</h3>
+     <p>Jl. Kemang Raya No. 88, Jakarta Selatan</p>
+     <div class="row">${IC.clock} Senin–Sabtu 09.00–20.00 · Minggu 10.00–16.00</div>
+     <div class="row">${IC.pin} Parkir mobil & motor tersedia</div>
+     <a class="btn btn-wa" style="margin-top:.7rem" target="_blank" rel="noopener" href="${waLink('Halo LUMESKA Kemang! Saya mau bertanya.')}">${IC.wa} WA Cabang Kemang</a>
+    </div>
+   </div>
+   <div class="cabang reveal" style="transition-delay:.1s">
+    <img src="https://picsum.photos/seed/lumeska-branch-bsd/720/340" alt="LUMESKA BSD">
+    <div class="cb">
+     <h3>LUMESKA BSD</h3>
+     <p>Riva Lane Blok A2/5, BSD City, Tangerang</p>
+     <div class="row">${IC.clock} Senin–Sabtu 09.00–19.00 · Minggu tutup</div>
+     <div class="row">${IC.pin} 5 menit dari AEON Mall BSD</div>
+     <a class="btn btn-wa" style="margin-top:.7rem" target="_blank" rel="noopener" href="${waLink('Halo LUMESKA BSD! Saya mau bertanya.')}">${IC.wa} WA Cabang BSD</a>
+    </div>
+   </div>
+  </div>
+  <div class="kontak-grid" style="margin-top:2rem">
+   <form class="form-card reveal" id="kontakForm">
+    <h2 style="font-size:1.4rem;font-weight:800;margin-bottom:1rem">Kirim pesan, lanjut ke WhatsApp</h2>
+    <div class="field"><label for="fNama">Nama</label><input id="fNama" required placeholder="Nama kamu"></div>
+    <div class="field"><label for="fCabang">Cabang</label><select id="fCabang"><option>Kemang — Jakarta Selatan</option><option>BSD — Tangerang</option><option>Belum yakin</option></select></div>
+    <div class="field"><label for="fKebutuhan">Kebutuhan</label><select id="fKebutuhan"><option>Konsultasi kulit dulu</option><option>Booking treatment</option><option>Tanya harga / paket</option><option>Lainnya</option></select></div>
+    <div class="field"><label for="fPesan">Pesan</label><textarea id="fPesan" rows="3" placeholder="Ceritakan singkat kebutuhanmu…"></textarea></div>
+    <button class="btn btn-wa wide" type="submit">${IC.wa} Kirim via WhatsApp</button>
+   </form>
+   <div>
+    <div class="form-card reveal" style="box-shadow:none">
+     <h2 style="font-size:1.4rem;font-weight:800;margin-bottom:1rem">Yang sering ditanya</h2>
+     <div style="display:grid;gap:.9rem;font-size:.9rem">
+      <div><b style="font-weight:600">Pembayaran bisa apa saja?</b><p class="tiny">QRIS, kartu debit/kredit, dan tunai. Pembayaran dilakukan di klinik setelah treatment — tidak ada transfer di muka.</p></div>
+      <div><b style="font-weight:600">Apakah konsultasi wajib?</b><p class="tiny">Ya, dan gratis. Ini cara kami memastikan treatment aman dan memang dibutuhkan kulitmu.</p></div>
+      <div><b style="font-weight:600">Bisa reschedule?</b><p class="tiny">Bisa, maksimal H-1 lewat WhatsApp tanpa biaya. Lewat dari itu, slot dianggap hangus.</p></div>
+      <div><b style="font-weight:600">Pria boleh treatment?</b><p class="tiny">Tentu saja. Sekitar 30% pasien kami pria — laser dan facial paling banyak diminati.</p></div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>`;
+}
+function bindKontak(){
+ const f=$('#kontakForm');if(!f)return;
+ f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('#fNama').value.trim();
+  if(!n){toast('Tulis nama dulu ya');$('#fNama').focus();return;}
+  const msg='Halo LUMESKA! Saya '+n+'. Cabang: '+$('#fCabang').value+'. Kebutuhan: '+$('#fKebutuhan').value+'. '+($('#fPesan').value.trim()?($('#fPesan').value.trim()):'')+' Terima kasih!';
+  window.open(waLink(msg),'_blank','noopener');
+  toast('Membuka WhatsApp…');
+ });
+}
+
+/* ================= 404 ================= */
+function view404(){
+ return `<section class="page-head wrap" style="padding:6rem 1rem"><span class="eyebrow">404</span><h1>Halaman ini tidak ditemukan</h1><p class="lead" style="margin-bottom:1.6rem">Sepertinya tautannya keliru. Yuk kembali ke beranda.</p><a class="btn btn-teal" href="#/">Kembali ke Beranda</a></section>`;
+}
+
+/* ================= ROUTER ================= */
+function parseQ(qs){const q={};if(qs)qs.split('&').forEach(p=>{const[k,v]=p.split('=');q[decodeURIComponent(k)]=decodeURIComponent(v||'');});return q;}
+function setActive(k){document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===k||(k==='layanan-detail'&&a.dataset.nav==='layanan')));}
+function route(){
+ const raw=location.hash.replace(/^#\/?/,'');
+ const[pathPart,queryPart]=raw.split('?');
+ const parts=pathPart.split('/').filter(Boolean);
+ const q=parseQ(queryPart);
+ const page=parts[0]||'';let html;
+ if(page==='')html=viewHome();
+ else if(page==='layanan'&&parts[1])html=viewDetail(parts[1]);
+ else if(page==='layanan')html=viewLayanan();
+ else if(page==='booking')html=viewBooking();
+ else if(page==='tim-dokter')html=viewTim();
+ else if(page==='tentang')html=viewTentang();
+ else if(page==='kontak')html=viewKontak();
+ else html=view404();
+ $('#app').innerHTML=html;
+ window.scrollTo(0,0);
+ initSplit($('#app'));observeAll($('#app'));initCounters($('#app'));
+ if(page==='layanan'&&!parts[1])bindLayanan(q);
+ if(page==='booking')bindBooking(q);
+ if(page==='kontak')bindKontak();
+ setActive(page==='layanan'&&parts[1]?'layanan-detail':page);
+ document.body.classList.toggle('on-booking',page==='booking');
+ document.body.classList.remove('menu-open');
+ document.title=({
+  '':'LUMESKA — Klinik Kecantikan Estetika',
+  layanan:parts[1]?(getLay(parts[1])?getLay(parts[1]).nama+' — LUMESKA':'Tidak ditemukan — LUMESKA'):'Layanan — LUMESKA',
+  booking:'Booking Jadwal — LUMESKA',
+  'tim-dokter':'Tim Dokter — LUMESKA',
+  tentang:'Tentang — LUMESKA',
+  kontak:'Kontak — LUMESKA'
+ })[page]||'LUMESKA';
+}
+
+/* ================= GLOBAL EVENTS ================= */
+document.addEventListener('click',e=>{
+ const lo=e.target.closest('[data-l]');
+ if(lo){bk.lay=lo.dataset.l;
+  const l=getLay(bk.lay);
+  if(l&&l.pengampu.length===1)bk.stf=l.pengampu[0];
+  else if(bk.stf&&bk.stf!=='flex'&&!l.pengampu.includes(bk.stf))bk.stf=null;
+  bk.date=null;bk.time=null;bkRefresh();return;}
+ const so=e.target.closest('[data-s]');
+ if(so){bk.stf=so.dataset.s;
+  if(bk.lay){const l=getLay(bk.lay);if(bk.stf!=='flex'&&!l.pengampu.includes(bk.stf)){bk.lay=LAYANAN.find(x=>x.pengampu.includes(bk.stf)).slug;toast('Treatment disesuaikan dengan pengampu pilihanmu');}}
+  if(bk.date){const okDay=bk.stf==='flex'||getStaff(bk.stf).hari.includes(HARI[new Date(bk.date+'T00:00:00').getDay()]);if(!okDay){bk.date=null;bk.time=null;toast('Pengampu ini tidak praktik di tanggal itu — pilih tanggal lain ya');}}
+  else bk.time=null;
+  bkRefresh();return;}
+ const dp=e.target.closest('.date-pill');
+ if(dp&&!dp.classList.contains('off')){bk.date=dp.dataset.d;bk.time=null;renderBkTanggal();renderBkSlot();updateBkSummary();return;}
+ const sl=e.target.closest('.slot');
+ if(sl&&!sl.classList.contains('off')){bk.time=sl.dataset.t;renderBkSlot();updateBkSummary();return;}
+ const cf=e.target.closest('#bkConfirm');
+ if(cf){
+  if(!bk.lay){toast('Pilih treatment dulu ya');return;}
+  if(!bk.stf){toast('Pilih dokter/terapis dulu');return;}
+  if(!bk.date||!bk.time){toast('Pilih tanggal & jam dulu');return;}
+  const nama=$('#bkNama').value.trim();
+  if(!nama){toast('Isi nama lengkapmu dulu');$('#bkNama').focus();return;}
+  const l=getLay(bk.lay);
+  const msg='Halo LUMESKA! Saya mau konfirmasi booking:\n'
+   +'• Treatment: '+l.nama+'\n'
+   +'• Pengampu: '+(bk.stf==='flex'?'diatur klinik':getStaff(bk.stf).nama)+'\n'
+   +'• Tanggal: '+fmtDateLong(new Date(bk.date+'T00:00:00'))+'\n'
+   +'• Jam: '+bk.time+'\n'
+   +'• Nama: '+nama
+   +($('#bkWa').value.trim()?('\n• WA: '+$('#bkWa').value.trim()):'')
+   +($('#bkNote').value.trim()?('\n• Catatan: '+$('#bkNote').value.trim()):'')
+   +'\nMohon konfirmasi slot ini. Terima kasih!';
+  window.open(waLink(msg),'_blank','noopener');
+  toast('Membuka WhatsApp — pengingat H-1 akan dikirim ✓');return;}
+ const bb=e.target.closest('#bkBarBtn');
+ if(bb){$('#bkSummary').scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'center'});setTimeout(()=>{const n=$('#bkNama');if(n)n.focus();},600);return;}
+ if(e.target.closest('#mobileMenu a'))document.body.classList.remove('menu-open');
+});
+$('#burger').addEventListener('click',()=>document.body.classList.toggle('menu-open'));
+window.addEventListener('scroll',()=>{
+ const y=window.scrollY;
+ $('#nav').classList.toggle('scrolled',y>8);
+ $('#toTop').classList.toggle('show',y>600);
+ const h=document.documentElement.scrollHeight-window.innerHeight;
+ $('#progress').style.width=(h>0?(y/h*100):0)+'%';
+},{passive:true});
+$('#toTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:REDUCED?'auto':'smooth'}));
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
