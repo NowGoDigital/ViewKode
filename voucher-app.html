@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SmartVoucher - Aplikasi Pembukuan</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- SheetJS untuk baca Excel -->
     <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
     <style>
         :root {
@@ -118,6 +117,9 @@
         .type-Ekuitas { background: rgba(139, 92, 246, 0.2); color: #8b5cf6; }
         .type-Pendapatan { background: rgba(59, 130, 246, 0.2); color: #3b82f6; }
         .type-Beban { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
+        /* ✅ BARU: Tipe Modal & Administratif */
+        .type-Modal { background: rgba(236, 72, 153, 0.2); color: #ec4899; }
+        .type-Administratif { background: rgba(99, 102, 241, 0.2); color: #6366f1; }
         .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(5px); z-index: 1000; align-items: center; justify-content: center; padding: 20px; }
         .modal-overlay.show { display: flex; }
         .modal { background: #1e293b; border: 1px solid var(--glass-border); border-radius: 20px; padding: 30px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; }
@@ -141,7 +143,6 @@
         .vl-desc { font-size: 0.9rem; }
         .vl-amount { font-weight: 700; color: var(--accent-glow); }
         .vl-date { color: var(--text-secondary); font-size: 0.85rem; }
-        /* Upload Excel Styles */
         .upload-zone { border: 2px dashed var(--glass-border); border-radius: 12px; padding: 30px; text-align: center; cursor: pointer; transition: var(--transition); background: rgba(255,255,255,0.02); margin-bottom: 20px; }
         .upload-zone:hover { border-color: var(--accent-glow); background: rgba(0, 242, 254, 0.05); }
         .upload-zone.dragover { border-color: var(--accent-glow); background: rgba(0, 242, 254, 0.1); }
@@ -202,7 +203,7 @@
                     Selamat datang di <strong>SmartVoucher</strong>! Aplikasi ini membantu Anda mencatat transaksi dengan dua jenis voucher:<br>
                     • <strong style="color: var(--success);">Slip Debet</strong> — untuk transaksi sederhana (satu akun debet, satu akun kredit)<br>
                     • <strong style="color: var(--warning);">Slip Umum</strong> — untuk transaksi kompleks (multi akun debet/kredit)<br><br>
-                    💡 <strong>Tips:</strong> Anda bisa mengimpor data COA secara massal melalui file Excel di menu <strong>Chart of Accounts</strong>.
+                    💡 <strong>Tips:</strong> Anda bisa mengimpor data COA secara massal melalui file Excel di menu <strong>Chart of Accounts</strong>. Tersedia 7 tipe akun: Aset, Kewajiban, Ekuitas, Modal, Pendapatan, Beban, dan Administratif.
                 </p>
             </div>
         </div>
@@ -296,8 +297,16 @@
                 <div class="coa-toolbar">
                     <div class="coa-toolbar-left">
                         <input type="text" class="search-box" id="coa-search" placeholder="🔍 Cari kode atau nama akun..." oninput="renderCoaTable()">
+                        <!-- ✅ BARU: Filter dengan 7 tipe -->
                         <select class="search-box" style="max-width: 200px;" id="coa-filter" onchange="renderCoaTable()">
-                            <option value="">Semua Tipe</option><option value="Aset">Aset</option><option value="Kewajiban">Kewajiban</option><option value="Ekuitas">Ekuitas</option><option value="Pendapatan">Pendapatan</option><option value="Beban">Beban</option>
+                            <option value="">Semua Tipe</option>
+                            <option value="Aset">Aset</option>
+                            <option value="Kewajiban">Kewajiban</option>
+                            <option value="Ekuitas">Ekuitas</option>
+                            <option value="Modal">Modal</option>
+                            <option value="Pendapatan">Pendapatan</option>
+                            <option value="Beban">Beban</option>
+                            <option value="Administratif">Administratif</option>
                         </select>
                     </div>
                     <div class="coa-toolbar-right">
@@ -327,7 +336,18 @@
             <h3 id="coa-modal-title">Tambah Akun Baru</h3>
             <div class="form-group"><label>Kode Akun</label><input type="text" id="coa-code" placeholder="Contoh: 1-1001"></div>
             <div class="form-group"><label>Nama Akun</label><input type="text" id="coa-name" placeholder="Contoh: Kas"></div>
-            <div class="form-group"><label>Tipe Akun</label><select id="coa-type"><option value="Aset">Aset</option><option value="Kewajiban">Kewajiban</option><option value="Ekuitas">Ekuitas</option><option value="Pendapatan">Pendapatan</option><option value="Beban">Beban</option></select></div>
+            <!-- ✅ BARU: Dropdown Tipe dengan 7 opsi -->
+            <div class="form-group"><label>Tipe Akun</label>
+                <select id="coa-type">
+                    <option value="Aset">Aset</option>
+                    <option value="Kewajiban">Kewajiban</option>
+                    <option value="Ekuitas">Ekuitas</option>
+                    <option value="Modal">Modal</option>
+                    <option value="Pendapatan">Pendapatan</option>
+                    <option value="Beban">Beban</option>
+                    <option value="Administratif">Administratif</option>
+                </select>
+            </div>
             <div class="form-group"><label>Saldo Normal</label><select id="coa-normal"><option value="Debet">Debet</option><option value="Kredit">Kredit</option></select></div>
             <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
                 <button class="btn btn-secondary" onclick="closeCoaModal()">Batal</button>
@@ -366,6 +386,7 @@
 
     <script>
         // ===== DATABASE COA =====
+        // ✅ BARU: Tambah akun Modal & Administratif
         let coaDatabase = JSON.parse(localStorage.getItem('coaDatabase')) || [
             { code: '1-1001', name: 'Kas', type: 'Aset', normal: 'Debet' },
             { code: '1-1002', name: 'Bank BCA', type: 'Aset', normal: 'Debet' },
@@ -383,6 +404,16 @@
             { code: '5-5002', name: 'Beban Sewa', type: 'Beban', normal: 'Debet' },
             { code: '5-5003', name: 'Beban Listrik & Air', type: 'Beban', normal: 'Debet' },
             { code: '5-5004', name: 'Beban Perlengkapan', type: 'Beban', normal: 'Debet' },
+            // ✅ BARU: Akun Modal
+            { code: '6-6001', name: 'Setoran Modal Tunai', type: 'Modal', normal: 'Kredit' },
+            { code: '6-6002', name: 'Setoran Modal Aset', type: 'Modal', normal: 'Kredit' },
+            { code: '6-6003', name: 'Pengambilan Modal (Prive)', type: 'Modal', normal: 'Debet' },
+            { code: '6-6004', name: 'Tambahan Modal Setoran', type: 'Modal', normal: 'Kredit' },
+            // ✅ BARU: Akun Administratif
+            { code: '7-7001', name: 'Biaya Administrasi Bank', type: 'Administratif', normal: 'Debet' },
+            { code: '7-7002', name: 'Biaya Materai & Perangko', type: 'Administratif', normal: 'Debet' },
+            { code: '7-7003', name: 'Biaya Legal & Notaris', type: 'Administratif', normal: 'Debet' },
+            { code: '7-7004', name: 'Biaya Izin & Perizinan', type: 'Administratif', normal: 'Debet' },
         ];
         let vouchers = JSON.parse(localStorage.getItem('vouchers')) || [];
         let editingCoaCode = null;
@@ -594,12 +625,18 @@
 
         // ===== EXCEL UPLOAD FEATURE =====
         function downloadTemplate() {
+            // ✅ BARU: Template dengan 7 tipe termasuk Modal & Administratif
             const template = [
                 { 'Kode': '1-1001', 'Nama Akun': 'Kas', 'Tipe': 'Aset', 'Normal': 'Debet' },
                 { 'Kode': '1-1002', 'Nama Akun': 'Bank BCA', 'Tipe': 'Aset', 'Normal': 'Debet' },
                 { 'Kode': '2-2001', 'Nama Akun': 'Utang Usaha', 'Tipe': 'Kewajiban', 'Normal': 'Kredit' },
+                { 'Kode': '3-3001', 'Nama Akun': 'Modal Pemilik', 'Tipe': 'Ekuitas', 'Normal': 'Kredit' },
+                { 'Kode': '6-6001', 'Nama Akun': 'Setoran Modal Tunai', 'Tipe': 'Modal', 'Normal': 'Kredit' },
+                { 'Kode': '6-6003', 'Nama Akun': 'Pengambilan Modal (Prive)', 'Tipe': 'Modal', 'Normal': 'Debet' },
                 { 'Kode': '4-4001', 'Nama Akun': 'Pendapatan Penjualan', 'Tipe': 'Pendapatan', 'Normal': 'Kredit' },
-                { 'Kode': '5-5001', 'Nama Akun': 'Beban Gaji', 'Tipe': 'Beban', 'Normal': 'Debet' }
+                { 'Kode': '5-5001', 'Nama Akun': 'Beban Gaji', 'Tipe': 'Beban', 'Normal': 'Debet' },
+                { 'Kode': '7-7001', 'Nama Akun': 'Biaya Administrasi Bank', 'Tipe': 'Administratif', 'Normal': 'Debet' },
+                { 'Kode': '7-7003', 'Nama Akun': 'Biaya Legal & Notaris', 'Tipe': 'Administratif', 'Normal': 'Debet' }
             ];
             const ws = XLSX.utils.json_to_sheet(template);
             const wb = XLSX.utils.book_new();
@@ -632,17 +669,17 @@
                 }
             };
             reader.readAsArrayBuffer(file);
-            event.target.value = ''; // reset input
+            event.target.value = '';
         }
 
         function processExcelData(data) {
-            const validTypes = ['Aset', 'Kewajiban', 'Ekuitas', 'Pendapatan', 'Beban'];
+            // ✅ BARU: validTypes sekarang 7 tipe
+            const validTypes = ['Aset', 'Kewajiban', 'Ekuitas', 'Modal', 'Pendapatan', 'Beban', 'Administratif'];
             const validNormals = ['Debet', 'Kredit'];
             const errors = [];
             const parsed = [];
 
             data.forEach((row, idx) => {
-                // Normalisasi nama kolom (case-insensitive, trim)
                 const normalized = {};
                 Object.keys(row).forEach(key => {
                     const k = key.trim().toLowerCase();
@@ -652,13 +689,13 @@
                     else if (k === 'normal' || k === 'saldo normal') normalized.normal = String(row[key]).trim();
                 });
 
-                const rowNum = idx + 2; // +2 karena header row 1, data mulai row 2
+                const rowNum = idx + 2;
                 const rowErrors = [];
 
                 if (!normalized.code) rowErrors.push('Kode kosong');
                 if (!normalized.name) rowErrors.push('Nama kosong');
                 if (!normalized.type) rowErrors.push('Tipe kosong');
-                else if (!validTypes.includes(normalized.type)) rowErrors.push(`Tipe '${normalized.type}' tidak valid`);
+                else if (!validTypes.includes(normalized.type)) rowErrors.push(`Tipe '${normalized.type}' tidak valid. Pilih: ${validTypes.join(', ')}`);
                 if (!normalized.normal) rowErrors.push('Normal kosong');
                 else if (!validNormals.includes(normalized.normal)) rowErrors.push(`Normal '${normalized.normal}' tidak valid`);
 
@@ -687,7 +724,7 @@
                 <div class="stat-row"><span>Total baris di Excel:</span><span><strong>${totalRows}</strong></span></div>
                 <div class="stat-row"><span>✅ Data valid:</span><span class="stat-ok"><strong>${parsed.length}</strong></span></div>
                 <div class="stat-row"><span>➕ Akun baru (akan ditambah):</span><span class="stat-ok"><strong>${newCount}</strong></span></div>
-                <div class="stat-row"><span>⚠️ Kode sudah ada (akan di-skip/update):</span><span class="stat-skip"><strong>${existingCount}</strong></span></div>
+                <div class="stat-row"><span>⚠️ Kode sudah ada (akan di-skip):</span><span class="stat-skip"><strong>${existingCount}</strong></span></div>
                 <div class="stat-row"><span>❌ Baris error:</span><span class="stat-err"><strong>${errors.length}</strong></span></div>
             `;
             document.getElementById('import-summary').innerHTML = summaryHtml;
@@ -714,14 +751,12 @@
 
         function confirmImport() {
             const { parsed, errors } = pendingImportData;
-            let added = 0, updated = 0, skipped = 0;
+            let added = 0, skipped = 0;
 
             if (selectedImportMode === 'replace') {
-                // Ganti semua data
                 coaDatabase = parsed.map(p => ({ ...p }));
                 added = parsed.length;
             } else {
-                // Merge: tambah baru, skip yang sudah ada
                 parsed.forEach(p => {
                     const idx = coaDatabase.findIndex(c => c.code === p.code);
                     if (idx >= 0) {
