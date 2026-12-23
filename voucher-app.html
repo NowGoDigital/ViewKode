@@ -65,30 +65,94 @@
         .journal-column { background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 12px; padding: 14px; min-width: 0; overflow: hidden; }
         .journal-column.debet-col { border-left: 3px solid var(--success); }
         .journal-column.kredit-col { border-left: 3px solid var(--danger); }
-        .column-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
+
+        /* ===== COLUMN HEADER (3 elemen sejajar) ===== */
+        .column-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 12px; gap: 6px; flex-wrap: wrap;
+        }
         .column-title { font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; }
         .column-title .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
         .debet-col .dot { background: var(--success); box-shadow: 0 0 8px var(--success); }
         .kredit-col .dot { background: var(--danger); box-shadow: 0 0 8px var(--danger); }
-        .column-mode-select { padding: 6px 10px; background: rgba(255,255,255,0.08); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--text-primary); font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: var(--transition); max-width: 160px; }
-        .column-mode-select:focus { outline: none; border-color: var(--accent-glow); }
-        .column-mode-select option { background: #1e293b; color: white; }
-        .account-row { display: flex; gap: 6px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 6px; }
-        .account-coa-select, .account-rekening-input { flex: 1; min-width: 0; padding: 10px 10px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--text-primary); font-size: 0.85rem; transition: var(--transition); }
-        .account-coa-select:focus, .account-rekening-input:focus { outline: none; border-color: var(--accent-glow); }
-        .account-coa-select option, .account-rekening-input option { background: #1e293b; color: white; }
-        .account-ledger { flex: 1; min-width: 0; padding: 10px 12px; background: rgba(0, 242, 254, 0.05); border: 1px solid rgba(0, 242, 254, 0.2); border-radius: 8px; color: var(--accent-glow); font-size: 0.85rem; font-weight: 600; font-style: italic; }
-        .account-ledger.empty { background: rgba(255,255,255,0.03); border-color: var(--glass-border); color: var(--text-secondary); font-style: normal; }
-        .account-amount { flex: 0 0 130px; width: 130px; padding: 10px 10px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--text-primary); font-size: 0.9rem; font-weight: 600; text-align: right; }
-        .account-amount:focus { outline: none; border-color: var(--accent-glow); }
-        .account-row.multi { padding-bottom: 8px; border-bottom: 1px dashed rgba(255,255,255,0.08); }
-        .account-row.multi:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-        .account-row.multi .account-coa-select, .account-row.multi .account-rekening-input { font-size: 0.8rem; padding: 8px; }
-        .account-row.multi .account-ledger { font-size: 0.8rem; padding: 8px 10px; }
-        .account-row.multi .account-amount { flex: 0 0 110px; width: 110px; font-size: 0.8rem; padding: 8px; }
-        .account-row.multi .account-desc { flex: 1 1 100%; padding: 6px 10px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; color: var(--text-secondary); font-size: 0.75rem; margin-top: 4px; }
-        .account-row.multi .account-desc::placeholder { color: rgba(255,255,255,0.3); }
-        .account-row.multi .account-desc:focus { outline: none; border-color: var(--accent-glow); color: var(--text-primary); }
+        .column-controls { display: flex; gap: 6px; align-items: center; }
+        .column-mode-select, .column-account-select {
+            padding: 6px 10px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .column-mode-select { max-width: 140px; }
+        .column-account-select { max-width: 220px; }
+        .column-mode-select:focus, .column-account-select:focus { outline: none; border-color: var(--accent-glow); }
+        .column-mode-select option, .column-account-select option { background: #1e293b; color: white; }
+
+        /* ===== SLIP DEBET: Single row dengan 2 field readonly ===== */
+        .single-row { display: flex; flex-direction: column; gap: 8px; }
+        .single-row .field-group { display: flex; gap: 8px; }
+        .single-row .field-box {
+            flex: 1;
+            padding: 10px 12px;
+            background: rgba(0, 242, 254, 0.05);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            border-radius: 8px;
+            color: var(--accent-glow);
+            font-size: 0.85rem;
+            font-weight: 600;
+            font-style: italic;
+            min-height: 20px;
+            display: flex;
+            align-items: center;
+        }
+        .single-row .field-box.empty {
+            background: rgba(255,255,255,0.03);
+            border-color: var(--glass-border);
+            color: var(--text-secondary);
+            font-style: normal;
+        }
+        .single-row .field-label {
+            font-size: 0.65rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        /* ===== SLIP UMUM: Multi row ===== */
+        .account-row { display: flex; gap: 6px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 6px; padding-bottom: 8px; border-bottom: 1px dashed rgba(255,255,255,0.08); }
+        .account-row:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .account-row .row-select { flex: 1; min-width: 0; padding: 8px 10px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--text-primary); font-size: 0.8rem; transition: var(--transition); }
+        .account-row .row-select:focus { outline: none; border-color: var(--accent-glow); }
+        .account-row .row-select option { background: #1e293b; color: white; }
+        .account-row .row-field {
+            flex: 1; min-width: 0;
+            padding: 8px 10px;
+            background: rgba(0, 242, 254, 0.05);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            border-radius: 8px;
+            color: var(--accent-glow);
+            font-size: 0.8rem;
+            font-weight: 600;
+            font-style: italic;
+        }
+        .account-row .row-field.empty {
+            background: rgba(255,255,255,0.03);
+            border-color: var(--glass-border);
+            color: var(--text-secondary);
+            font-style: normal;
+        }
+        .account-row .row-amount { flex: 0 0 110px; width: 110px; padding: 8px 10px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--text-primary); font-size: 0.8rem; font-weight: 600; text-align: right; }
+        .account-row .row-amount:focus { outline: none; border-color: var(--accent-glow); }
+        .account-row .row-desc { flex: 1 1 100%; padding: 6px 10px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; color: var(--text-secondary); font-size: 0.75rem; margin-top: 4px; }
+        .account-row .row-desc::placeholder { color: rgba(255,255,255,0.3); }
+        .account-row .row-desc:focus { outline: none; border-color: var(--accent-glow); color: var(--text-primary); }
+
         .btn-remove { width: 30px; height: 30px; border-radius: 8px; border: none; background: rgba(239, 68, 68, 0.15); color: var(--danger); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); flex-shrink: 0; }
         .btn-remove:hover { background: rgba(239, 68, 68, 0.3); }
         .btn-add { width: 100%; padding: 8px; margin-top: 6px; background: rgba(255,255,255,0.05); border: 1px dashed var(--glass-border); border-radius: 8px; color: var(--text-secondary); cursor: pointer; font-size: 0.8rem; transition: var(--transition); }
@@ -201,7 +265,7 @@
             * { color: black !important; }
         }
         @media (max-width: 1200px) { .main-content { padding: 20px; max-width: calc(100vw - var(--sidebar-width) - 40px); } .journal-grid { gap: 10px; } .journal-column { padding: 12px; } }
-        @media (max-width: 900px) { .hamburger { display: block; } .sidebar { left: -100%; top: 0; bottom: 0; border-radius: 0 24px 24px 0; } .sidebar.open { left: 0; } .main-content { margin-left: 0; padding: 80px 20px 20px; max-width: 100vw; } .voucher-info-grid { grid-template-columns: 1fr; } .journal-grid { grid-template-columns: 1fr; } .voucher-list-item { grid-template-columns: 1fr 1fr; gap: 10px; } .coa-toolbar { flex-direction: column; align-items: stretch; } .coa-toolbar-left, .coa-toolbar-right { width: 100%; } .import-options { grid-template-columns: 1fr; } .column-header { flex-direction: column; align-items: flex-start; } }
+        @media (max-width: 900px) { .hamburger { display: block; } .sidebar { left: -100%; top: 0; bottom: 0; border-radius: 0 24px 24px 0; } .sidebar.open { left: 0; } .main-content { margin-left: 0; padding: 80px 20px 20px; max-width: 100vw; } .voucher-info-grid { grid-template-columns: 1fr; } .journal-grid { grid-template-columns: 1fr; } .voucher-list-item { grid-template-columns: 1fr 1fr; gap: 10px; } .coa-toolbar { flex-direction: column; align-items: stretch; } .coa-toolbar-left, .coa-toolbar-right { width: 100%; } .import-options { grid-template-columns: 1fr; } .column-header { flex-direction: column; align-items: flex-start; } .column-controls { width: 100%; } .column-mode-select, .column-account-select { flex: 1; } }
     </style>
 </head>
 <body>
@@ -239,7 +303,7 @@
                     Selamat datang di <strong>SmartVoucher</strong>!<br>
                     • <strong style="color: var(--success);">Slip Debet</strong> — transaksi sederhana (1 akun debet vs 1 akun kredit)<br>
                     • <strong style="color: var(--warning);">Slip Umum</strong> — transaksi kompleks (multi akun debet/kredit)<br><br>
-                    💡 Setiap baris jurnal otomatis menampilkan <strong>Nama Buku Besar</strong> dari COA atau Rekening Tabungan yang dipilih.
+                    💡 Pilih mode & akun di header kolom, field Nama Akun & Nama Buku Besar terisi otomatis.
                 </p>
             </div>
         </div>
@@ -282,31 +346,63 @@
                         <div id="terbilang-debet" style="font-size: 0.8rem; color: var(--text-secondary); font-style: italic; min-height: 20px;">-</div>
                     </div>
                 </div>
+
                 <p class="journal-section-title">📒 Jurnal Akuntansi</p>
                 <div class="journal-grid">
                     <div class="journal-column debet-col">
+                        <!-- HEADER: Title + Mode + Pilih Akun -->
                         <div class="column-header">
                             <span class="column-title"><span class="dot"></span> Akun Debet</span>
-                            <select class="column-mode-select" id="mode-debet-debet" onchange="applyColumnMode('debet','debet')">
-                                <option value="coa">📒 Akun COA</option>
-                                <option value="rekening">🏦 No. Rekening</option>
-                            </select>
+                            <div class="column-controls">
+                                <select class="column-mode-select" id="mode-debet-debet" onchange="applyColumnMode('debet','debet')">
+                                    <option value="coa">📒 Akun COA</option>
+                                    <option value="rekening">🏦 No. Rekening</option>
+                                </select>
+                                <select class="column-account-select" id="pick-debet-debet" onchange="handleHeaderPick('debet','debet')">
+                                    <option value="">-- Pilih --</option>
+                                </select>
+                            </div>
                         </div>
-                        <div id="debet-accounts-debet"></div>
+                        <!-- BODY: 2 field readonly -->
+                        <div class="single-row" id="debet-accounts-debet">
+                            <div>
+                                <div class="field-label">Nama Akun / Pemilik</div>
+                                <div class="field-box empty" id="debet-name-debet">-</div>
+                            </div>
+                            <div>
+                                <div class="field-label">Nama Buku Besar</div>
+                                <div class="field-box empty" id="debet-ledger-debet">-</div>
+                            </div>
+                        </div>
                         <div class="column-total"><span>Total Debet</span><span class="amount" id="total-debet-debet">Rp 0</span></div>
                     </div>
                     <div class="journal-column kredit-col">
                         <div class="column-header">
                             <span class="column-title"><span class="dot"></span> Akun Kredit</span>
-                            <select class="column-mode-select" id="mode-kredit-debet" onchange="applyColumnMode('kredit','debet')">
-                                <option value="coa">📒 Akun COA</option>
-                                <option value="rekening">🏦 No. Rekening</option>
-                            </select>
+                            <div class="column-controls">
+                                <select class="column-mode-select" id="mode-kredit-debet" onchange="applyColumnMode('kredit','debet')">
+                                    <option value="coa">📒 Akun COA</option>
+                                    <option value="rekening">🏦 No. Rekening</option>
+                                </select>
+                                <select class="column-account-select" id="pick-kredit-debet" onchange="handleHeaderPick('kredit','debet')">
+                                    <option value="">-- Pilih --</option>
+                                </select>
+                            </div>
                         </div>
-                        <div id="kredit-accounts-debet"></div>
+                        <div class="single-row" id="kredit-accounts-debet">
+                            <div>
+                                <div class="field-label">Nama Akun / Pemilik</div>
+                                <div class="field-box empty" id="kredit-name-debet">-</div>
+                            </div>
+                            <div>
+                                <div class="field-label">Nama Buku Besar</div>
+                                <div class="field-box empty" id="kredit-ledger-debet">-</div>
+                            </div>
+                        </div>
                         <div class="column-total"><span>Total Kredit</span><span class="amount" id="total-kredit-debet">Rp 0</span></div>
                     </div>
                 </div>
+
                 <div class="balance-indicator" id="balance-debet">
                     <div><div class="balance-label">Status Balance</div><div class="balance-value" id="balance-diff-debet">Selisih: Rp 0</div></div>
                     <span class="balance-status">BALANCED</span>
@@ -342,10 +438,12 @@
                     <div class="journal-column debet-col">
                         <div class="column-header">
                             <span class="column-title"><span class="dot"></span> Akun Debet</span>
-                            <select class="column-mode-select" id="mode-debet-umum" onchange="applyColumnMode('debet','umum')">
-                                <option value="coa">📒 Akun COA</option>
-                                <option value="rekening">🏦 No. Rekening</option>
-                            </select>
+                            <div class="column-controls">
+                                <select class="column-mode-select" id="mode-debet-umum" onchange="applyColumnMode('debet','umum')">
+                                    <option value="coa">📒 Akun COA</option>
+                                    <option value="rekening">🏦 No. Rekening</option>
+                                </select>
+                            </div>
                         </div>
                         <div id="debet-accounts-umum"></div>
                         <button class="btn-add" onclick="addAccountRow('debet-accounts-umum','umum',true)">+ Tambah Akun Debet</button>
@@ -354,10 +452,12 @@
                     <div class="journal-column kredit-col">
                         <div class="column-header">
                             <span class="column-title"><span class="dot"></span> Akun Kredit</span>
-                            <select class="column-mode-select" id="mode-kredit-umum" onchange="applyColumnMode('kredit','umum')">
-                                <option value="coa">📒 Akun COA</option>
-                                <option value="rekening">🏦 No. Rekening</option>
-                            </select>
+                            <div class="column-controls">
+                                <select class="column-mode-select" id="mode-kredit-umum" onchange="applyColumnMode('kredit','umum')">
+                                    <option value="coa">📒 Akun COA</option>
+                                    <option value="rekening">🏦 No. Rekening</option>
+                                </select>
+                            </div>
                         </div>
                         <div id="kredit-accounts-umum"></div>
                         <button class="btn-add" onclick="addAccountRow('kredit-accounts-umum','umum',true)">+ Tambah Akun Kredit</button>
@@ -445,7 +545,7 @@
         </div>
     </div>
 
-    <!-- MODAL REKENING (3 KOLOM SAJA) -->
+    <!-- MODAL REKENING -->
     <div class="modal-overlay" id="rek-modal">
         <div class="modal">
             <h3 id="rek-modal-title">Tambah Rekening Baru</h3>
@@ -542,7 +642,7 @@
             { code: '7-7004', name: 'Biaya Izin & Perizinan', ledgerName: 'Beban Legalitas', type: 'Administratif', normal: 'Debet' },
         ];
 
-        // ===== DATABASE REKENING (3 KOLOM SAJA) =====
+        // ===== DATABASE REKENING (3 KOLOM) =====
         let rekeningDatabase = JSON.parse(localStorage.getItem('rekeningDatabase')) || [
             { number: '0123456789', name: 'Ahmad Fauzi', ledgerName: 'Rekening a.n. Ahmad Fauzi' },
             { number: '9876543210', name: 'Siti Aminah', ledgerName: 'Rekening a.n. Siti Aminah' },
@@ -561,16 +661,44 @@
 
         function setTextIf(id, text) { const el = document.getElementById(id); if (el) el.textContent = text; }
 
-        function getCoaLedgerName(code) {
+        function getCoaData(code) {
             const acc = coaDatabase.find(a => a.code === code);
-            if (!acc) return '';
-            return acc.ledgerName || acc.name;
+            if (!acc) return null;
+            return {
+                name: acc.name,
+                ledgerName: acc.ledgerName || acc.name
+            };
         }
 
-        function getRekeningLedgerName(number) {
+        function getRekeningData(number) {
             const rek = rekeningDatabase.find(r => r.number === number);
-            if (!rek) return '';
-            return rek.ledgerName || `Rekening a.n. ${rek.name}`;
+            if (!rek) return null;
+            return {
+                name: rek.name,
+                ledgerName: rek.ledgerName || `Rekening a.n. ${rek.name}`
+            };
+        }
+
+        // Populate dropdown pilih akun di header (Slip Debet)
+        function populateHeaderPick(column, type) {
+            const modeSelect = document.getElementById(`mode-${column}-${type}`);
+            const pickSelect = document.getElementById(`pick-${column}-${type}`);
+            if (!modeSelect || !pickSelect) return;
+
+            const mode = modeSelect.value;
+            let options = '<option value="">-- Pilih --</option>';
+
+            if (mode === 'coa') {
+                coaDatabase.forEach(a => {
+                    options += `<option value="${a.code}">${a.code} - ${a.name}</option>`;
+                });
+            } else {
+                rekeningDatabase.forEach(r => {
+                    options += `<option value="${r.number}">${r.number} - ${r.name}</option>`;
+                });
+            }
+            pickSelect.innerHTML = options;
+            pickSelect.value = '';
         }
 
         function init() {
@@ -578,15 +706,13 @@
             document.getElementById('date-debet-top').value = today;
             document.getElementById('date-umum-top').value = today;
 
-            addAccountRow('debet-accounts-debet', 'debet', false);
-            addAccountRow('kredit-accounts-debet', 'debet', false);
+            // Populate dropdown header Slip Debet
+            populateHeaderPick('debet', 'debet');
+            populateHeaderPick('kredit', 'debet');
+
+            // Init Slip Umum rows
             addAccountRow('debet-accounts-umum', 'umum', true);
             addAccountRow('kredit-accounts-umum', 'umum', true);
-
-            applyColumnMode('debet', 'debet');
-            applyColumnMode('kredit', 'debet');
-            applyColumnMode('debet', 'umum');
-            applyColumnMode('kredit', 'umum');
 
             updateVoucherNumbers();
             renderCoaTable();
@@ -631,36 +757,106 @@
             }
         });
 
+        // ===== SLIP DEBET: Handle pilih akun di header =====
+        function handleHeaderPick(column, type) {
+            const pickSelect = document.getElementById(`pick-${column}-${type}`);
+            const modeSelect = document.getElementById(`mode-${column}-${type}`);
+            const mode = modeSelect.value;
+            const value = pickSelect.value;
+
+            const nameField = document.getElementById(`${column}-name-${type}`);
+            const ledgerField = document.getElementById(`${column}-ledger-${type}`);
+
+            if (!value) {
+                nameField.textContent = '-';
+                nameField.classList.add('empty');
+                ledgerField.textContent = '-';
+                ledgerField.classList.add('empty');
+                return;
+            }
+
+            let data;
+            if (mode === 'coa') {
+                data = getCoaData(value);
+            } else {
+                data = getRekeningData(value);
+            }
+
+            if (data) {
+                nameField.textContent = data.name;
+                nameField.classList.remove('empty');
+                ledgerField.textContent = data.ledgerName;
+                ledgerField.classList.remove('empty');
+            } else {
+                nameField.textContent = '-';
+                nameField.classList.add('empty');
+                ledgerField.textContent = '-';
+                ledgerField.classList.add('empty');
+            }
+        }
+
+        // Saat mode berubah, reset & repopulate dropdown
+        function applyColumnMode(column, type) {
+            populateHeaderPick(column, type);
+            // Reset field
+            const nameField = document.getElementById(`${column}-name-${type}`);
+            const ledgerField = document.getElementById(`${column}-ledger-${type}`);
+            if (nameField) { nameField.textContent = '-'; nameField.classList.add('empty'); }
+            if (ledgerField) { ledgerField.textContent = '-'; ledgerField.classList.add('empty'); }
+
+            // Untuk Slip Umum: reset semua baris
+            const container = document.getElementById(`${column}-accounts-${type}`);
+            if (container && type === 'umum') {
+                container.querySelectorAll('.account-row').forEach(row => {
+                    const rowSelect = row.querySelector('.row-select');
+                    const nameField = row.querySelector('.row-name');
+                    const ledgerField = row.querySelector('.row-ledger');
+                    if (rowSelect) rowSelect.value = '';
+                    if (nameField) { nameField.textContent = '-'; nameField.classList.add('empty'); }
+                    if (ledgerField) { ledgerField.textContent = '-'; ledgerField.classList.add('empty'); }
+                });
+            }
+        }
+
+        // ===== SLIP UMUM: Multi row =====
         function addAccountRow(containerId, type, showDesc = true) {
             const container = document.getElementById(containerId);
             const row = document.createElement('div');
-            row.className = 'account-row' + (showDesc ? ' multi' : '');
+            row.className = 'account-row';
 
-            const coaOptions = coaDatabase.map(a => `<option value="${a.code}">${a.code} - ${a.name}</option>`).join('');
-            const rekOptions = rekeningDatabase.map(r => `<option value="${r.number}">${r.number} - ${r.name}</option>`).join('');
+            const modeSelect = document.getElementById(containerId.replace('accounts-', 'mode-'));
+            const mode = modeSelect ? modeSelect.value : 'coa';
+
+            let options = '<option value="">-- Pilih --</option>';
+            if (mode === 'coa') {
+                coaDatabase.forEach(a => { options += `<option value="${a.code}">${a.code} - ${a.name}</option>`; });
+            } else {
+                rekeningDatabase.forEach(r => { options += `<option value="${r.number}">${r.number} - ${r.name}</option>`; });
+            }
 
             row.innerHTML = `
-                <select class="account-coa-select" onchange="handleAccountChange(this, '${type}')">
-                    <option value="">-- Pilih Akun COA --</option>
-                    ${coaOptions}
+                <select class="row-select" onchange="handleRowChange(this, '${type}')">
+                    ${options}
                 </select>
-                <select class="account-rekening-input" style="display: none;" onchange="handleAccountChange(this, '${type}')">
-                    <option value="">-- Pilih Rekening --</option>
-                    ${rekOptions}
-                </select>
-                <input type="text" class="account-ledger empty" placeholder="Nama Buku Besar (otomatis)" readonly>
-                ${showDesc ? `<input type="text" class="account-amount" placeholder="Nominal" inputmode="numeric">` : ''}
+                <div class="row-field empty" style="flex: 1; min-width: 0;">-</div>
+                <div class="row-field empty" style="flex: 1; min-width: 0;">-</div>
+                ${showDesc ? `<input type="text" class="row-amount" placeholder="Nominal" inputmode="numeric">` : ''}
                 ${showDesc ? `
                     <button class="btn-remove" onclick="this.parentElement.remove(); updateTotals('${type}')">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                     </button>
-                    <input type="text" class="account-desc" placeholder="Keterangan baris ini (opsional)...">
+                    <input type="text" class="row-desc" placeholder="Keterangan baris ini (opsional)...">
                 ` : ''}
             `;
             container.appendChild(row);
 
+            const nameField = row.querySelector('.row-field:nth-child(2)');
+            const ledgerField = row.querySelector('.row-field:nth-child(3)');
+            nameField.dataset.role = 'name';
+            ledgerField.dataset.role = 'ledger';
+
             if (showDesc) {
-                row.querySelector('.account-amount').addEventListener('input', (e) => {
+                row.querySelector('.row-amount').addEventListener('input', (e) => {
                     let val = e.target.value.replace(/\D/g, '');
                     e.target.value = val ? parseInt(val).toLocaleString('id-ID') : '';
                     updateTotals(type);
@@ -668,55 +864,44 @@
             }
         }
 
-        function handleAccountChange(selectEl, type) {
+        function handleRowChange(selectEl, type) {
             const row = selectEl.closest('.account-row');
-            const coaSelect = row.querySelector('.account-coa-select');
-            const rekSelect = row.querySelector('.account-rekening-input');
-            const ledgerField = row.querySelector('.account-ledger');
+            const nameField = row.querySelector('[data-role="name"]');
+            const ledgerField = row.querySelector('[data-role="ledger"]');
+            const value = selectEl.value;
 
-            let ledgerName = '';
-            if (selectEl === coaSelect && coaSelect.value) {
-                ledgerName = getCoaLedgerName(coaSelect.value);
-                rekSelect.value = '';
-            } else if (selectEl === rekSelect && rekSelect.value) {
-                ledgerName = getRekeningLedgerName(rekSelect.value);
-                coaSelect.value = '';
+            if (!value) {
+                nameField.textContent = '-';
+                nameField.classList.add('empty');
+                ledgerField.textContent = '-';
+                ledgerField.classList.add('empty');
+                return;
             }
 
-            if (ledgerName) {
-                ledgerField.textContent = ledgerName;
+            const container = row.parentElement;
+            const columnId = container.id;
+            const column = columnId.split('-')[0];
+            const modeSelect = document.getElementById(`mode-${column}-${type}`);
+            const mode = modeSelect ? modeSelect.value : 'coa';
+
+            let data;
+            if (mode === 'coa') {
+                data = getCoaData(value);
+            } else {
+                data = getRekeningData(value);
+            }
+
+            if (data) {
+                nameField.textContent = data.name;
+                nameField.classList.remove('empty');
+                ledgerField.textContent = data.ledgerName;
                 ledgerField.classList.remove('empty');
             } else {
-                ledgerField.textContent = 'Nama Buku Besar (otomatis)';
+                nameField.textContent = '-';
+                nameField.classList.add('empty');
+                ledgerField.textContent = '-';
                 ledgerField.classList.add('empty');
             }
-            updateTotals(type);
-        }
-
-        function applyColumnMode(column, type) {
-            const modeSelect = document.getElementById(`mode-${column}-${type}`);
-            if (!modeSelect) return;
-            const mode = modeSelect.value;
-            const container = document.getElementById(`${column}-accounts-${type}`);
-            if (!container) return;
-
-            container.querySelectorAll('.account-row').forEach(row => {
-                const coaSelect = row.querySelector('.account-coa-select');
-                const rekSelect = row.querySelector('.account-rekening-input');
-                const ledgerField = row.querySelector('.account-ledger');
-
-                if (mode === 'coa') {
-                    coaSelect.style.display = '';
-                    rekSelect.style.display = 'none';
-                    rekSelect.value = '';
-                } else {
-                    coaSelect.style.display = 'none';
-                    rekSelect.style.display = '';
-                    coaSelect.value = '';
-                }
-                ledgerField.textContent = 'Nama Buku Besar (otomatis)';
-                ledgerField.classList.add('empty');
-            });
         }
 
         function parseAmount(str) { return parseInt((str || '').replace(/\D/g, '')) || 0; }
@@ -725,8 +910,8 @@
             const d = document.getElementById(`debet-accounts-${type}`);
             const k = document.getElementById(`kredit-accounts-${type}`);
             let tD = 0, tK = 0;
-            d.querySelectorAll('.account-amount').forEach(i => tD += parseAmount(i.value));
-            k.querySelectorAll('.account-amount').forEach(i => tK += parseAmount(i.value));
+            d.querySelectorAll('.row-amount').forEach(i => tD += parseAmount(i.value));
+            k.querySelectorAll('.row-amount').forEach(i => tK += parseAmount(i.value));
             setTextIf(`total-debet-${type}`, 'Rp ' + tD.toLocaleString('id-ID'));
             setTextIf(`total-kredit-${type}`, 'Rp ' + tK.toLocaleString('id-ID'));
             const diff = Math.abs(tD - tK);
@@ -770,41 +955,79 @@
 
         function updateVoucherNumbers() { setTextIf('voucher-no-umum', generateVoucherNumber('umum')); }
 
-        function readAccountRow(r) {
+        // Baca data Slip Debet dari header
+        function readDebetRow(column, type) {
+            const modeSelect = document.getElementById(`mode-${column}-${type}`);
+            const pickSelect = document.getElementById(`pick-${column}-${type}`);
+            const nameField = document.getElementById(`${column}-name-${type}`);
+            const ledgerField = document.getElementById(`${column}-ledger-${type}`);
+
+            const mode = modeSelect.value;
+            const value = pickSelect.value;
+            if (!value) return null;
+
+            const headerAmount = parseAmount(document.getElementById(`amount-${type}`).value);
+            const nameText = nameField && !nameField.classList.contains('empty') ? nameField.textContent : '';
+            const ledgerText = ledgerField && !ledgerField.classList.contains('empty') ? ledgerField.textContent : '';
+
+            if (mode === 'coa') {
+                const acc = coaDatabase.find(a => a.code === value);
+                return {
+                    mode: 'coa', code: value,
+                    accountName: acc ? acc.name : value,
+                    ledgerName: ledgerText || (acc ? (acc.ledgerName || acc.name) : ''),
+                    amount: headerAmount
+                };
+            } else {
+                const rek = rekeningDatabase.find(r => r.number === value);
+                return {
+                    mode: 'rekening',
+                    rekeningNumber: value,
+                    rekeningName: rek ? rek.name : '',
+                    ledgerName: ledgerText || (rek ? `Rekening a.n. ${rek.name}` : ''),
+                    amount: headerAmount
+                };
+            }
+        }
+
+        // Baca data Slip Umum dari baris
+        function readUmumRow(r) {
             const container = r.parentElement;
             const columnId = container.id;
-            const parts = columnId.split('-');
-            const column = parts[0];
-            const type = parts[2];
+            const column = columnId.split('-')[0];
+            const type = columnId.split('-')[2];
             const modeSelect = document.getElementById(`mode-${column}-${type}`);
             const mode = modeSelect ? modeSelect.value : 'coa';
 
-            const descEl = r.querySelector('.account-desc');
-            const rowDesc = descEl ? descEl.value.trim() : '';
-            const amountEl = r.querySelector('.account-amount');
+            const selectEl = r.querySelector('.row-select');
+            const nameField = r.querySelector('[data-role="name"]');
+            const ledgerField = r.querySelector('[data-role="ledger"]');
+            const amountEl = r.querySelector('.row-amount');
+            const descEl = r.querySelector('.row-desc');
+
+            const value = selectEl.value;
+            if (!value) return null;
+
             const amt = amountEl ? parseAmount(amountEl.value) : 0;
-            const ledgerField = r.querySelector('.account-ledger');
-            const ledgerName = ledgerField && !ledgerField.classList.contains('empty') ? ledgerField.textContent : '';
+            const rowDesc = descEl ? descEl.value.trim() : '';
+            const nameText = nameField && !nameField.classList.contains('empty') ? nameField.textContent : '';
+            const ledgerText = ledgerField && !ledgerField.classList.contains('empty') ? ledgerField.textContent : '';
 
             if (mode === 'coa') {
-                const code = r.querySelector('.account-coa-select').value;
-                if (!code) return null;
-                const acc = coaDatabase.find(a => a.code === code);
+                const acc = coaDatabase.find(a => a.code === value);
                 return {
-                    mode: 'coa', code,
-                    accountName: acc ? acc.name : code,
-                    ledgerName: ledgerName || (acc ? (acc.ledgerName || acc.name) : ''),
+                    mode: 'coa', code: value,
+                    accountName: acc ? acc.name : value,
+                    ledgerName: ledgerText || (acc ? (acc.ledgerName || acc.name) : ''),
                     amount: amt, description: rowDesc
                 };
             } else {
-                const rekNumber = r.querySelector('.account-rekening-input').value;
-                if (!rekNumber) return null;
-                const rek = rekeningDatabase.find(x => x.number === rekNumber);
+                const rek = rekeningDatabase.find(x => x.number === value);
                 return {
                     mode: 'rekening',
-                    rekeningNumber: rekNumber,
+                    rekeningNumber: value,
                     rekeningName: rek ? rek.name : '',
-                    ledgerName: ledgerName || (rek ? `Rekening a.n. ${rek.name}` : ''),
+                    ledgerName: ledgerText || (rek ? `Rekening a.n. ${rek.name}` : ''),
                     amount: amt, description: rowDesc
                 };
             }
@@ -819,23 +1042,26 @@
             if (!date) return showToast('Tanggal transaksi wajib diisi!', 'error');
 
             const debetRows = [], kreditRows = [];
-            document.getElementById(`debet-accounts-${type}`).querySelectorAll('.account-row').forEach(r => {
-                const data = readAccountRow(r); if (data) debetRows.push(data);
-            });
-            document.getElementById(`kredit-accounts-${type}`).querySelectorAll('.account-row').forEach(r => {
-                const data = readAccountRow(r); if (data) kreditRows.push(data);
-            });
+
+            if (type === 'debet') {
+                const d = readDebetRow('debet', 'debet');
+                const k = readDebetRow('kredit', 'debet');
+                if (d) debetRows.push(d);
+                if (k) kreditRows.push(k);
+            } else {
+                document.getElementById(`debet-accounts-${type}`).querySelectorAll('.account-row').forEach(r => {
+                    const data = readUmumRow(r); if (data) debetRows.push(data);
+                });
+                document.getElementById(`kredit-accounts-${type}`).querySelectorAll('.account-row').forEach(r => {
+                    const data = readUmumRow(r); if (data) kreditRows.push(data);
+                });
+            }
 
             if (debetRows.length === 0 || kreditRows.length === 0) return showToast('Isi minimal 1 akun Debet dan 1 akun Kredit!', 'error');
-            if (type === 'debet' && (debetRows.length !== 1 || kreditRows.length !== 1)) {
-                return showToast('Slip Debet hanya boleh 1 akun Debet dan 1 akun Kredit!', 'error');
-            }
 
             if (type === 'debet') {
                 const headerAmount = parseAmount(document.getElementById('amount-debet').value);
                 if (headerAmount <= 0) return showToast('Nominal Total wajib diisi!', 'error');
-                debetRows.forEach(r => r.amount = headerAmount);
-                kreditRows.forEach(r => r.amount = headerAmount);
             }
 
             const totalD = debetRows.reduce((s, r) => s + r.amount, 0);
@@ -864,13 +1090,21 @@
             if (document.getElementById(`reference-${type}`)) document.getElementById(`reference-${type}`).value = '';
             document.getElementById(`mode-debet-${type}`).value = 'coa';
             document.getElementById(`mode-kredit-${type}`).value = 'coa';
-            document.getElementById(`debet-accounts-${type}`).innerHTML = '';
-            document.getElementById(`kredit-accounts-${type}`).innerHTML = '';
-            const showDesc = (type !== 'debet');
-            addAccountRow(`debet-accounts-${type}`, type, showDesc);
-            addAccountRow(`kredit-accounts-${type}`, type, showDesc);
-            applyColumnMode('debet', type);
-            applyColumnMode('kredit', type);
+
+            if (type === 'debet') {
+                populateHeaderPick('debet', 'debet');
+                populateHeaderPick('kredit', 'debet');
+                ['debet-name-debet','debet-ledger-debet','kredit-name-debet','kredit-ledger-debet'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) { el.textContent = '-'; el.classList.add('empty'); }
+                });
+            } else {
+                document.getElementById(`debet-accounts-${type}`).innerHTML = '';
+                document.getElementById(`kredit-accounts-${type}`).innerHTML = '';
+                addAccountRow(`debet-accounts-${type}`, type, true);
+                addAccountRow(`kredit-accounts-${type}`, type, true);
+            }
+
             updateTotals(type);
             updateTerbilang(type);
         }
@@ -884,12 +1118,17 @@
             const typeLabel = type === 'debet' ? 'SLIP DEBET' : 'SLIP UMUM';
 
             const debetRows = [], kreditRows = [];
-            document.getElementById(`debet-accounts-${type}`).querySelectorAll('.account-row').forEach(r => {
-                const data = readAccountRow(r); if (data) debetRows.push(data);
-            });
-            document.getElementById(`kredit-accounts-${type}`).querySelectorAll('.account-row').forEach(r => {
-                const data = readAccountRow(r); if (data) kreditRows.push(data);
-            });
+            if (type === 'debet') {
+                const d = readDebetRow('debet', 'debet'); if (d) debetRows.push(d);
+                const k = readDebetRow('kredit', 'debet'); if (k) kreditRows.push(k);
+            } else {
+                document.getElementById(`debet-accounts-${type}`).querySelectorAll('.account-row').forEach(r => {
+                    const data = readUmumRow(r); if (data) debetRows.push(data);
+                });
+                document.getElementById(`kredit-accounts-${type}`).querySelectorAll('.account-row').forEach(r => {
+                    const data = readUmumRow(r); if (data) kreditRows.push(data);
+                });
+            }
 
             const totalD = debetRows.reduce((s, r) => s + r.amount, 0);
             const totalK = kreditRows.reduce((s, r) => s + r.amount, 0);
@@ -993,17 +1232,24 @@
                 coaDatabase.push({ code, name, ledgerName: ledgerName || name, type, normal });
             }
             localStorage.setItem('coaDatabase', JSON.stringify(coaDatabase));
-            closeCoaModal(); renderCoaTable(); updateDashboardStats(); showToast('Akun berhasil disimpan!');
+            closeCoaModal(); renderCoaTable(); updateDashboardStats();
+            // Refresh dropdown header jika sedang di Slip Debet
+            populateHeaderPick('debet', 'debet');
+            populateHeaderPick('kredit', 'debet');
+            showToast('Akun berhasil disimpan!');
         }
         function editCoa(code) { openCoaModal(code); }
         function deleteCoa(code) {
             if (!confirm(`Hapus akun ${code}?`)) return;
             coaDatabase = coaDatabase.filter(a => a.code !== code);
             localStorage.setItem('coaDatabase', JSON.stringify(coaDatabase));
-            renderCoaTable(); updateDashboardStats(); showToast('Akun dihapus!');
+            renderCoaTable(); updateDashboardStats();
+            populateHeaderPick('debet', 'debet');
+            populateHeaderPick('kredit', 'debet');
+            showToast('Akun dihapus!');
         }
 
-        // ===== REKENING CRUD (3 KOLOM) =====
+        // ===== REKENING CRUD =====
         function renderRekeningTable() {
             const search = document.getElementById('rek-search').value.toLowerCase();
             const filtered = rekeningDatabase.filter(r =>
@@ -1049,14 +1295,20 @@
                 rekeningDatabase.push({ number, name, ledgerName: autoLedger });
             }
             localStorage.setItem('rekeningDatabase', JSON.stringify(rekeningDatabase));
-            closeRekeningModal(); renderRekeningTable(); updateDashboardStats(); showToast('Rekening berhasil disimpan!');
+            closeRekeningModal(); renderRekeningTable(); updateDashboardStats();
+            populateHeaderPick('debet', 'debet');
+            populateHeaderPick('kredit', 'debet');
+            showToast('Rekening berhasil disimpan!');
         }
         function editRekening(number) { openRekeningModal(number); }
         function deleteRekening(number) {
             if (!confirm(`Hapus rekening ${number}?`)) return;
             rekeningDatabase = rekeningDatabase.filter(r => r.number !== number);
             localStorage.setItem('rekeningDatabase', JSON.stringify(rekeningDatabase));
-            renderRekeningTable(); updateDashboardStats(); showToast('Rekening dihapus!');
+            renderRekeningTable(); updateDashboardStats();
+            populateHeaderPick('debet', 'debet');
+            populateHeaderPick('kredit', 'debet');
+            showToast('Rekening dihapus!');
         }
 
         // ===== COA EXCEL UPLOAD =====
@@ -1143,6 +1395,8 @@
             else { parsed.forEach(p => { const idx = coaDatabase.findIndex(c => c.code === p.code); if (idx >= 0) skipped++; else { coaDatabase.push({ ...p }); added++; } }); }
             localStorage.setItem('coaDatabase', JSON.stringify(coaDatabase));
             closeImportModal(); renderCoaTable(); updateDashboardStats();
+            populateHeaderPick('debet', 'debet');
+            populateHeaderPick('kredit', 'debet');
             let msg = `Import selesai! ✅ ${added} akun ditambah.`;
             if (skipped > 0) msg += ` ⚠️ ${skipped} di-skip.`;
             if (errors.length > 0) msg += ` ❌ ${errors.length} error.`;
@@ -1150,12 +1404,11 @@
         }
         function closeImportModal() { document.getElementById('import-modal').classList.remove('show'); pendingImportData = []; selectedImportMode = 'merge'; document.querySelectorAll('#import-modal .import-option').forEach(o => o.classList.remove('selected')); document.querySelector('#import-modal .import-option[data-mode="merge"]').classList.add('selected'); }
 
-        // ===== REKENING EXCEL UPLOAD (3 KOLOM) =====
+        // ===== REKENING EXCEL UPLOAD =====
         function downloadRekeningTemplate() {
             const template = [
                 { 'No Rekening': '0123456789', 'Nama Pemilik Rekening': 'Ahmad Fauzi', 'Nama Buku Besar': 'Rekening a.n. Ahmad Fauzi' },
-                { 'No Rekening': '9876543210', 'Nama Pemilik Rekening': 'Siti Aminah', 'Nama Buku Besar': '' },
-                { 'No Rekening': '5551234567', 'Nama Pemilik Rekening': 'Budi Santoso', 'Nama Buku Besar': 'Rek. Tabungan Budi Santoso' }
+                { 'No Rekening': '9876543210', 'Nama Pemilik Rekening': 'Siti Aminah', 'Nama Buku Besar': '' }
             ];
             const ws = XLSX.utils.json_to_sheet(template);
             const wb = XLSX.utils.book_new();
@@ -1230,6 +1483,8 @@
             else { parsed.forEach(p => { const idx = rekeningDatabase.findIndex(r => r.number === p.number); if (idx >= 0) skipped++; else { rekeningDatabase.push({ ...p }); added++; } }); }
             localStorage.setItem('rekeningDatabase', JSON.stringify(rekeningDatabase));
             closeRekImportModal(); renderRekeningTable(); updateDashboardStats();
+            populateHeaderPick('debet', 'debet');
+            populateHeaderPick('kredit', 'debet');
             let msg = `Import selesai! ✅ ${added} rekening ditambah.`;
             if (skipped > 0) msg += ` ⚠️ ${skipped} di-skip.`;
             if (errors.length > 0) msg += ` ❌ ${errors.length} error.`;
