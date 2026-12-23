@@ -56,95 +56,58 @@
         .amount-field input:focus, .reference-field input:focus { outline: none; border-color: var(--accent-glow); background: rgba(255,255,255,0.08); }
         .amount-field input { font-size: 1.4rem; font-weight: 700; color: var(--accent-glow); background: rgba(0, 242, 254, 0.08); text-align: right; }
         .reference-field input { text-align: left; font-family: 'Inter', monospace; letter-spacing: 0.5px; }
-
-        /* ===== TOP DATE BAR ===== */
-        .top-date-bar {
-            display: flex; align-items: center; gap: 12px;
-            padding: 14px 18px;
-            background: rgba(0, 242, 254, 0.06);
-            border: 1px solid rgba(0, 242, 254, 0.2);
-            border-radius: 12px;
-            margin-bottom: 20px;
-        }
-        .top-date-bar label {
-            font-size: 0.75rem; color: var(--accent-glow);
-            text-transform: uppercase; letter-spacing: 1px; font-weight: 600; white-space: nowrap;
-        }
-        .top-date-bar input[type="date"] {
-            flex: 1; padding: 10px 14px;
-            background: rgba(255,255,255,0.08);
-            border: 1px solid var(--glass-border);
-            border-radius: 8px; color: var(--text-primary);
-            font-size: 1rem; font-weight: 600; font-family: inherit; transition: var(--transition);
-        }
+        .top-date-bar { display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: rgba(0, 242, 254, 0.06); border: 1px solid rgba(0, 242, 254, 0.2); border-radius: 12px; margin-bottom: 20px; }
+        .top-date-bar label { font-size: 0.75rem; color: var(--accent-glow); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; white-space: nowrap; }
+        .top-date-bar input[type="date"] { flex: 1; padding: 10px 14px; background: rgba(255,255,255,0.08); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--text-primary); font-size: 1rem; font-weight: 600; font-family: inherit; transition: var(--transition); }
         .top-date-bar input[type="date"]:focus { outline: none; border-color: var(--accent-glow); background: rgba(255,255,255,0.12); }
-
         .journal-section-title { font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; font-weight: 600; }
         .journal-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 15px; margin-bottom: 15px; }
         .journal-column { background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 12px; padding: 14px; min-width: 0; overflow: hidden; }
         .journal-column.debet-col { border-left: 3px solid var(--success); }
         .journal-column.kredit-col { border-left: 3px solid var(--danger); }
-
-        /* ===== COLUMN HEADER DENGAN DROPDOWN MODE ===== */
-        .column-header {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 12px; gap: 8px; flex-wrap: wrap;
-        }
+        .column-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
         .column-title { font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; }
         .column-title .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
         .debet-col .dot { background: var(--success); box-shadow: 0 0 8px var(--success); }
         .kredit-col .dot { background: var(--danger); box-shadow: 0 0 8px var(--danger); }
-
-        /* Dropdown mode di header */
-        .column-mode-select {
-            padding: 6px 10px;
-            background: rgba(255,255,255,0.08);
-            border: 1px solid var(--glass-border);
-            border-radius: 8px;
-            color: var(--text-primary);
-            font-size: 0.75rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-            max-width: 160px;
-        }
+        .column-mode-select { padding: 6px 10px; background: rgba(255,255,255,0.08); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--text-primary); font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: var(--transition); max-width: 160px; }
         .column-mode-select:focus { outline: none; border-color: var(--accent-glow); }
         .column-mode-select option { background: #1e293b; color: white; }
 
         /* ===== ACCOUNT ROW ===== */
         .account-row { display: flex; gap: 6px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 6px; }
-        .account-coa-select, .account-rekening-input, .account-rekening-name {
-            flex: 1; min-width: 0;
-            padding: 10px 10px;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid var(--glass-border);
-            border-radius: 8px;
-            color: var(--text-primary);
-            font-size: 0.85rem;
-            transition: var(--transition);
-        }
+        .account-coa-select, .account-rekening-input, .account-rekening-name { flex: 1; min-width: 0; padding: 10px 10px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--text-primary); font-size: 0.85rem; transition: var(--transition); }
         .account-coa-select:focus, .account-rekening-input:focus, .account-rekening-name:focus { outline: none; border-color: var(--accent-glow); }
         .account-coa-select option { background: #1e293b; color: white; }
         .account-rekening-input::placeholder, .account-rekening-name::placeholder { color: rgba(255,255,255,0.35); }
-        .account-rekening-name {
-            flex: 1 1 100%; font-size: 0.75rem; padding: 8px 10px;
-            margin-top: 4px; background: rgba(255,255,255,0.03);
-        }
-        .account-amount {
-            flex: 0 0 130px; width: 130px;
-            padding: 10px 10px;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid var(--glass-border);
+        .account-rekening-name { flex: 1 1 100%; font-size: 0.75rem; padding: 8px 10px; margin-top: 4px; background: rgba(255,255,255,0.03); }
+
+        /* Nama Buku Besar - readonly auto-fill */
+        .account-ledger {
+            flex: 1; min-width: 0;
+            padding: 10px 12px;
+            background: rgba(0, 242, 254, 0.05);
+            border: 1px solid rgba(0, 242, 254, 0.2);
             border-radius: 8px;
-            color: var(--text-primary);
-            font-size: 0.9rem; font-weight: 600; text-align: right;
+            color: var(--accent-glow);
+            font-size: 0.85rem;
+            font-weight: 600;
+            font-style: italic;
         }
+        .account-ledger.empty {
+            background: rgba(255,255,255,0.03);
+            border-color: var(--glass-border);
+            color: var(--text-secondary);
+            font-style: normal;
+        }
+
+        .account-amount { flex: 0 0 130px; width: 130px; padding: 10px 10px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--text-primary); font-size: 0.9rem; font-weight: 600; text-align: right; }
         .account-amount:focus { outline: none; border-color: var(--accent-glow); }
 
-        /* Multi mode (Slip Umum) */
         .account-row.multi { padding-bottom: 8px; border-bottom: 1px dashed rgba(255,255,255,0.08); }
         .account-row.multi:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
         .account-row.multi .account-coa-select, .account-row.multi .account-rekening-input { font-size: 0.8rem; padding: 8px; }
+        .account-row.multi .account-ledger { font-size: 0.8rem; padding: 8px 10px; }
         .account-row.multi .account-amount { flex: 0 0 110px; width: 110px; font-size: 0.8rem; padding: 8px; }
         .account-row.multi .account-desc { flex: 1 1 100%; padding: 6px 10px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; color: var(--text-secondary); font-size: 0.75rem; margin-top: 4px; }
         .account-row.multi .account-desc::placeholder { color: rgba(255,255,255,0.3); }
@@ -280,6 +243,7 @@
             <li class="nav-item" data-view="slip-debet"><a><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg><span>Slip Debet</span></a></li>
             <li class="nav-item" data-view="slip-umum"><a><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H5l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg><span>Slip Umum</span></a></li>
             <li class="nav-item" data-view="coa"><a><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg><span>Chart of Accounts</span></a></li>
+            <li class="nav-item" data-view="rekening"><a><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg><span>Rekening Tabungan</span></a></li>
             <li class="nav-item" data-view="history"><a><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span>Riwayat Transaksi</span></a></li>
         </ul>
     </aside>
@@ -288,11 +252,12 @@
         <!-- DASHBOARD -->
         <div class="view active" id="view-dashboard">
             <div class="page-header"><div><h1 class="page-title">Dashboard</h1><p class="page-subtitle">Ringkasan aktivitas pembukuan Anda</p></div></div>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin-bottom: 30px;">
                 <div class="voucher-card" style="padding: 20px;"><p style="color: var(--text-secondary); font-size: 0.8rem; margin-bottom: 8px;">Total Transaksi</p><h2 id="stat-total" style="font-size: 2rem; font-weight: 700; color: var(--accent-glow);">0</h2></div>
                 <div class="voucher-card" style="padding: 20px;"><p style="color: var(--text-secondary); font-size: 0.8rem; margin-bottom: 8px;">Slip Debet</p><h2 id="stat-debet" style="font-size: 2rem; font-weight: 700; color: var(--success);">0</h2></div>
                 <div class="voucher-card" style="padding: 20px;"><p style="color: var(--text-secondary); font-size: 0.8rem; margin-bottom: 8px;">Slip Umum</p><h2 id="stat-umum" style="font-size: 2rem; font-weight: 700; color: var(--warning);">0</h2></div>
                 <div class="voucher-card" style="padding: 20px;"><p style="color: var(--text-secondary); font-size: 0.8rem; margin-bottom: 8px;">Total Akun COA</p><h2 id="stat-coa" style="font-size: 2rem; font-weight: 700; color: #8b5cf6;">0</h2></div>
+                <div class="voucher-card" style="padding: 20px;"><p style="color: var(--text-secondary); font-size: 0.8rem; margin-bottom: 8px;">Total Rekening</p><h2 id="stat-rekening" style="font-size: 2rem; font-weight: 700; color: #3b82f6;">0</h2></div>
             </div>
             <div class="voucher-card">
                 <h3 style="margin-bottom: 15px;">📌 Panduan Cepat</h3>
@@ -300,7 +265,7 @@
                     Selamat datang di <strong>SmartVoucher</strong>!<br>
                     • <strong style="color: var(--success);">Slip Debet</strong> — transaksi sederhana (1 akun debet vs 1 akun kredit)<br>
                     • <strong style="color: var(--warning);">Slip Umum</strong> — transaksi kompleks (multi akun debet/kredit)<br><br>
-                    💡 Setiap kolom jurnal punya dropdown mode: <strong>📒 Akun COA</strong> atau <strong>🏦 No. Rekening Tabungan</strong>.
+                    💡 Setiap baris jurnal otomatis menampilkan <strong>Nama Buku Besar</strong> dari COA atau Rekening Tabungan yang dipilih.
                 </p>
             </div>
         </div>
@@ -349,7 +314,6 @@
                 <p class="journal-section-title">📒 Jurnal Akuntansi</p>
                 <div class="journal-grid">
                     <div class="journal-column debet-col">
-                        <!-- ✅ DROPDOWN MODE DI HEADER -->
                         <div class="column-header">
                             <span class="column-title"><span class="dot"></span> Akun Debet</span>
                             <select class="column-mode-select" id="mode-debet-debet" onchange="applyColumnMode('debet','debet')">
@@ -361,7 +325,6 @@
                         <div class="column-total"><span>Total Debet</span><span class="amount" id="total-debet-debet">Rp 0</span></div>
                     </div>
                     <div class="journal-column kredit-col">
-                        <!-- ✅ DROPDOWN MODE DI HEADER -->
                         <div class="column-header">
                             <span class="column-title"><span class="dot"></span> Akun Kredit</span>
                             <select class="column-mode-select" id="mode-kredit-debet" onchange="applyColumnMode('kredit','debet')">
@@ -463,8 +426,31 @@
                 </div>
                 <input type="file" id="excel-upload" accept=".xlsx,.xls,.csv" style="display:none" onchange="handleExcelUpload(event)">
                 <table class="coa-table">
-                    <thead><tr><th>Kode</th><th>Nama Akun</th><th>Tipe</th><th>Normal</th><th style="text-align: right;">Aksi</th></tr></thead>
+                    <thead><tr><th>Kode</th><th>Nama Akun</th><th>Nama Buku Besar</th><th>Tipe</th><th>Normal</th><th style="text-align: right;">Aksi</th></tr></thead>
                     <tbody id="coa-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- REKENING TABUNGAN (BARU) -->
+        <div class="view" id="view-rekening">
+            <div class="page-header"><div><h1 class="page-title">Rekening Tabungan</h1><p class="page-subtitle">Database nomor rekening tabungan</p></div></div>
+            <div class="coa-card">
+                <div class="coa-toolbar">
+                    <div class="coa-toolbar-left">
+                        <input type="text" class="search-box" id="rek-search" placeholder="🔍 Cari nomor atau nama pemilik..." oninput="renderRekeningTable()">
+                        <input type="text" class="search-box" style="max-width: 200px;" id="rek-bank-filter" placeholder="Filter Bank..." oninput="renderRekeningTable()">
+                    </div>
+                    <div class="coa-toolbar-right">
+                        <button class="btn btn-secondary" onclick="downloadRekeningTemplate()">📥 Template</button>
+                        <button class="btn btn-success" onclick="document.getElementById('rek-excel-upload').click()">📤 Upload Excel</button>
+                        <button class="btn btn-primary" onclick="openRekeningModal()">+ Tambah Manual</button>
+                    </div>
+                </div>
+                <input type="file" id="rek-excel-upload" accept=".xlsx,.xls,.csv" style="display:none" onchange="handleRekeningUpload(event)">
+                <table class="coa-table">
+                    <thead><tr><th>No. Rekening</th><th>Nama Pemilik</th><th>Bank</th><th>Nama Buku Besar</th><th style="text-align: right;">Aksi</th></tr></thead>
+                    <tbody id="rek-tbody"></tbody>
                 </table>
             </div>
         </div>
@@ -482,6 +468,7 @@
             <h3 id="coa-modal-title">Tambah Akun Baru</h3>
             <div class="form-group"><label>Kode Akun</label><input type="text" id="coa-code" placeholder="Contoh: 1-1001"></div>
             <div class="form-group"><label>Nama Akun</label><input type="text" id="coa-name" placeholder="Contoh: Kas"></div>
+            <div class="form-group"><label>Nama Buku Besar</label><input type="text" id="coa-ledger" placeholder="Contoh: Kas dan Setara Kas (opsional)"></div>
             <div class="form-group"><label>Tipe Akun</label><select id="coa-type"><option value="Aset">Aset</option><option value="Kewajiban">Kewajiban</option><option value="Ekuitas">Ekuitas</option><option value="Modal">Modal</option><option value="Pendapatan">Pendapatan</option><option value="Beban">Beban</option><option value="Administratif">Administratif</option></select></div>
             <div class="form-group"><label>Saldo Normal</label><select id="coa-normal"><option value="Debet">Debet</option><option value="Kredit">Kredit</option></select></div>
             <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
@@ -491,7 +478,22 @@
         </div>
     </div>
 
-    <!-- MODAL IMPORT EXCEL -->
+    <!-- MODAL REKENING -->
+    <div class="modal-overlay" id="rek-modal">
+        <div class="modal">
+            <h3 id="rek-modal-title">Tambah Rekening Baru</h3>
+            <div class="form-group"><label>Nomor Rekening</label><input type="text" id="rek-number" placeholder="Contoh: 0123456789"></div>
+            <div class="form-group"><label>Nama Pemilik</label><input type="text" id="rek-name" placeholder="Contoh: Budi Santoso"></div>
+            <div class="form-group"><label>Bank</label><input type="text" id="rek-bank" placeholder="Contoh: BCA, Mandiri, BRI"></div>
+            <div class="form-group"><label>Nama Buku Besar</label><input type="text" id="rek-ledger" placeholder="Auto-generate jika kosong"></div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+                <button class="btn btn-secondary" onclick="closeRekeningModal()">Batal</button>
+                <button class="btn btn-primary" onclick="saveRekening()">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL IMPORT EXCEL (COA) -->
     <div class="modal-overlay" id="import-modal">
         <div class="modal large">
             <h3>📤 Preview Import Data COA</h3>
@@ -511,6 +513,26 @@
         </div>
     </div>
 
+    <!-- MODAL IMPORT REKENING -->
+    <div class="modal-overlay" id="rek-import-modal">
+        <div class="modal large">
+            <h3>📤 Preview Import Data Rekening</h3>
+            <div id="rek-import-summary" class="import-summary"></div>
+            <div id="rek-import-preview" style="max-height: 300px; overflow-y: auto;"></div>
+            <div class="form-group" style="margin-top: 20px;">
+                <label>Pilih Mode Import</label>
+                <div class="import-options">
+                    <div class="import-option selected" data-mode="merge" onclick="selectRekImportMode('merge', this)"><h4>🔀 Merge (Tambah Baru)</h4><p>Tambahkan rekening baru. Nomor yang sama akan di-skip.</p></div>
+                    <div class="import-option" data-mode="replace" onclick="selectRekImportMode('replace', this)"><h4>🔄 Replace (Ganti Semua)</h4><p>Ganti seluruh data rekening.</p></div>
+                </div>
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; flex-wrap: wrap;">
+                <button class="btn btn-secondary" onclick="closeRekImportModal()">Batal</button>
+                <button class="btn btn-primary" onclick="confirmRekImport()">✅ Konfirmasi Import</button>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL PREVIEW VOUCHER -->
     <div class="modal-overlay" id="preview-modal">
         <div class="modal large">
@@ -526,39 +548,67 @@
     <div class="toast" id="toast">Berhasil!</div>
 
     <script>
+        // ===== DATABASE COA (dengan ledgerName) =====
         let coaDatabase = JSON.parse(localStorage.getItem('coaDatabase')) || [
-            { code: '1-1001', name: 'Kas', type: 'Aset', normal: 'Debet' },
-            { code: '1-1002', name: 'Bank BCA', type: 'Aset', normal: 'Debet' },
-            { code: '1-1003', name: 'Piutang Usaha', type: 'Aset', normal: 'Debet' },
-            { code: '1-1004', name: 'Persediaan Barang', type: 'Aset', normal: 'Debet' },
-            { code: '1-1005', name: 'Peralatan Kantor', type: 'Aset', normal: 'Debet' },
-            { code: '2-2001', name: 'Utang Usaha', type: 'Kewajiban', normal: 'Kredit' },
-            { code: '2-2002', name: 'Utang Bank', type: 'Kewajiban', normal: 'Kredit' },
-            { code: '2-2003', name: 'Utang Gaji', type: 'Kewajiban', normal: 'Kredit' },
-            { code: '3-3001', name: 'Modal Pemilik', type: 'Ekuitas', normal: 'Kredit' },
-            { code: '3-3002', name: 'Laba Ditahan', type: 'Ekuitas', normal: 'Kredit' },
-            { code: '4-4001', name: 'Pendapatan Penjualan', type: 'Pendapatan', normal: 'Kredit' },
-            { code: '4-4002', name: 'Pendapatan Jasa', type: 'Pendapatan', normal: 'Kredit' },
-            { code: '5-5001', name: 'Beban Gaji', type: 'Beban', normal: 'Debet' },
-            { code: '5-5002', name: 'Beban Sewa', type: 'Beban', normal: 'Debet' },
-            { code: '5-5003', name: 'Beban Listrik & Air', type: 'Beban', normal: 'Debet' },
-            { code: '5-5004', name: 'Beban Perlengkapan', type: 'Beban', normal: 'Debet' },
-            { code: '6-6001', name: 'Setoran Modal Tunai', type: 'Modal', normal: 'Kredit' },
-            { code: '6-6002', name: 'Setoran Modal Aset', type: 'Modal', normal: 'Kredit' },
-            { code: '6-6003', name: 'Pengambilan Modal (Prive)', type: 'Modal', normal: 'Debet' },
-            { code: '6-6004', name: 'Tambahan Modal Setoran', type: 'Modal', normal: 'Kredit' },
-            { code: '7-7001', name: 'Biaya Administrasi Bank', type: 'Administratif', normal: 'Debet' },
-            { code: '7-7002', name: 'Biaya Materai & Perangko', type: 'Administratif', normal: 'Debet' },
-            { code: '7-7003', name: 'Biaya Legal & Notaris', type: 'Administratif', normal: 'Debet' },
-            { code: '7-7004', name: 'Biaya Izin & Perizinan', type: 'Administratif', normal: 'Debet' },
+            { code: '1-1001', name: 'Kas', ledgerName: 'Kas dan Setara Kas', type: 'Aset', normal: 'Debet' },
+            { code: '1-1002', name: 'Bank BCA', ledgerName: 'Bank BCA', type: 'Aset', normal: 'Debet' },
+            { code: '1-1003', name: 'Piutang Usaha', ledgerName: 'Piutang Usaha', type: 'Aset', normal: 'Debet' },
+            { code: '1-1004', name: 'Persediaan Barang', ledgerName: 'Persediaan', type: 'Aset', normal: 'Debet' },
+            { code: '1-1005', name: 'Peralatan Kantor', ledgerName: 'Peralatan & Perlengkapan', type: 'Aset', normal: 'Debet' },
+            { code: '2-2001', name: 'Utang Usaha', ledgerName: 'Utang Usaha', type: 'Kewajiban', normal: 'Kredit' },
+            { code: '2-2002', name: 'Utang Bank', ledgerName: 'Utang Bank Jangka Pendek', type: 'Kewajiban', normal: 'Kredit' },
+            { code: '2-2003', name: 'Utang Gaji', ledgerName: 'Beban yang Masih Harus Dibayar', type: 'Kewajiban', normal: 'Kredit' },
+            { code: '3-3001', name: 'Modal Pemilik', ledgerName: 'Modal', type: 'Ekuitas', normal: 'Kredit' },
+            { code: '3-3002', name: 'Laba Ditahan', ledgerName: 'Laba Ditahan', type: 'Ekuitas', normal: 'Kredit' },
+            { code: '4-4001', name: 'Pendapatan Penjualan', ledgerName: 'Pendapatan Usaha', type: 'Pendapatan', normal: 'Kredit' },
+            { code: '4-4002', name: 'Pendapatan Jasa', ledgerName: 'Pendapatan Jasa', type: 'Pendapatan', normal: 'Kredit' },
+            { code: '5-5001', name: 'Beban Gaji', ledgerName: 'Beban Gaji & Upah', type: 'Beban', normal: 'Debet' },
+            { code: '5-5002', name: 'Beban Sewa', ledgerName: 'Beban Sewa', type: 'Beban', normal: 'Debet' },
+            { code: '5-5003', name: 'Beban Listrik & Air', ledgerName: 'Beban Utilitas', type: 'Beban', normal: 'Debet' },
+            { code: '5-5004', name: 'Beban Perlengkapan', ledgerName: 'Beban Perlengkapan', type: 'Beban', normal: 'Debet' },
+            { code: '6-6001', name: 'Setoran Modal Tunai', ledgerName: 'Tambahan Modal Disetor', type: 'Modal', normal: 'Kredit' },
+            { code: '6-6002', name: 'Setoran Modal Aset', ledgerName: 'Tambahan Modal Disetor', type: 'Modal', normal: 'Kredit' },
+            { code: '6-6003', name: 'Pengambilan Modal (Prive)', ledgerName: 'Prive / Drawing', type: 'Modal', normal: 'Debet' },
+            { code: '6-6004', name: 'Tambahan Modal Setoran', ledgerName: 'Tambahan Modal Disetor', type: 'Modal', normal: 'Kredit' },
+            { code: '7-7001', name: 'Biaya Administrasi Bank', ledgerName: 'Beban Administrasi & Umum', type: 'Administratif', normal: 'Debet' },
+            { code: '7-7002', name: 'Biaya Materai & Perangko', ledgerName: 'Beban Administrasi & Umum', type: 'Administratif', normal: 'Debet' },
+            { code: '7-7003', name: 'Biaya Legal & Notaris', ledgerName: 'Beban Profesional', type: 'Administratif', normal: 'Debet' },
+            { code: '7-7004', name: 'Biaya Izin & Perizinan', ledgerName: 'Beban Legalitas', type: 'Administratif', normal: 'Debet' },
         ];
+
+        // ===== DATABASE REKENING TABUNGAN (BARU) =====
+        let rekeningDatabase = JSON.parse(localStorage.getItem('rekeningDatabase')) || [
+            { number: '0123456789', name: 'Ahmad Fauzi', bank: 'BCA', ledgerName: 'Rek. BCA a.n. Ahmad Fauzi' },
+            { number: '9876543210', name: 'Siti Aminah', bank: 'Mandiri', ledgerName: 'Rek. Mandiri a.n. Siti Aminah' },
+            { number: '5551234567', name: 'Budi Santoso', bank: 'BRI', ledgerName: 'Rek. BRI a.n. Budi Santoso' },
+            { number: '7778889990', name: 'Dewi Lestari', bank: 'BNI', ledgerName: 'Rek. BNI a.n. Dewi Lestari' },
+        ];
+
         let vouchers = JSON.parse(localStorage.getItem('vouchers')) || [];
         let editingCoaCode = null;
+        let editingRekNumber = null;
         let pendingImportData = [];
+        let pendingRekImportData = [];
         let selectedImportMode = 'merge';
+        let selectedRekImportMode = 'merge';
         let currentPreviewType = null;
 
         function setTextIf(id, text) { const el = document.getElementById(id); if (el) el.textContent = text; }
+
+        // Helper: dapatkan Nama Buku Besar dari COA
+        function getCoaLedgerName(code) {
+            const acc = coaDatabase.find(a => a.code === code);
+            if (!acc) return '';
+            return acc.ledgerName || acc.name;
+        }
+
+        // Helper: dapatkan Nama Buku Besar dari Rekening
+        function getRekeningLedgerName(number) {
+            const rek = rekeningDatabase.find(r => r.number === number);
+            if (!rek) return '';
+            if (rek.ledgerName) return rek.ledgerName;
+            return `Rek. ${rek.bank} a.n. ${rek.name}`;
+        }
 
         function init() {
             const today = new Date().toISOString().split('T')[0];
@@ -570,7 +620,6 @@
             addAccountRow('debet-accounts-umum', 'umum', true);
             addAccountRow('kredit-accounts-umum', 'umum', true);
 
-            // Apply default mode (COA) ke semua baris saat init
             applyColumnMode('debet', 'debet');
             applyColumnMode('kredit', 'debet');
             applyColumnMode('debet', 'umum');
@@ -578,6 +627,7 @@
 
             updateVoucherNumbers();
             renderCoaTable();
+            renderRekeningTable();
             renderHistory();
             updateDashboardStats();
             setupAmountInputs();
@@ -618,22 +668,26 @@
             }
         });
 
-        // ===== ADD ACCOUNT ROW (tanpa dropdown mode di dalam baris) =====
+        // ===== ADD ACCOUNT ROW =====
         function addAccountRow(containerId, type, showDesc = true) {
             const container = document.getElementById(containerId);
             const row = document.createElement('div');
             row.className = 'account-row' + (showDesc ? ' multi' : '');
 
-            const coaOptions = coaDatabase.map(a => `<option value="${a.code}" data-name="${a.name}">${a.code} - ${a.name}</option>`).join('');
+            const coaOptions = coaDatabase.map(a => `<option value="${a.code}">${a.code} - ${a.name}</option>`).join('');
+            const rekOptions = rekeningDatabase.map(r => `<option value="${r.number}">${r.number} - ${r.name} (${r.bank})</option>`).join('');
 
             row.innerHTML = `
-                <select class="account-coa-select" onchange="updateTotals('${type}')">
-                    <option value="">-- Pilih Akun --</option>
+                <select class="account-coa-select" onchange="handleAccountChange(this, '${type}')">
+                    <option value="">-- Pilih Akun COA --</option>
                     ${coaOptions}
                 </select>
-                <input type="text" class="account-rekening-input" placeholder="No. Rekening Tabungan" style="display: none;">
-                <input type="text" class="account-rekening-name" placeholder="Nama Pemilik Rekening (opsional)" style="display: none;">
-                <input type="text" class="account-amount" placeholder="0" inputmode="numeric">
+                <select class="account-rekening-input" style="display: none;" onchange="handleAccountChange(this, '${type}')">
+                    <option value="">-- Pilih Rekening --</option>
+                    ${rekOptions}
+                </select>
+                <input type="text" class="account-ledger empty" placeholder="Nama Buku Besar (otomatis)" readonly>
+                ${showDesc ? `<input type="text" class="account-amount" placeholder="Nominal" inputmode="numeric">` : ''}
                 ${showDesc ? `
                     <button class="btn-remove" onclick="this.parentElement.remove(); updateTotals('${type}')">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
@@ -643,15 +697,46 @@
             `;
             container.appendChild(row);
 
-            row.querySelector('.account-amount').addEventListener('input', (e) => {
-                let val = e.target.value.replace(/\D/g, '');
-                e.target.value = val ? parseInt(val).toLocaleString('id-ID') : '';
-                updateTotals(type);
-                if (type === 'debet') updateTerbilang('debet');
-            });
+            if (showDesc) {
+                row.querySelector('.account-amount').addEventListener('input', (e) => {
+                    let val = e.target.value.replace(/\D/g, '');
+                    e.target.value = val ? parseInt(val).toLocaleString('id-ID') : '';
+                    updateTotals(type);
+                });
+            }
         }
 
-        // ===== APPLY COLUMN MODE (dari dropdown header ke semua baris) =====
+        // Handler saat user pilih COA atau Rekening
+        function handleAccountChange(selectEl, type) {
+            const row = selectEl.closest('.account-row');
+            const coaSelect = row.querySelector('.account-coa-select');
+            const rekSelect = row.querySelector('.account-rekening-input');
+            const ledgerField = row.querySelector('.account-ledger');
+
+            let ledgerName = '';
+
+            if (selectEl === coaSelect && coaSelect.value) {
+                // Mode COA dipilih
+                ledgerName = getCoaLedgerName(coaSelect.value);
+                rekSelect.value = '';
+            } else if (selectEl === rekSelect && rekSelect.value) {
+                // Mode Rekening dipilih
+                ledgerName = getRekeningLedgerName(rekSelect.value);
+                coaSelect.value = '';
+            }
+
+            if (ledgerName) {
+                ledgerField.textContent = ledgerName;
+                ledgerField.classList.remove('empty');
+            } else {
+                ledgerField.textContent = 'Nama Buku Besar (otomatis)';
+                ledgerField.classList.add('empty');
+            }
+
+            updateTotals(type);
+        }
+
+        // Apply mode kolom (COA / Rekening) ke semua baris
         function applyColumnMode(column, type) {
             const modeSelect = document.getElementById(`mode-${column}-${type}`);
             if (!modeSelect) return;
@@ -661,21 +746,21 @@
 
             container.querySelectorAll('.account-row').forEach(row => {
                 const coaSelect = row.querySelector('.account-coa-select');
-                const rekInput = row.querySelector('.account-rekening-input');
-                const rekName = row.querySelector('.account-rekening-name');
+                const rekSelect = row.querySelector('.account-rekening-input');
+                const ledgerField = row.querySelector('.account-ledger');
 
                 if (mode === 'coa') {
                     coaSelect.style.display = '';
-                    rekInput.style.display = 'none';
-                    rekName.style.display = 'none';
-                    rekInput.value = '';
-                    rekName.value = '';
+                    rekSelect.style.display = 'none';
+                    rekSelect.value = '';
                 } else {
                     coaSelect.style.display = 'none';
-                    rekInput.style.display = '';
-                    rekName.style.display = '';
+                    rekSelect.style.display = '';
                     coaSelect.value = '';
                 }
+                // Reset ledger
+                ledgerField.textContent = 'Nama Buku Besar (otomatis)';
+                ledgerField.classList.add('empty');
             });
         }
 
@@ -730,29 +815,45 @@
 
         function updateVoucherNumbers() { setTextIf('voucher-no-umum', generateVoucherNumber('umum')); }
 
+        // Baca data baris akun (dengan Nama Buku Besar)
         function readAccountRow(r) {
             const container = r.parentElement;
-            const columnId = container.id; // contoh: 'debet-accounts-debet'
-            const parts = columnId.split('-'); // ['debet', 'accounts', 'debet']
+            const columnId = container.id;
+            const parts = columnId.split('-');
             const column = parts[0];
             const type = parts[2];
             const modeSelect = document.getElementById(`mode-${column}-${type}`);
             const mode = modeSelect ? modeSelect.value : 'coa';
 
-            const amt = parseAmount(r.querySelector('.account-amount').value);
             const descEl = r.querySelector('.account-desc');
             const rowDesc = descEl ? descEl.value.trim() : '';
+            const amountEl = r.querySelector('.account-amount');
+            const amt = amountEl ? parseAmount(amountEl.value) : 0;
+            const ledgerField = r.querySelector('.account-ledger');
+            const ledgerName = ledgerField && !ledgerField.classList.contains('empty') ? ledgerField.textContent : '';
 
             if (mode === 'coa') {
                 const code = r.querySelector('.account-coa-select').value;
-                if (!code || amt <= 0) return null;
+                if (!code) return null;
                 const acc = coaDatabase.find(a => a.code === code);
-                return { mode: 'coa', code, accountName: acc ? acc.name : code, amount: amt, description: rowDesc };
+                return {
+                    mode: 'coa', code,
+                    accountName: acc ? acc.name : code,
+                    ledgerName: ledgerName || (acc ? (acc.ledgerName || acc.name) : ''),
+                    amount: amt, description: rowDesc
+                };
             } else {
-                const rekNumber = r.querySelector('.account-rekening-input').value.trim();
-                const rekName = r.querySelector('.account-rekening-name').value.trim();
-                if (!rekNumber || amt <= 0) return null;
-                return { mode: 'rekening', rekeningNumber: rekNumber, rekeningName: rekName, amount: amt, description: rowDesc };
+                const rekNumber = r.querySelector('.account-rekening-input').value;
+                if (!rekNumber) return null;
+                const rek = rekeningDatabase.find(x => x.number === rekNumber);
+                return {
+                    mode: 'rekening',
+                    rekeningNumber: rekNumber,
+                    rekeningName: rek ? rek.name : '',
+                    bank: rek ? rek.bank : '',
+                    ledgerName: ledgerName || (rek ? `Rek. ${rek.bank} a.n. ${rek.name}` : ''),
+                    amount: amt, description: rowDesc
+                };
             }
         }
 
@@ -772,9 +873,17 @@
                 const data = readAccountRow(r); if (data) kreditRows.push(data);
             });
 
-            if (debetRows.length === 0 || kreditRows.length === 0) return showToast('Isi minimal 1 akun Debet dan 1 akun Kredit dengan nominal!', 'error');
+            if (debetRows.length === 0 || kreditRows.length === 0) return showToast('Isi minimal 1 akun Debet dan 1 akun Kredit!', 'error');
             if (type === 'debet' && (debetRows.length !== 1 || kreditRows.length !== 1)) {
                 return showToast('Slip Debet hanya boleh 1 akun Debet dan 1 akun Kredit!', 'error');
+            }
+
+            // Untuk Slip Debet, nominal per baris = nominal header
+            if (type === 'debet') {
+                const headerAmount = parseAmount(document.getElementById('amount-debet').value);
+                if (headerAmount <= 0) return showToast('Nominal Total wajib diisi!', 'error');
+                debetRows.forEach(r => r.amount = headerAmount);
+                kreditRows.forEach(r => r.amount = headerAmount);
             }
 
             const totalD = debetRows.reduce((s, r) => s + r.amount, 0);
@@ -801,7 +910,6 @@
             document.getElementById(`amount-${type}`).value = '';
             document.getElementById(`date-${type}-top`).value = new Date().toISOString().split('T')[0];
             if (document.getElementById(`reference-${type}`)) document.getElementById(`reference-${type}`).value = '';
-            // Reset mode dropdown ke COA
             document.getElementById(`mode-debet-${type}`).value = 'coa';
             document.getElementById(`mode-kredit-${type}`).value = 'coa';
             document.getElementById(`debet-accounts-${type}`).innerHTML = '';
@@ -836,9 +944,9 @@
 
             function renderAccountCell(r) {
                 if (r.mode === 'coa') {
-                    return `<span class="preview-mode-badge coa">COA</span><strong>${r.code}</strong><br><span style="font-size: 0.75rem; color: var(--text-secondary);">${r.accountName}</span>`;
+                    return `<span class="preview-mode-badge coa">COA</span><strong>${r.code}</strong><br><span style="font-size: 0.75rem; color: var(--text-secondary);">${r.ledgerName || r.accountName}</span>`;
                 } else {
-                    return `<span class="preview-mode-badge rek">REK</span><strong>${r.rekeningNumber}</strong><br><span style="font-size: 0.75rem; color: var(--text-secondary);">${r.rekeningName || '(tanpa nama)'}</span>`;
+                    return `<span class="preview-mode-badge rek">REK</span><strong>${r.rekeningNumber}</strong><br><span style="font-size: 0.75rem; color: var(--text-secondary);">${r.ledgerName || `Rek. ${r.bank} a.n. ${r.rekeningName}`}</span>`;
                 }
             }
 
@@ -858,17 +966,17 @@
                         <div style="font-weight: 600;">${reference}</div>
                     </div>
                     <table>
-                        <thead><tr><th>Akun</th>${type === 'umum' ? '<th>Keterangan</th>' : ''}<th style="text-align: right;">Debet</th><th style="text-align: right;">Kredit</th></tr></thead>
+                        <thead><tr><th>Akun / Buku Besar</th>${type === 'umum' ? '<th>Keterangan</th><th style="text-align: right;">Nominal</th>' : '<th style="text-align: right;">Nominal</th>'}<th style="text-align: right;">Debet</th><th style="text-align: right;">Kredit</th></tr></thead>
                         <tbody>
             `;
             debetRows.forEach(r => {
-                html += `<tr><td>${renderAccountCell(r)}</td>${type === 'umum' ? `<td>${r.description || '-'}</td>` : ''}<td style="text-align: right;">Rp ${r.amount.toLocaleString('id-ID')}</td><td></td></tr>`;
+                html += `<tr><td>${renderAccountCell(r)}</td>${type === 'umum' ? `<td>${r.description || '-'}</td><td style="text-align: right;">Rp ${r.amount.toLocaleString('id-ID')}</td>` : `<td style="text-align: right;">Rp ${r.amount.toLocaleString('id-ID')}</td>`}<td></td></tr>`;
             });
             kreditRows.forEach(r => {
-                html += `<tr><td>${renderAccountCell(r)}</td>${type === 'umum' ? `<td>${r.description || '-'}</td>` : ''}<td></td><td style="text-align: right;">Rp ${r.amount.toLocaleString('id-ID')}</td></tr>`;
+                html += `<tr><td>${renderAccountCell(r)}</td>${type === 'umum' ? `<td>${r.description || '-'}</td><td style="text-align: right;">Rp ${r.amount.toLocaleString('id-ID')}</td>` : `<td style="text-align: right;">Rp ${r.amount.toLocaleString('id-ID')}</td>`}<td></td><td style="text-align: right;">Rp ${r.amount.toLocaleString('id-ID')}</td></tr>`;
             });
             html += `
-                        <tr class="total-row"><td colspan="${type === 'umum' ? 2 : 1}" style="text-align: right;"><strong>TOTAL</strong></td><td style="text-align: right;"><strong>Rp ${totalD.toLocaleString('id-ID')}</strong></td><td style="text-align: right;"><strong>Rp ${totalK.toLocaleString('id-ID')}</strong></td></tr>
+                        <tr class="total-row"><td colspan="${type === 'umum' ? 3 : 2}" style="text-align: right;"><strong>TOTAL</strong></td><td style="text-align: right;"><strong>Rp ${totalD.toLocaleString('id-ID')}</strong></td><td style="text-align: right;"><strong>Rp ${totalK.toLocaleString('id-ID')}</strong></td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -880,16 +988,18 @@
         function closePreviewModal() { document.getElementById('preview-modal').classList.remove('show'); }
         function printVoucher(type) { currentPreviewType = type; window.print(); }
 
+        // ===== COA CRUD =====
         function renderCoaTable() {
             const search = document.getElementById('coa-search').value.toLowerCase();
             const filter = document.getElementById('coa-filter').value;
             const filtered = coaDatabase.filter(a =>
                 (!filter || a.type === filter) &&
-                (a.code.toLowerCase().includes(search) || a.name.toLowerCase().includes(search)));
+                (a.code.toLowerCase().includes(search) || a.name.toLowerCase().includes(search) || (a.ledgerName || '').toLowerCase().includes(search)));
             document.getElementById('coa-tbody').innerHTML = filtered.map(a => `
                 <tr>
                     <td class="coa-code">${a.code}</td>
                     <td>${a.name}</td>
+                    <td style="font-style: italic; color: var(--accent-glow);">${a.ledgerName || '-'}</td>
                     <td><span class="coa-type-badge type-${a.type}">${a.type}</span></td>
                     <td>${a.normal}</td>
                     <td style="text-align: right;">
@@ -905,11 +1015,13 @@
                 const acc = coaDatabase.find(a => a.code === code);
                 document.getElementById('coa-code').value = acc.code;
                 document.getElementById('coa-name').value = acc.name;
+                document.getElementById('coa-ledger').value = acc.ledgerName || '';
                 document.getElementById('coa-type').value = acc.type;
                 document.getElementById('coa-normal').value = acc.normal;
             } else {
                 document.getElementById('coa-code').value = '';
                 document.getElementById('coa-name').value = '';
+                document.getElementById('coa-ledger').value = '';
             }
             document.getElementById('coa-modal').classList.add('show');
         }
@@ -917,15 +1029,16 @@
         function saveCoa() {
             const code = document.getElementById('coa-code').value.trim();
             const name = document.getElementById('coa-name').value.trim();
+            const ledgerName = document.getElementById('coa-ledger').value.trim();
             const type = document.getElementById('coa-type').value;
             const normal = document.getElementById('coa-normal').value;
             if (!code || !name) return showToast('Kode dan nama akun wajib diisi!', 'error');
             if (editingCoaCode) {
                 const idx = coaDatabase.findIndex(a => a.code === editingCoaCode);
-                coaDatabase[idx] = { code, name, type, normal };
+                coaDatabase[idx] = { code, name, ledgerName: ledgerName || name, type, normal };
             } else {
                 if (coaDatabase.find(a => a.code === code)) return showToast('Kode akun sudah ada!', 'error');
-                coaDatabase.push({ code, name, type, normal });
+                coaDatabase.push({ code, name, ledgerName: ledgerName || name, type, normal });
             }
             localStorage.setItem('coaDatabase', JSON.stringify(coaDatabase));
             closeCoaModal(); renderCoaTable(); updateDashboardStats(); showToast('Akun berhasil disimpan!');
@@ -938,15 +1051,73 @@
             renderCoaTable(); updateDashboardStats(); showToast('Akun dihapus!');
         }
 
+        // ===== REKENING CRUD =====
+        function renderRekeningTable() {
+            const search = document.getElementById('rek-search').value.toLowerCase();
+            const bankFilter = document.getElementById('rek-bank-filter').value.toLowerCase();
+            const filtered = rekeningDatabase.filter(r =>
+                (!bankFilter || r.bank.toLowerCase().includes(bankFilter)) &&
+                (r.number.toLowerCase().includes(search) || r.name.toLowerCase().includes(search) || (r.ledgerName || '').toLowerCase().includes(search)));
+            document.getElementById('rek-tbody').innerHTML = filtered.map(r => `
+                <tr>
+                    <td class="coa-code">${r.number}</td>
+                    <td>${r.name}</td>
+                    <td><span class="coa-type-badge type-Pendapatan">${r.bank}</span></td>
+                    <td style="font-style: italic; color: #3b82f6;">${r.ledgerName || `Rek. ${r.bank} a.n. ${r.name}`}</td>
+                    <td style="text-align: right;">
+                        <button class="btn-remove" style="display:inline-flex;width:32px;height:32px;" onclick="editRekening('${r.number}')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></button>
+                        <button class="btn-remove" style="display:inline-flex;width:32px;height:32px;margin-left:6px;" onclick="deleteRekening('${r.number}')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"></path></svg></button>
+                    </td>
+                </tr>`).join('');
+        }
+        function openRekeningModal(number = null) {
+            editingRekNumber = number;
+            document.getElementById('rek-modal-title').textContent = number ? 'Edit Rekening' : 'Tambah Rekening Baru';
+            if (number) {
+                const r = rekeningDatabase.find(x => x.number === number);
+                document.getElementById('rek-number').value = r.number;
+                document.getElementById('rek-name').value = r.name;
+                document.getElementById('rek-bank').value = r.bank;
+                document.getElementById('rek-ledger').value = r.ledgerName || '';
+            } else {
+                document.getElementById('rek-number').value = '';
+                document.getElementById('rek-name').value = '';
+                document.getElementById('rek-bank').value = '';
+                document.getElementById('rek-ledger').value = '';
+            }
+            document.getElementById('rek-modal').classList.add('show');
+        }
+        function closeRekeningModal() { document.getElementById('rek-modal').classList.remove('show'); editingRekNumber = null; }
+        function saveRekening() {
+            const number = document.getElementById('rek-number').value.trim();
+            const name = document.getElementById('rek-name').value.trim();
+            const bank = document.getElementById('rek-bank').value.trim();
+            const ledgerName = document.getElementById('rek-ledger').value.trim();
+            if (!number || !name || !bank) return showToast('Nomor, Nama, dan Bank wajib diisi!', 'error');
+            const autoLedger = ledgerName || `Rek. ${bank} a.n. ${name}`;
+            if (editingRekNumber) {
+                const idx = rekeningDatabase.findIndex(r => r.number === editingRekNumber);
+                rekeningDatabase[idx] = { number, name, bank, ledgerName: autoLedger };
+            } else {
+                if (rekeningDatabase.find(r => r.number === number)) return showToast('Nomor rekening sudah ada!', 'error');
+                rekeningDatabase.push({ number, name, bank, ledgerName: autoLedger });
+            }
+            localStorage.setItem('rekeningDatabase', JSON.stringify(rekeningDatabase));
+            closeRekeningModal(); renderRekeningTable(); updateDashboardStats(); showToast('Rekening berhasil disimpan!');
+        }
+        function editRekening(number) { openRekeningModal(number); }
+        function deleteRekening(number) {
+            if (!confirm(`Hapus rekening ${number}?`)) return;
+            rekeningDatabase = rekeningDatabase.filter(r => r.number !== number);
+            localStorage.setItem('rekeningDatabase', JSON.stringify(rekeningDatabase));
+            renderRekeningTable(); updateDashboardStats(); showToast('Rekening dihapus!');
+        }
+
+        // ===== COA EXCEL UPLOAD =====
         function downloadTemplate() {
             const template = [
-                { 'Kode': '1-1001', 'Nama Akun': 'Kas', 'Tipe': 'Aset', 'Normal': 'Debet' },
-                { 'Kode': '2-2001', 'Nama Akun': 'Utang Usaha', 'Tipe': 'Kewajiban', 'Normal': 'Kredit' },
-                { 'Kode': '3-3001', 'Nama Akun': 'Modal Pemilik', 'Tipe': 'Ekuitas', 'Normal': 'Kredit' },
-                { 'Kode': '6-6001', 'Nama Akun': 'Setoran Modal Tunai', 'Tipe': 'Modal', 'Normal': 'Kredit' },
-                { 'Kode': '4-4001', 'Nama Akun': 'Pendapatan Penjualan', 'Tipe': 'Pendapatan', 'Normal': 'Kredit' },
-                { 'Kode': '5-5001', 'Nama Akun': 'Beban Gaji', 'Tipe': 'Beban', 'Normal': 'Debet' },
-                { 'Kode': '7-7001', 'Nama Akun': 'Biaya Administrasi Bank', 'Tipe': 'Administratif', 'Normal': 'Debet' }
+                { 'Kode': '1-1001', 'Nama Akun': 'Kas', 'Nama Buku Besar': 'Kas dan Setara Kas', 'Tipe': 'Aset', 'Normal': 'Debet' },
+                { 'Kode': '2-2001', 'Nama Akun': 'Utang Usaha', 'Nama Buku Besar': 'Utang Usaha', 'Tipe': 'Kewajiban', 'Normal': 'Kredit' }
             ];
             const ws = XLSX.utils.json_to_sheet(template);
             const wb = XLSX.utils.book_new();
@@ -981,6 +1152,7 @@
                     const k = key.trim().toLowerCase();
                     if (k === 'kode') normalized.code = String(row[key]).trim();
                     else if (k === 'nama akun' || k === 'nama') normalized.name = String(row[key]).trim();
+                    else if (k === 'nama buku besar' || k === 'buku besar') normalized.ledgerName = String(row[key]).trim();
                     else if (k === 'tipe' || k === 'type') normalized.type = String(row[key]).trim();
                     else if (k === 'normal' || k === 'saldo normal') normalized.normal = String(row[key]).trim();
                 });
@@ -992,7 +1164,7 @@
                 if (!normalized.normal) rowErrors.push('Normal kosong');
                 else if (!validNormals.includes(normalized.normal)) rowErrors.push(`Normal '${normalized.normal}' tidak valid`);
                 if (rowErrors.length > 0) errors.push({ row: rowNum, data: normalized, errors: rowErrors });
-                else parsed.push({ code: normalized.code, name: normalized.name, type: normalized.type, normal: normalized.normal });
+                else parsed.push({ code: normalized.code, name: normalized.name, ledgerName: normalized.ledgerName || normalized.name, type: normalized.type, normal: normalized.normal });
             });
             pendingImportData = { parsed, errors };
             showImportPreview(parsed, errors);
@@ -1007,17 +1179,17 @@
                 <div class="stat-row"><span>➕ Akun baru:</span><span class="stat-ok"><strong>${newCount}</strong></span></div>
                 <div class="stat-row"><span>⚠️ Kode sudah ada:</span><span class="stat-skip"><strong>${existingCount}</strong></span></div>
                 <div class="stat-row"><span>❌ Baris error:</span><span class="stat-err"><strong>${errors.length}</strong></span></div>`;
-            let previewHtml = '<table class="preview-table"><thead><tr><th>Row</th><th>Kode</th><th>Nama</th><th>Tipe</th><th>Normal</th><th>Status</th></tr></thead><tbody>';
+            let previewHtml = '<table class="preview-table"><thead><tr><th>Row</th><th>Kode</th><th>Nama</th><th>Buku Besar</th><th>Tipe</th><th>Status</th></tr></thead><tbody>';
             parsed.forEach(p => {
                 const exists = coaDatabase.find(c => c.code === p.code);
-                previewHtml += `<tr><td>-</td><td>${p.code}</td><td>${p.name}</td><td>${p.type}</td><td>${p.normal}</td><td class="stat-${exists ? 'skip' : 'ok'}">${exists ? '⚠️ Sudah ada' : '✅ Baru'}</td></tr>`;
+                previewHtml += `<tr><td>-</td><td>${p.code}</td><td>${p.name}</td><td>${p.ledgerName || '-'}</td><td>${p.type}</td><td class="stat-${exists ? 'skip' : 'ok'}">${exists ? '⚠️ Sudah ada' : '✅ Baru'}</td></tr>`;
             });
-            errors.forEach(e => { previewHtml += `<tr class="error-row"><td>${e.row}</td><td>${e.data.code || '-'}</td><td>${e.data.name || '-'}</td><td>${e.data.type || '-'}</td><td>${e.data.normal || '-'}</td><td class="stat-err">❌ ${e.errors.join(', ')}</td></tr>`; });
+            errors.forEach(e => { previewHtml += `<tr class="error-row"><td>${e.row}</td><td>${e.data.code || '-'}</td><td>${e.data.name || '-'}</td><td>-</td><td>${e.data.type || '-'}</td><td class="stat-err">❌ ${e.errors.join(', ')}</td></tr>`; });
             previewHtml += '</tbody></table>';
             document.getElementById('import-preview').innerHTML = previewHtml;
             document.getElementById('import-modal').classList.add('show');
         }
-        function selectImportMode(mode, el) { selectedImportMode = mode; document.querySelectorAll('.import-option').forEach(o => o.classList.remove('selected')); el.classList.add('selected'); }
+        function selectImportMode(mode, el) { selectedImportMode = mode; document.querySelectorAll('#import-modal .import-option').forEach(o => o.classList.remove('selected')); el.classList.add('selected'); }
         function confirmImport() {
             const { parsed, errors } = pendingImportData;
             let added = 0, skipped = 0;
@@ -1030,7 +1202,95 @@
             if (errors.length > 0) msg += ` ❌ ${errors.length} error.`;
             showToast(msg, errors.length > 0 ? 'warning' : 'success');
         }
-        function closeImportModal() { document.getElementById('import-modal').classList.remove('show'); pendingImportData = []; selectedImportMode = 'merge'; document.querySelectorAll('.import-option').forEach(o => o.classList.remove('selected')); document.querySelector('.import-option[data-mode="merge"]').classList.add('selected'); }
+        function closeImportModal() { document.getElementById('import-modal').classList.remove('show'); pendingImportData = []; selectedImportMode = 'merge'; document.querySelectorAll('#import-modal .import-option').forEach(o => o.classList.remove('selected')); document.querySelector('#import-modal .import-option[data-mode="merge"]').classList.add('selected'); }
+
+        // ===== REKENING EXCEL UPLOAD =====
+        function downloadRekeningTemplate() {
+            const template = [
+                { 'Nomor Rekening': '0123456789', 'Nama Pemilik': 'Ahmad Fauzi', 'Bank': 'BCA', 'Nama Buku Besar': 'Rek. BCA a.n. Ahmad Fauzi' },
+                { 'Nomor Rekening': '9876543210', 'Nama Pemilik': 'Siti Aminah', 'Bank': 'Mandiri', 'Nama Buku Besar': '' }
+            ];
+            const ws = XLSX.utils.json_to_sheet(template);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Rekening Template');
+            XLSX.writeFile(wb, 'Template_Rekening_SmartVoucher.xlsx');
+            showToast('Template Rekening berhasil didownload!');
+        }
+        function handleRekeningUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const data = new Uint8Array(e.target.result);
+                    const workbook = XLSX.read(data, { type: 'array' });
+                    const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+                    const jsonData = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
+                    if (jsonData.length === 0) return showToast('File Excel kosong!', 'error');
+                    processRekeningData(jsonData);
+                } catch (err) { showToast('Gagal membaca file Excel!', 'error'); }
+            };
+            reader.readAsArrayBuffer(file);
+            event.target.value = '';
+        }
+        function processRekeningData(data) {
+            const errors = []; const parsed = [];
+            data.forEach((row, idx) => {
+                const normalized = {};
+                Object.keys(row).forEach(key => {
+                    const k = key.trim().toLowerCase();
+                    if (k === 'nomor rekening' || k === 'nomor' || k === 'no rekening') normalized.number = String(row[key]).trim();
+                    else if (k === 'nama pemilik' || k === 'nama') normalized.name = String(row[key]).trim();
+                    else if (k === 'bank') normalized.bank = String(row[key]).trim();
+                    else if (k === 'nama buku besar' || k === 'buku besar') normalized.ledgerName = String(row[key]).trim();
+                });
+                const rowNum = idx + 2; const rowErrors = [];
+                if (!normalized.number) rowErrors.push('Nomor kosong');
+                if (!normalized.name) rowErrors.push('Nama kosong');
+                if (!normalized.bank) rowErrors.push('Bank kosong');
+                if (rowErrors.length > 0) errors.push({ row: rowNum, data: normalized, errors: rowErrors });
+                else {
+                    const ledgerName = normalized.ledgerName || `Rek. ${normalized.bank} a.n. ${normalized.name}`;
+                    parsed.push({ number: normalized.number, name: normalized.name, bank: normalized.bank, ledgerName });
+                }
+            });
+            pendingRekImportData = { parsed, errors };
+            showRekImportPreview(parsed, errors);
+        }
+        function showRekImportPreview(parsed, errors) {
+            const totalRows = parsed.length + errors.length;
+            const existingCount = parsed.filter(p => rekeningDatabase.find(r => r.number === p.number)).length;
+            const newCount = parsed.length - existingCount;
+            document.getElementById('rek-import-summary').innerHTML = `
+                <div class="stat-row"><span>Total baris di Excel:</span><span><strong>${totalRows}</strong></span></div>
+                <div class="stat-row"><span>✅ Data valid:</span><span class="stat-ok"><strong>${parsed.length}</strong></span></div>
+                <div class="stat-row"><span>➕ Rekening baru:</span><span class="stat-ok"><strong>${newCount}</strong></span></div>
+                <div class="stat-row"><span>⚠️ Nomor sudah ada:</span><span class="stat-skip"><strong>${existingCount}</strong></span></div>
+                <div class="stat-row"><span>❌ Baris error:</span><span class="stat-err"><strong>${errors.length}</strong></span></div>`;
+            let previewHtml = '<table class="preview-table"><thead><tr><th>Row</th><th>No. Rekening</th><th>Nama</th><th>Bank</th><th>Buku Besar</th><th>Status</th></tr></thead><tbody>';
+            parsed.forEach(p => {
+                const exists = rekeningDatabase.find(r => r.number === p.number);
+                previewHtml += `<tr><td>-</td><td>${p.number}</td><td>${p.name}</td><td>${p.bank}</td><td>${p.ledgerName}</td><td class="stat-${exists ? 'skip' : 'ok'}">${exists ? '⚠️ Sudah ada' : '✅ Baru'}</td></tr>`;
+            });
+            errors.forEach(e => { previewHtml += `<tr class="error-row"><td>${e.row}</td><td>${e.data.number || '-'}</td><td>${e.data.name || '-'}</td><td>${e.data.bank || '-'}</td><td>-</td><td class="stat-err">❌ ${e.errors.join(', ')}</td></tr>`; });
+            previewHtml += '</tbody></table>';
+            document.getElementById('rek-import-preview').innerHTML = previewHtml;
+            document.getElementById('rek-import-modal').classList.add('show');
+        }
+        function selectRekImportMode(mode, el) { selectedRekImportMode = mode; document.querySelectorAll('#rek-import-modal .import-option').forEach(o => o.classList.remove('selected')); el.classList.add('selected'); }
+        function confirmRekImport() {
+            const { parsed, errors } = pendingRekImportData;
+            let added = 0, skipped = 0;
+            if (selectedRekImportMode === 'replace') { rekeningDatabase = parsed.map(p => ({ ...p })); added = parsed.length; }
+            else { parsed.forEach(p => { const idx = rekeningDatabase.findIndex(r => r.number === p.number); if (idx >= 0) skipped++; else { rekeningDatabase.push({ ...p }); added++; } }); }
+            localStorage.setItem('rekeningDatabase', JSON.stringify(rekeningDatabase));
+            closeRekImportModal(); renderRekeningTable(); updateDashboardStats();
+            let msg = `Import selesai! ✅ ${added} rekening ditambah.`;
+            if (skipped > 0) msg += ` ⚠️ ${skipped} di-skip.`;
+            if (errors.length > 0) msg += ` ❌ ${errors.length} error.`;
+            showToast(msg, errors.length > 0 ? 'warning' : 'success');
+        }
+        function closeRekImportModal() { document.getElementById('rek-import-modal').classList.remove('show'); pendingRekImportData = []; selectedRekImportMode = 'merge'; document.querySelectorAll('#rek-import-modal .import-option').forEach(o => o.classList.remove('selected')); document.querySelector('#rek-import-modal .import-option[data-mode="merge"]').classList.add('selected'); }
 
         function renderHistory() {
             const list = document.getElementById('history-list');
@@ -1050,6 +1310,7 @@
             document.getElementById('stat-debet').textContent = vouchers.filter(v => v.type === 'Slip Debet').length;
             document.getElementById('stat-umum').textContent = vouchers.filter(v => v.type === 'Slip Umum').length;
             document.getElementById('stat-coa').textContent = coaDatabase.length;
+            document.getElementById('stat-rekening').textContent = rekeningDatabase.length;
         }
 
         function showToast(msg, type = 'success') {
