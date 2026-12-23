@@ -48,17 +48,15 @@
         .voucher-info-left .voucher-type { display: inline-block; padding: 6px 14px; background: linear-gradient(135deg, var(--accent-glow), #4facfe); border-radius: 20px; font-size: 0.75rem; font-weight: 600; color: #0f172a; margin-bottom: 12px; letter-spacing: 0.5px; }
         .voucher-type.debet { background: linear-gradient(135deg, #10b981, #059669); color: white; }
         .voucher-type.umum { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; }
-        .voucher-type.draft { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; }
-        .voucher-type.posted { background: linear-gradient(135deg, #10b981, #059669); color: white; }
         .voucher-no { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 8px; }
         .voucher-no strong { color: var(--text-primary); font-size: 1rem; }
-        .description-field, .date-field, .amount-field, .reference-field, .period-field { margin-top: 12px; }
-        .description-field label, .date-field label, .amount-field label, .reference-field label, .period-field label { display: block; font-size: 0.7rem; color: var(--text-secondary); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .description-field, .date-field, .amount-field, .reference-field { margin-top: 12px; }
+        .description-field label, .date-field label, .amount-field label, .reference-field label { display: block; font-size: 0.7rem; color: var(--text-secondary); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
         .description-field textarea { width: 100%; min-height: 70px; padding: 12px 14px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 10px; color: var(--text-primary); font-size: 0.9rem; resize: vertical; font-family: inherit; transition: var(--transition); }
         .description-field textarea:focus { outline: none; border-color: var(--accent-glow); background: rgba(255,255,255,0.08); }
         .voucher-info-right { text-align: right; display: flex; flex-direction: column; justify-content: space-between; min-width: 200px; }
-        .date-field input, .amount-field input, .reference-field input, .period-field input { width: 100%; padding: 10px 14px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 10px; color: var(--text-primary); font-size: 0.9rem; text-align: right; font-family: inherit; transition: var(--transition); }
-        .date-field input:focus, .amount-field input:focus, .reference-field input:focus, .period-field input:focus { outline: none; border-color: var(--accent-glow); background: rgba(255,255,255,0.08); }
+        .date-field input, .amount-field input, .reference-field input { width: 100%; padding: 10px 14px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 10px; color: var(--text-primary); font-size: 0.9rem; text-align: right; font-family: inherit; transition: var(--transition); }
+        .date-field input:focus, .amount-field input:focus, .reference-field input:focus { outline: none; border-color: var(--accent-glow); background: rgba(255,255,255,0.08); }
         .amount-field input { font-size: 1.4rem; font-weight: 700; color: var(--accent-glow); background: rgba(0, 242, 254, 0.08); }
         .reference-field input { text-align: left; font-family: 'Inter', monospace; letter-spacing: 0.5px; }
         .journal-section-title { font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; font-weight: 600; }
@@ -71,15 +69,23 @@
         .column-title .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
         .debet-col .dot { background: var(--success); box-shadow: 0 0 8px var(--success); }
         .kredit-col .dot { background: var(--danger); box-shadow: 0 0 8px var(--danger); }
-        .account-row { display: flex; gap: 6px; margin-bottom: 6px; align-items: center; flex-wrap: wrap; }
-        .account-row select { flex: 1; min-width: 0; padding: 8px 10px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--text-primary); font-size: 0.8rem; cursor: pointer; transition: var(--transition); }
-        .account-row select:focus { outline: none; border-color: var(--accent-glow); }
+
+        /* ===== ACCOUNT ROW - SINGLE MODE (Slip Debet) ===== */
+        .account-row { display: flex; gap: 8px; align-items: center; }
+        .account-row select { flex: 1; min-width: 0; padding: 12px 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--text-primary); font-size: 0.9rem; cursor: pointer; transition: var(--transition); }
+        .account-row select:focus { outline: none; border-color: var(--accent-glow); background: rgba(255,255,255,0.08); }
         .account-row select option { background: #1e293b; color: white; }
-        .account-row .account-amount { flex: 0 0 110px; width: 110px; padding: 8px 10px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--text-primary); font-size: 0.8rem; text-align: right; }
-        .account-row .account-amount:focus { outline: none; border-color: var(--accent-glow); }
-        .account-row .account-desc { flex: 1 1 100%; padding: 6px 10px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; color: var(--text-secondary); font-size: 0.75rem; margin-top: 4px; }
-        .account-row .account-desc::placeholder { color: rgba(255,255,255,0.3); }
-        .account-row .account-desc:focus { outline: none; border-color: var(--accent-glow); color: var(--text-primary); }
+        .account-row .account-amount { flex: 0 0 140px; width: 140px; padding: 12px 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--text-primary); font-size: 0.95rem; font-weight: 600; text-align: right; }
+        .account-row .account-amount:focus { outline: none; border-color: var(--accent-glow); background: rgba(255,255,255,0.08); }
+
+        /* ===== ACCOUNT ROW - MULTI MODE (Slip Umum) ===== */
+        .account-row.multi { flex-wrap: wrap; margin-bottom: 6px; }
+        .account-row.multi .account-amount { flex: 0 0 110px; width: 110px; font-size: 0.8rem; padding: 8px 10px; }
+        .account-row.multi select { font-size: 0.8rem; padding: 8px 10px; }
+        .account-row.multi .account-desc { flex: 1 1 100%; padding: 6px 10px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; color: var(--text-secondary); font-size: 0.75rem; margin-top: 4px; }
+        .account-row.multi .account-desc::placeholder { color: rgba(255,255,255,0.3); }
+        .account-row.multi .account-desc:focus { outline: none; border-color: var(--accent-glow); color: var(--text-primary); }
+
         .btn-remove { width: 30px; height: 30px; border-radius: 8px; border: none; background: rgba(239, 68, 68, 0.15); color: var(--danger); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); flex-shrink: 0; }
         .btn-remove:hover { background: rgba(239, 68, 68, 0.3); }
         .btn-add { width: 100%; padding: 8px; margin-top: 6px; background: rgba(255,255,255,0.05); border: 1px dashed var(--glass-border); border-radius: 8px; color: var(--text-secondary); cursor: pointer; font-size: 0.8rem; transition: var(--transition); }
@@ -170,41 +176,31 @@
         .preview-table th { background: rgba(255,255,255,0.05); position: sticky; top: 0; }
         .preview-table tr.error-row { background: rgba(239, 68, 68, 0.1); }
         .preview-table tr.error-row td { color: #fca5a5; }
-
-        /* ===== COMPANY HEADER ===== */
         .company-header { display: flex; align-items: center; gap: 15px; padding-bottom: 18px; border-bottom: 2px dashed var(--glass-border); margin-bottom: 20px; }
         .company-logo { width: 60px; height: 60px; background: linear-gradient(135deg, var(--accent-glow), #4facfe); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #0f172a; font-size: 1.5rem; flex-shrink: 0; }
         .company-info h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
         .company-info p { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4; }
-
-        /* ===== VOUCHER INFO GRID ===== */
         .voucher-info-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 20px; }
         .info-block { background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 12px; padding: 15px; }
         .info-block-title { font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; font-weight: 600; }
         .info-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; font-size: 0.85rem; }
         .info-row .label { color: var(--text-secondary); }
         .info-row .value { font-weight: 600; color: var(--text-primary); }
-        .info-row .value.highlight { color: var(--accent-glow); font-size: 1.1rem; }
-
-        /* ===== SIGNATURE SECTION ===== */
         .signature-section { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 20px; padding-top: 20px; border-top: 2px dashed var(--glass-border); }
         .signature-box { text-align: center; padding: 15px; background: rgba(255,255,255,0.02); border-radius: 10px; }
         .signature-role { font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; font-weight: 600; }
         .signature-line { height: 60px; border-bottom: 1px solid var(--glass-border); margin-bottom: 8px; }
         .signature-name { font-size: 0.85rem; font-weight: 600; color: var(--text-primary); }
         .signature-title { font-size: 0.7rem; color: var(--text-secondary); margin-top: 2px; }
-
-        /* ===== PREVIEW MODAL ===== */
         .preview-voucher { background: #0f172a; border: 1px solid var(--glass-border); border-radius: 12px; padding: 20px; }
         .preview-voucher table { width: 100%; border-collapse: collapse; margin: 15px 0; }
         .preview-voucher th, .preview-voucher td { padding: 10px; border: 1px solid var(--glass-border); font-size: 0.85rem; text-align: left; }
         .preview-voucher th { background: rgba(255,255,255,0.05); }
         .preview-voucher .total-row { font-weight: 700; background: rgba(0, 242, 254, 0.05); }
 
-        /* ===== PRINT STYLES ===== */
         @media print {
             body { background: white; color: black; }
-            .sidebar, .hamburger, .action-buttons, .bg-blob, .btn-add, .btn-remove { display: none !important; }
+            .sidebar, .hamburger, .action-buttons, .bg-blob, .btn-add, .btn-remove, .btn { display: none !important; }
             .main-content { margin-left: 0; padding: 20px; max-width: 100%; }
             .voucher-card { background: white; border: 1px solid #ccc; box-shadow: none; color: black; }
             .voucher-type, .coa-type-badge, .balance-status, .vl-status { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -245,18 +241,18 @@
             <div class="voucher-card">
                 <h3 style="margin-bottom: 15px;">📌 Panduan Cepat</h3>
                 <p style="color: var(--text-secondary); line-height: 1.7; font-size: 0.9rem;">
-                    Selamat datang di <strong>SmartVoucher</strong>! Aplikasi ini membantu Anda mencatat transaksi dengan dua jenis voucher:<br>
-                    • <strong style="color: var(--success);">Slip Debet</strong> — untuk transaksi sederhana (satu akun debet, satu akun kredit)<br>
-                    • <strong style="color: var(--warning);">Slip Umum</strong> — untuk transaksi kompleks (multi akun debet/kredit)<br><br>
-                    💡 <strong>Tips:</strong> Anda bisa mengimpor data COA secara massal melalui file Excel di menu <strong>Chart of Accounts</strong>. Tersedia 7 tipe akun: Aset, Kewajiban, Ekuitas, Modal, Pendapatan, Beban, dan Administratif.
+                    Selamat datang di <strong>SmartVoucher</strong>!<br>
+                    • <strong style="color: var(--success);">Slip Debet</strong> — transaksi sederhana (1 akun debet vs 1 akun kredit)<br>
+                    • <strong style="color: var(--warning);">Slip Umum</strong> — transaksi kompleks (multi akun debet/kredit)<br><br>
+                    💡 Import COA massal via Excel di menu <strong>Chart of Accounts</strong>.
                 </p>
             </div>
         </div>
 
-        <!-- SLIP DEBET (DISEMPURNAKAN) -->
+        <!-- SLIP DEBET (SIMPLIFIED - 1 DEBET + 1 KREDIT) -->
         <div class="view" id="view-slip-debet">
             <div class="page-header">
-                <div><h1 class="page-title">Slip Debet</h1><p class="page-subtitle">Voucher untuk transaksi debet tunggal</p></div>
+                <div><h1 class="page-title">Slip Debet</h1><p class="page-subtitle">Voucher transaksi sederhana (1 Debet ↔ 1 Kredit)</p></div>
                 <div style="display: flex; gap: 10px;">
                     <button class="btn btn-secondary" onclick="resetForm('debet')">🔄 Reset</button>
                     <button class="btn btn-print" onclick="printVoucher('debet')">🖨️ Print</button>
@@ -264,7 +260,6 @@
             </div>
 
             <div class="voucher-card" id="voucher-print-debet">
-                <!-- Company Header -->
                 <div class="company-header">
                     <div class="company-logo">SV</div>
                     <div class="company-info">
@@ -273,10 +268,9 @@
                     </div>
                 </div>
 
-                <!-- Voucher Type & Number -->
                 <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
                     <div>
-                        <span class="voucher-type debet" id="status-badge-debet">SLIP DEBET</span>
+                        <span class="voucher-type debet">SLIP DEBET</span>
                         <div class="voucher-no" style="margin-top: 10px;">No. Voucher: <strong id="voucher-no-debet">SD/1226/0001</strong></div>
                         <div class="voucher-no">Tanggal Cetak: <strong id="print-date-debet">-</strong></div>
                     </div>
@@ -285,7 +279,6 @@
                     </div>
                 </div>
 
-                <!-- Info Grid -->
                 <div class="voucher-info-grid">
                     <div class="info-block">
                         <div class="info-block-title">📝 Informasi Transaksi</div>
@@ -315,30 +308,26 @@
                     </div>
                 </div>
 
-                <!-- Journal Section -->
+                <!-- JURNAL: 1 DEBET + 1 KREDIT (TANPA TOMBOL TAMBAH/HAPUS) -->
                 <p class="journal-section-title">📒 Jurnal Akuntansi</p>
                 <div class="journal-grid">
                     <div class="journal-column debet-col">
                         <div class="column-header"><span class="column-title"><span class="dot"></span> Akun Debet</span></div>
                         <div id="debet-accounts-debet"></div>
-                        <button class="btn-add" onclick="addAccountRow('debet-accounts-debet','debet')">+ Tambah Akun Debet</button>
                         <div class="column-total"><span>Total Debet</span><span class="amount" id="total-debet-debet">Rp 0</span></div>
                     </div>
                     <div class="journal-column kredit-col">
                         <div class="column-header"><span class="column-title"><span class="dot"></span> Akun Kredit</span></div>
                         <div id="kredit-accounts-debet"></div>
-                        <button class="btn-add" onclick="addAccountRow('kredit-accounts-debet','debet')">+ Tambah Akun Kredit</button>
                         <div class="column-total"><span>Total Kredit</span><span class="amount" id="total-kredit-debet">Rp 0</span></div>
                     </div>
                 </div>
 
-                <!-- Balance Indicator -->
                 <div class="balance-indicator" id="balance-debet">
                     <div><div class="balance-label">Status Balance</div><div class="balance-value" id="balance-diff-debet">Selisih: Rp 0</div></div>
                     <span class="balance-status">BALANCED</span>
                 </div>
 
-                <!-- Signature Section -->
                 <div class="signature-section">
                     <div class="signature-box">
                         <div class="signature-role">Dibuat Oleh</div>
@@ -361,7 +350,6 @@
                 </div>
             </div>
 
-            <!-- Action Buttons -->
             <div class="action-buttons">
                 <button class="btn btn-warning" onclick="saveVoucher('debet','draft')">💾 Simpan Draft</button>
                 <button class="btn btn-secondary" onclick="openPreviewModal('debet')">👁️ Preview</button>
@@ -369,7 +357,7 @@
             </div>
         </div>
 
-        <!-- SLIP UMUM -->
+        <!-- SLIP UMUM (TETAP MULTI-BARIS) -->
         <div class="view" id="view-slip-umum">
             <div class="page-header"><div><h1 class="page-title">Slip Umum</h1><p class="page-subtitle">Voucher untuk transaksi kompleks (multi akun)</p></div></div>
             <div class="voucher-card">
@@ -389,13 +377,13 @@
                     <div class="journal-column debet-col">
                         <div class="column-header"><span class="column-title"><span class="dot"></span> Akun Debet</span></div>
                         <div id="debet-accounts-umum"></div>
-                        <button class="btn-add" onclick="addAccountRow('debet-accounts-umum','umum')">+ Tambah Akun</button>
+                        <button class="btn-add" onclick="addAccountRow('debet-accounts-umum','umum',true)">+ Tambah Akun Debet</button>
                         <div class="column-total"><span>Total Debet</span><span class="amount" id="total-debet-umum">Rp 0</span></div>
                     </div>
                     <div class="journal-column kredit-col">
                         <div class="column-header"><span class="column-title"><span class="dot"></span> Akun Kredit</span></div>
                         <div id="kredit-accounts-umum"></div>
-                        <button class="btn-add" onclick="addAccountRow('kredit-accounts-umum','umum')">+ Tambah Akun</button>
+                        <button class="btn-add" onclick="addAccountRow('kredit-accounts-umum','umum',true)">+ Tambah Akun Kredit</button>
                         <div class="column-total"><span>Total Kredit</span><span class="amount" id="total-kredit-umum">Rp 0</span></div>
                     </div>
                 </div>
@@ -442,7 +430,7 @@
         </div>
     </main>
 
-    <!-- MODAL TAMBAH/EDIT COA -->
+    <!-- MODAL COA -->
     <div class="modal-overlay" id="coa-modal">
         <div class="modal">
             <h3 id="coa-modal-title">Tambah Akun Baru</h3>
@@ -457,7 +445,7 @@
         </div>
     </div>
 
-    <!-- MODAL PREVIEW IMPORT EXCEL -->
+    <!-- MODAL IMPORT EXCEL -->
     <div class="modal-overlay" id="import-modal">
         <div class="modal large">
             <h3>📤 Preview Import Data COA</h3>
@@ -484,7 +472,7 @@
             <div id="preview-content"></div>
             <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; flex-wrap: wrap;">
                 <button class="btn btn-secondary" onclick="closePreviewModal()">Tutup</button>
-                <button class="btn btn-print" onclick="printFromPreview()">🖨️ Print</button>
+                <button class="btn btn-print" onclick="printVoucher(currentPreviewType)">🖨️ Print</button>
             </div>
         </div>
     </div>
@@ -531,10 +519,15 @@
             document.getElementById('date-umum').valueAsDate = new Date();
             updatePrintDate('debet');
             updatePeriodDisplay('debet');
-            addAccountRow('debet-accounts-debet', 'debet');
-            addAccountRow('kredit-accounts-debet', 'debet');
-            addAccountRow('debet-accounts-umum', 'umum');
-            addAccountRow('kredit-accounts-umum', 'umum');
+
+            // Slip Debet: 1 baris saja, TANPA desc (showDesc = false)
+            addAccountRow('debet-accounts-debet', 'debet', false);
+            addAccountRow('kredit-accounts-debet', 'debet', false);
+
+            // Slip Umum: 1 baris awal, DENGAN desc (showDesc = true)
+            addAccountRow('debet-accounts-umum', 'umum', true);
+            addAccountRow('kredit-accounts-umum', 'umum', true);
+
             updateVoucherNumbers();
             renderCoaTable();
             renderHistory();
@@ -579,22 +572,33 @@
         });
 
         // ===== ACCOUNT ROWS =====
-        function addAccountRow(containerId, type) {
+        // showDesc: false = Slip Debet (single, clean), true = Slip Umum (multi + desc)
+        function addAccountRow(containerId, type, showDesc = true) {
             const container = document.getElementById(containerId);
             const row = document.createElement('div');
-            row.className = 'account-row';
-            row.innerHTML = `
+            row.className = 'account-row' + (showDesc ? ' multi' : '');
+
+            let html = `
                 <select class="account-select" onchange="updateTotals('${type}')">
                     <option value="">-- Pilih Akun --</option>
                     ${coaDatabase.map(a => `<option value="${a.code}" data-type="${a.type}">${a.code} - ${a.name} [${a.type}]</option>`).join('')}
                 </select>
                 <input type="text" class="account-amount" placeholder="0" inputmode="numeric">
-                <button class="btn-remove" onclick="this.parentElement.remove(); updateTotals('${type}')">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                </button>
-                <input type="text" class="account-desc" placeholder="Keterangan baris ini (opsional)...">
             `;
+
+            // Tombol hapus hanya untuk multi-row (Slip Umum)
+            if (showDesc) {
+                html += `
+                    <button class="btn-remove" onclick="this.parentElement.remove(); updateTotals('${type}')">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                    <input type="text" class="account-desc" placeholder="Keterangan baris ini (opsional)...">
+                `;
+            }
+
+            row.innerHTML = html;
             container.appendChild(row);
+
             row.querySelector('.account-amount').addEventListener('input', (e) => {
                 let val = e.target.value.replace(/\D/g, '');
                 e.target.value = val ? parseInt(val).toLocaleString('id-ID') : '';
@@ -622,7 +626,6 @@
             ind.querySelector('.balance-status').textContent = balanced ? '✓ BALANCED' : '✗ TIDAK BALANCE';
         }
 
-        // ===== TERBILANG (Simple) =====
         function updateTerbilang(type) {
             const amount = parseAmount(document.getElementById(`amount-${type}`).value);
             document.getElementById(`terbilang-${type}`).textContent = amount > 0 ? numberToWords(amount) + ' Rupiah' : '-';
@@ -642,7 +645,6 @@
             return numberToWords(Math.floor(num / 1000000000)) + ' Miliar ' + numberToWords(num % 1000000000);
         }
 
-        // ===== PERIOD DISPLAY =====
         function updatePeriodDisplay(type) {
             const dateVal = document.getElementById(`date-${type}`).value;
             if (dateVal) {
@@ -659,7 +661,6 @@
             document.getElementById(`print-date-${type}`).textContent = formatted;
         }
 
-        // ===== VOUCHER NUMBERS =====
         function generateVoucherNumber(type) {
             const now = new Date();
             const month = String(now.getMonth() + 1).padStart(2, '0');
@@ -678,7 +679,6 @@
         function saveVoucher(type, status = 'posted') {
             const desc = document.getElementById(`desc-${type}`).value.trim();
             const date = document.getElementById(`date-${type}`).value;
-            const amount = parseAmount(document.getElementById(`amount-${type}`).value);
             const reference = document.getElementById(`reference-${type}`) ? document.getElementById(`reference-${type}`).value.trim() : '';
 
             if (!desc) return showToast('Deskripsi transaksi wajib diisi!', 'error');
@@ -688,23 +688,29 @@
             document.getElementById(`debet-accounts-${type}`).querySelectorAll('.account-row').forEach(r => {
                 const code = r.querySelector('.account-select').value;
                 const amt = parseAmount(r.querySelector('.account-amount').value);
-                const desc = r.querySelector('.account-desc').value.trim();
-                if (code && amt > 0) debetRows.push({ code, amount: amt, description: desc });
+                const descEl = r.querySelector('.account-desc');
+                const rowDesc = descEl ? descEl.value.trim() : '';
+                if (code && amt > 0) debetRows.push({ code, amount: amt, description: rowDesc });
             });
             document.getElementById(`kredit-accounts-${type}`).querySelectorAll('.account-row').forEach(r => {
                 const code = r.querySelector('.account-select').value;
                 const amt = parseAmount(r.querySelector('.account-amount').value);
-                const desc = r.querySelector('.account-desc').value.trim();
-                if (code && amt > 0) kreditRows.push({ code, amount: amt, description: desc });
+                const descEl = r.querySelector('.account-desc');
+                const rowDesc = descEl ? descEl.value.trim() : '';
+                if (code && amt > 0) kreditRows.push({ code, amount: amt, description: rowDesc });
             });
 
-            if (debetRows.length === 0 || kreditRows.length === 0) return showToast('Minimal 1 akun debet dan 1 akun kredit!', 'error');
+            if (debetRows.length === 0 || kreditRows.length === 0) return showToast('Pilih minimal 1 akun debet dan 1 akun kredit dengan nominal!', 'error');
+
+            // Khusus Slip Debet: wajib tepat 1 debet & 1 kredit
+            if (type === 'debet' && (debetRows.length !== 1 || kreditRows.length !== 1)) {
+                return showToast('Slip Debet hanya boleh 1 akun Debet dan 1 akun Kredit!', 'error');
+            }
+
             const totalD = debetRows.reduce((s, r) => s + r.amount, 0);
             const totalK = kreditRows.reduce((s, r) => s + r.amount, 0);
 
-            // Draft boleh tidak balance, Posted harus balance
             if (status === 'posted' && totalD !== totalK) return showToast('Total debet dan kredit harus balance untuk Posting!', 'error');
-            if (status === 'posted' && amount > 0 && amount !== totalD) return showToast('Nominal header harus sama dengan total jurnal!', 'error');
 
             const creator = document.getElementById(`sign-creator-${type}`) ? document.getElementById(`sign-creator-${type}`).value.trim() : '';
             const checker = document.getElementById(`sign-checker-${type}`) ? document.getElementById(`sign-checker-${type}`).value.trim() : '';
@@ -745,8 +751,12 @@
             }
             document.getElementById(`debet-accounts-${type}`).innerHTML = '';
             document.getElementById(`kredit-accounts-${type}`).innerHTML = '';
-            addAccountRow(`debet-accounts-${type}`, type);
-            addAccountRow(`kredit-accounts-${type}`, type);
+
+            // Slip Debet: single, no desc | Slip Umum: multi, with desc
+            const showDesc = (type !== 'debet');
+            addAccountRow(`debet-accounts-${type}`, type, showDesc);
+            addAccountRow(`kredit-accounts-${type}`, type, showDesc);
+
             updateTotals(type);
             updatePeriodDisplay(type);
             updatePrintDate(type);
@@ -758,16 +768,16 @@
             currentPreviewType = type;
             const desc = document.getElementById(`desc-${type}`).value.trim() || '(Belum diisi)';
             const date = document.getElementById(`date-${type}`).value;
-            const amount = parseAmount(document.getElementById(`amount-${type}`).value);
             const reference = document.getElementById(`reference-${type}`) ? document.getElementById(`reference-${type}`).value.trim() : '-';
             const number = document.getElementById(`voucher-no-${type}`).textContent;
+            const typeLabel = type === 'debet' ? 'SLIP DEBET' : 'SLIP UMUM';
 
-            const debetRows = [];
-            const kreditRows = [];
+            const debetRows = [], kreditRows = [];
             document.getElementById(`debet-accounts-${type}`).querySelectorAll('.account-row').forEach(r => {
                 const code = r.querySelector('.account-select').value;
                 const amt = parseAmount(r.querySelector('.account-amount').value);
-                const d = r.querySelector('.account-desc').value.trim();
+                const descEl = r.querySelector('.account-desc');
+                const d = descEl ? descEl.value.trim() : '';
                 if (code) {
                     const acc = coaDatabase.find(a => a.code === code);
                     debetRows.push({ code, name: acc ? acc.name : code, amount: amt, desc: d });
@@ -776,7 +786,8 @@
             document.getElementById(`kredit-accounts-${type}`).querySelectorAll('.account-row').forEach(r => {
                 const code = r.querySelector('.account-select').value;
                 const amt = parseAmount(r.querySelector('.account-amount').value);
-                const d = r.querySelector('.account-desc').value.trim();
+                const descEl = r.querySelector('.account-desc');
+                const d = descEl ? descEl.value.trim() : '';
                 if (code) {
                     const acc = coaDatabase.find(a => a.code === code);
                     kreditRows.push({ code, name: acc ? acc.name : code, amount: amt, desc: d });
@@ -794,7 +805,7 @@
                             <p style="font-size: 0.8rem; color: var(--text-secondary);">Jl. Sudirman No. 123, Jakarta</p>
                         </div>
                         <div style="text-align: right;">
-                            <span class="voucher-type debet">SLIP DEBET</span>
+                            <span class="voucher-type ${type}">${typeLabel}</span>
                             <div style="margin-top: 8px; font-size: 0.85rem;"><strong>No:</strong> ${number}</div>
                             <div style="font-size: 0.85rem;"><strong>Tanggal:</strong> ${date ? new Date(date).toLocaleDateString('id-ID') : '-'}</div>
                         </div>
@@ -806,17 +817,17 @@
                         <div style="font-weight: 600;">${reference}</div>
                     </div>
                     <table>
-                        <thead><tr><th>Akun</th><th>Keterangan</th><th style="text-align: right;">Debet</th><th style="text-align: right;">Kredit</th></tr></thead>
+                        <thead><tr><th>Akun</th>${type === 'umum' ? '<th>Keterangan</th>' : ''}<th style="text-align: right;">Debet</th><th style="text-align: right;">Kredit</th></tr></thead>
                         <tbody>
             `;
             debetRows.forEach(r => {
-                html += `<tr><td><strong>${r.code}</strong><br><span style="font-size: 0.75rem; color: var(--text-secondary);">${r.name}</span></td><td>${r.desc || '-'}</td><td style="text-align: right;">${r.amount > 0 ? 'Rp ' + r.amount.toLocaleString('id-ID') : '-'}</td><td></td></tr>`;
+                html += `<tr><td><strong>${r.code}</strong><br><span style="font-size: 0.75rem; color: var(--text-secondary);">${r.name}</span></td>${type === 'umum' ? `<td>${r.desc || '-'}</td>` : ''}<td style="text-align: right;">${r.amount > 0 ? 'Rp ' + r.amount.toLocaleString('id-ID') : '-'}</td><td></td></tr>`;
             });
             kreditRows.forEach(r => {
-                html += `<tr><td><strong>${r.code}</strong><br><span style="font-size: 0.75rem; color: var(--text-secondary);">${r.name}</span></td><td>${r.desc || '-'}</td><td></td><td style="text-align: right;">${r.amount > 0 ? 'Rp ' + r.amount.toLocaleString('id-ID') : '-'}</td></tr>`;
+                html += `<tr><td><strong>${r.code}</strong><br><span style="font-size: 0.75rem; color: var(--text-secondary);">${r.name}</span></td>${type === 'umum' ? `<td>${r.desc || '-'}</td>` : ''}<td></td><td style="text-align: right;">${r.amount > 0 ? 'Rp ' + r.amount.toLocaleString('id-ID') : '-'}</td></tr>`;
             });
             html += `
-                        <tr class="total-row"><td colspan="2" style="text-align: right;"><strong>TOTAL</strong></td><td style="text-align: right;"><strong>Rp ${totalD.toLocaleString('id-ID')}</strong></td><td style="text-align: right;"><strong>Rp ${totalK.toLocaleString('id-ID')}</strong></td></tr>
+                        <tr class="total-row"><td colspan="${type === 'umum' ? 2 : 1}" style="text-align: right;"><strong>TOTAL</strong></td><td style="text-align: right;"><strong>Rp ${totalD.toLocaleString('id-ID')}</strong></td><td style="text-align: right;"><strong>Rp ${totalK.toLocaleString('id-ID')}</strong></td></tr>
                         </tbody>
                     </table>
                     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 15px; text-align: center;">
@@ -832,15 +843,10 @@
 
         function closePreviewModal() {
             document.getElementById('preview-modal').classList.remove('show');
-            currentPreviewType = null;
-        }
-
-        function printFromPreview() {
-            closePreviewModal();
-            if (currentPreviewType) printVoucher(currentPreviewType);
         }
 
         function printVoucher(type) {
+            currentPreviewType = type;
             window.print();
         }
 
