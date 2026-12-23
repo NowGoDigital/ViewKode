@@ -320,37 +320,28 @@
                 linear-gradient(to bottom, rgba(0,0,0,0.05) 1px, transparent 1px);
             background-size: 1cm 1cm;
         }
+        /* ✅ BARU: Preview tanpa label & tanpa border */
         .print-element-preview {
             position: absolute;
             color: black;
             font-family: 'Inter', Arial, sans-serif;
         }
-        .print-label-preview {
-            font-size: 9px;
-            color: #666;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.3px;
-            margin-bottom: 2px;
-        }
         .print-value-preview {
-            font-size: 11px;
+            font-size: 12px;
             color: black;
             font-weight: 600;
-            border: 1px solid #000;
-            padding: 6px 10px;
-            min-height: 18px;
-            background: white;
+            background: transparent;
+            border: none;
             word-wrap: break-word;
             overflow: hidden;
+            line-height: 1.4;
         }
         .print-value-preview.large {
-            font-size: 14px;
-            padding: 8px 12px;
-            min-height: 24px;
+            font-size: 15px;
+            font-weight: 700;
         }
         .print-value-preview.tall {
-            min-height: 50px;
+            white-space: pre-wrap;
         }
 
         /* ===== PRINT STYLES ===== */
@@ -648,12 +639,10 @@
                 📐 Kertas A4: 21cm × 29.7cm | Margin: Top 2.5cm | Left 2cm | Right 2cm | Bottom 2cm | Area efektif: 17cm × 25.2cm
             </p>
             <div class="layout-editor-container">
-                <!-- Panel Kiri: Editor -->
                 <div class="layout-editor-panel">
                     <h4>📋 Posisi Elemen (cm)</h4>
                     <div id="layout-editor-content"></div>
                 </div>
-                <!-- Panel Kanan: Preview A4 -->
                 <div class="layout-editor-panel">
                     <h4>👁️ Preview Cetak (A4)</h4>
                     <div class="a4-preview-wrapper">
@@ -803,18 +792,17 @@
         let selectedRekImportMode = 'merge';
         let currentPreviewType = null;
 
-        // ===== LAYOUT CONFIGURATION - SESUAI SKETSA =====
-        // Posisi diukur dari margin (top 2.5cm, left 2cm)
+        // ===== LAYOUT CONFIGURATION =====
         const DEFAULT_LAYOUT = {
-            tanggal: { top: 0.3, left: 11.5, width: 5, label: 'Tanggal', height: 0.8, size: 'normal' },
-            deskripsi: { top: 1.5, left: 0, width: 11, height: 2, label: 'Deskripsi', size: 'large' },
-            nominal: { top: 1.5, left: 12, width: 4.5, height: 1, label: 'Nominal', size: 'large' },
-            kode_debet: { top: 4.2, left: 3, width: 5, height: 0.8, label: 'Kode/No Rekening', size: 'normal' },
-            kode_kredit: { top: 4.2, left: 10, width: 5, height: 0.8, label: 'Kode/No Rekening', size: 'normal' },
-            nama_debet: { top: 5.5, left: 0, width: 8, height: 0.8, label: 'Nama Akun atau Nama Pemilik Rekening', size: 'normal' },
-            nama_kredit: { top: 5.5, left: 9, width: 8, height: 0.8, label: 'Nama Akun atau Nama Pemilik Rekening', size: 'normal' },
-            buku_besar_debet: { top: 6.8, left: 2, width: 6, height: 0.8, label: 'Nama Buku Besar', size: 'normal' },
-            buku_besar_kredit: { top: 6.8, left: 9, width: 6, height: 0.8, label: 'Nama Buku Besar', size: 'normal' },
+            tanggal: { top: 0.3, left: 11.5, width: 5, height: 0.8, size: 'normal' },
+            deskripsi: { top: 1.5, left: 0, width: 11, height: 2, size: 'large' },
+            nominal: { top: 1.5, left: 12, width: 4.5, height: 1, size: 'large' },
+            kode_debet: { top: 4.2, left: 3, width: 5, height: 0.8, size: 'normal' },
+            kode_kredit: { top: 4.2, left: 10, width: 5, height: 0.8, size: 'normal' },
+            nama_debet: { top: 5.5, left: 0, width: 8, height: 0.8, size: 'normal' },
+            nama_kredit: { top: 5.5, left: 9, width: 8, height: 0.8, size: 'normal' },
+            buku_besar_debet: { top: 6.8, left: 2, width: 6, height: 0.8, size: 'normal' },
+            buku_besar_kredit: { top: 6.8, left: 9, width: 6, height: 0.8, size: 'normal' },
         };
 
         let layoutConfig = JSON.parse(localStorage.getItem('slipLayout')) || JSON.parse(JSON.stringify(DEFAULT_LAYOUT));
@@ -1140,11 +1128,11 @@
                         <div class="element-name">${elementLabels[key] || key}</div>
                         <div class="pos-input">
                             <label>Atas (cm)</label>
-                            <input type="number" step="0.1" min="0" max="25" id="layout-top-${key}" value="${config.top}" onchange="updateA4Preview()">
+                            <input type="number" step="0.1" min="0" max="25" id="layout-top-${key}" value="${config.top}" onchange="updateA4Preview()" oninput="updateA4Preview()">
                         </div>
                         <div class="pos-input">
                             <label>Kiri (cm)</label>
-                            <input type="number" step="0.1" min="0" max="17" id="layout-left-${key}" value="${config.left}" onchange="updateA4Preview()">
+                            <input type="number" step="0.1" min="0" max="17" id="layout-left-${key}" value="${config.left}" onchange="updateA4Preview()" oninput="updateA4Preview()">
                         </div>
                     </div>
                 `;
@@ -1189,64 +1177,62 @@
             const kreditData = readDebetRow('kredit', 'debet');
 
             return {
-                tanggal: { label: 'Tanggal', value: date ? formatDateIndo(date) : '-' },
-                deskripsi: { label: 'Deskripsi', value: desc },
-                nominal: { label: 'Nominal', value: `Rp ${parseInt(amount.replace(/\D/g,'') || 0).toLocaleString('id-ID')}` },
-                kode_debet: { label: 'Kode/No Rekening', value: debetData ? (debetData.mode === 'coa' ? debetData.code : debetData.rekeningNumber) : '-' },
-                kode_kredit: { label: 'Kode/No Rekening', value: kreditData ? (kreditData.mode === 'coa' ? kreditData.code : kreditData.rekeningNumber) : '-' },
-                nama_debet: { label: 'Nama Akun atau Nama Pemilik Rekening', value: debetData ? (debetData.mode === 'coa' ? debetData.accountName : debetData.rekeningName) : '-' },
-                nama_kredit: { label: 'Nama Akun atau Nama Pemilik Rekening', value: kreditData ? (kreditData.mode === 'coa' ? kreditData.accountName : kreditData.rekeningName) : '-' },
-                buku_besar_debet: { label: 'Nama Buku Besar', value: debetData ? debetData.ledgerName : '-' },
-                buku_besar_kredit: { label: 'Nama Buku Besar', value: kreditData ? kreditData.ledgerName : '-' },
+                tanggal: date ? formatDateIndo(date) : '-',
+                deskripsi: desc,
+                nominal: `Rp ${parseInt(amount.replace(/\D/g,'') || 0).toLocaleString('id-ID')}`,
+                kode_debet: debetData ? (debetData.mode === 'coa' ? debetData.code : debetData.rekeningNumber) : '-',
+                kode_kredit: kreditData ? (kreditData.mode === 'coa' ? kreditData.code : kreditData.rekeningNumber) : '-',
+                nama_debet: debetData ? (debetData.mode === 'coa' ? debetData.accountName : debetData.rekeningName) : '-',
+                nama_kredit: kreditData ? (kreditData.mode === 'coa' ? kreditData.accountName : kreditData.rekeningName) : '-',
+                buku_besar_debet: debetData ? debetData.ledgerName : '-',
+                buku_besar_kredit: kreditData ? kreditData.ledgerName : '-',
             };
         }
 
+        // ✅ BARU: Preview tanpa label & tanpa border
         function updateA4Preview() {
             const container = document.getElementById('a4-preview-elements');
             if (!container) return;
 
             const data = getSlipData();
-            const cmToPx = 30; // 1cm = 30px untuk preview (scaled)
+            const cmToPx = 30;
 
             let html = '';
             for (const [key, config] of Object.entries(layoutConfig)) {
-                const elem = data[key];
-                if (!elem) continue;
+                const value = data[key];
+                if (value === undefined || value === null) continue;
                 const topPx = config.top * cmToPx;
                 const leftPx = config.left * cmToPx;
                 const widthPx = (config.width || 5) * cmToPx;
-                const heightPx = (config.height || 0.8) * cmToPx;
                 const isLarge = config.size === 'large';
 
                 html += `
                     <div class="print-element-preview" style="top: ${topPx}px; left: ${leftPx}px; width: ${widthPx}px;">
-                        <div class="print-label-preview">${elem.label}</div>
-                        <div class="print-value-preview ${isLarge ? 'large' : ''} ${key === 'deskripsi' ? 'tall' : ''}" style="height: ${heightPx}px;">${elem.value}</div>
+                        <div class="print-value-preview ${isLarge ? 'large' : ''} ${key === 'deskripsi' ? 'tall' : ''}">${value}</div>
                     </div>
                 `;
             }
             container.innerHTML = html;
         }
 
+        // ✅ BARU: Print tanpa label & tanpa border
         function buildPrintContent() {
             const container = document.getElementById('print-container');
             const data = getSlipData();
-            const cmToPx = 37.8; // 1cm = 37.8px untuk print (96 DPI)
+            const cmToPx = 37.8;
 
             let html = '';
             for (const [key, config] of Object.entries(layoutConfig)) {
-                const elem = data[key];
-                if (!elem) continue;
+                const value = data[key];
+                if (value === undefined || value === null) continue;
                 const topPx = config.top * cmToPx;
                 const leftPx = config.left * cmToPx;
                 const widthPx = (config.width || 5) * cmToPx;
-                const heightPx = (config.height || 0.8) * cmToPx;
                 const isLarge = config.size === 'large';
 
                 html += `
-                    <div class="print-element" style="position: absolute; top: ${topPx}px; left: ${leftPx}px; width: ${widthPx}px; color: black; font-family: 'Inter', Arial, sans-serif;">
-                        <div style="font-size: 9px; color: #333; font-weight: 500; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 2px;">${elem.label}</div>
-                        <div style="font-size: ${isLarge ? '14px' : '11px'}; color: black; font-weight: 600; border: 1px solid #000; padding: ${isLarge ? '8px 12px' : '6px 10px'}; min-height: ${heightPx}px; background: white; word-wrap: break-word;">${elem.value}</div>
+                    <div style="position: absolute; top: ${topPx}px; left: ${leftPx}px; width: ${widthPx}px; color: black; font-family: 'Inter', Arial, sans-serif;">
+                        <div style="font-size: ${isLarge ? '15px' : '12px'}; color: black; font-weight: ${isLarge ? '700' : '600'}; background: transparent; border: none; word-wrap: break-word; line-height: 1.4; ${key === 'deskripsi' ? 'white-space: pre-wrap;' : ''}">${value}</div>
                     </div>
                 `;
             }
