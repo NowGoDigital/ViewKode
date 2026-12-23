@@ -73,37 +73,14 @@
         .column-mode-select { padding: 6px 10px; background: rgba(255,255,255,0.08); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--text-primary); font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: var(--transition); max-width: 160px; }
         .column-mode-select:focus { outline: none; border-color: var(--accent-glow); }
         .column-mode-select option { background: #1e293b; color: white; }
-
-        /* ===== ACCOUNT ROW ===== */
         .account-row { display: flex; gap: 6px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 6px; }
-        .account-coa-select, .account-rekening-input, .account-rekening-name { flex: 1; min-width: 0; padding: 10px 10px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--text-primary); font-size: 0.85rem; transition: var(--transition); }
-        .account-coa-select:focus, .account-rekening-input:focus, .account-rekening-name:focus { outline: none; border-color: var(--accent-glow); }
-        .account-coa-select option { background: #1e293b; color: white; }
-        .account-rekening-input::placeholder, .account-rekening-name::placeholder { color: rgba(255,255,255,0.35); }
-        .account-rekening-name { flex: 1 1 100%; font-size: 0.75rem; padding: 8px 10px; margin-top: 4px; background: rgba(255,255,255,0.03); }
-
-        /* Nama Buku Besar - readonly auto-fill */
-        .account-ledger {
-            flex: 1; min-width: 0;
-            padding: 10px 12px;
-            background: rgba(0, 242, 254, 0.05);
-            border: 1px solid rgba(0, 242, 254, 0.2);
-            border-radius: 8px;
-            color: var(--accent-glow);
-            font-size: 0.85rem;
-            font-weight: 600;
-            font-style: italic;
-        }
-        .account-ledger.empty {
-            background: rgba(255,255,255,0.03);
-            border-color: var(--glass-border);
-            color: var(--text-secondary);
-            font-style: normal;
-        }
-
+        .account-coa-select, .account-rekening-input { flex: 1; min-width: 0; padding: 10px 10px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--text-primary); font-size: 0.85rem; transition: var(--transition); }
+        .account-coa-select:focus, .account-rekening-input:focus { outline: none; border-color: var(--accent-glow); }
+        .account-coa-select option, .account-rekening-input option { background: #1e293b; color: white; }
+        .account-ledger { flex: 1; min-width: 0; padding: 10px 12px; background: rgba(0, 242, 254, 0.05); border: 1px solid rgba(0, 242, 254, 0.2); border-radius: 8px; color: var(--accent-glow); font-size: 0.85rem; font-weight: 600; font-style: italic; }
+        .account-ledger.empty { background: rgba(255,255,255,0.03); border-color: var(--glass-border); color: var(--text-secondary); font-style: normal; }
         .account-amount { flex: 0 0 130px; width: 130px; padding: 10px 10px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--text-primary); font-size: 0.9rem; font-weight: 600; text-align: right; }
         .account-amount:focus { outline: none; border-color: var(--accent-glow); }
-
         .account-row.multi { padding-bottom: 8px; border-bottom: 1px dashed rgba(255,255,255,0.08); }
         .account-row.multi:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
         .account-row.multi .account-coa-select, .account-row.multi .account-rekening-input { font-size: 0.8rem; padding: 8px; }
@@ -112,7 +89,6 @@
         .account-row.multi .account-desc { flex: 1 1 100%; padding: 6px 10px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; color: var(--text-secondary); font-size: 0.75rem; margin-top: 4px; }
         .account-row.multi .account-desc::placeholder { color: rgba(255,255,255,0.3); }
         .account-row.multi .account-desc:focus { outline: none; border-color: var(--accent-glow); color: var(--text-primary); }
-
         .btn-remove { width: 30px; height: 30px; border-radius: 8px; border: none; background: rgba(239, 68, 68, 0.15); color: var(--danger); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); flex-shrink: 0; }
         .btn-remove:hover { background: rgba(239, 68, 68, 0.3); }
         .btn-add { width: 100%; padding: 8px; margin-top: 6px; background: rgba(255,255,255,0.05); border: 1px dashed var(--glass-border); border-radius: 8px; color: var(--text-secondary); cursor: pointer; font-size: 0.8rem; transition: var(--transition); }
@@ -216,7 +192,6 @@
         .preview-mode-badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 0.65rem; font-weight: 600; margin-right: 6px; }
         .preview-mode-badge.coa { background: rgba(16, 185, 129, 0.2); color: #10b981; }
         .preview-mode-badge.rek { background: rgba(59, 130, 246, 0.2); color: #3b82f6; }
-
         @media print {
             body { background: white; color: black; }
             .sidebar, .hamburger, .action-buttons, .bg-blob, .btn-add, .btn-remove, .btn { display: none !important; }
@@ -225,7 +200,6 @@
             .voucher-type, .coa-type-badge, .balance-status, .vl-status, .preview-mode-badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             * { color: black !important; }
         }
-
         @media (max-width: 1200px) { .main-content { padding: 20px; max-width: calc(100vw - var(--sidebar-width) - 40px); } .journal-grid { gap: 10px; } .journal-column { padding: 12px; } }
         @media (max-width: 900px) { .hamburger { display: block; } .sidebar { left: -100%; top: 0; bottom: 0; border-radius: 0 24px 24px 0; } .sidebar.open { left: 0; } .main-content { margin-left: 0; padding: 80px 20px 20px; max-width: 100vw; } .voucher-info-grid { grid-template-columns: 1fr; } .journal-grid { grid-template-columns: 1fr; } .voucher-list-item { grid-template-columns: 1fr 1fr; gap: 10px; } .coa-toolbar { flex-direction: column; align-items: stretch; } .coa-toolbar-left, .coa-toolbar-right { width: 100%; } .import-options { grid-template-columns: 1fr; } .column-header { flex-direction: column; align-items: flex-start; } }
     </style>
@@ -279,13 +253,11 @@
                     <button class="btn btn-print" onclick="printVoucher('debet')">🖨️ Print</button>
                 </div>
             </div>
-
             <div class="voucher-card" id="voucher-print-debet">
                 <div class="top-date-bar">
                     <label>📅 Tanggal Transaksi</label>
                     <input type="date" id="date-debet-top">
                 </div>
-
                 <div class="voucher-info-grid">
                     <div class="info-block">
                         <div class="info-block-title">📝 Informasi Transaksi</div>
@@ -310,7 +282,6 @@
                         <div id="terbilang-debet" style="font-size: 0.8rem; color: var(--text-secondary); font-style: italic; min-height: 20px;">-</div>
                     </div>
                 </div>
-
                 <p class="journal-section-title">📒 Jurnal Akuntansi</p>
                 <div class="journal-grid">
                     <div class="journal-column debet-col">
@@ -336,13 +307,11 @@
                         <div class="column-total"><span>Total Kredit</span><span class="amount" id="total-kredit-debet">Rp 0</span></div>
                     </div>
                 </div>
-
                 <div class="balance-indicator" id="balance-debet">
                     <div><div class="balance-label">Status Balance</div><div class="balance-value" id="balance-diff-debet">Selisih: Rp 0</div></div>
                     <span class="balance-status">BALANCED</span>
                 </div>
             </div>
-
             <div class="action-buttons">
                 <button class="btn btn-warning" onclick="saveVoucher('debet','draft')">💾 Simpan Draft</button>
                 <button class="btn btn-secondary" onclick="openPreviewModal('debet')">👁️ Preview</button>
@@ -358,7 +327,6 @@
                     <label>📅 Tanggal Transaksi</label>
                     <input type="date" id="date-umum-top">
                 </div>
-
                 <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 15px;">
                     <div>
                         <span class="voucher-type umum">SLIP UMUM</span>
@@ -432,14 +400,13 @@
             </div>
         </div>
 
-        <!-- REKENING TABUNGAN (BARU) -->
+        <!-- REKENING TABUNGAN -->
         <div class="view" id="view-rekening">
             <div class="page-header"><div><h1 class="page-title">Rekening Tabungan</h1><p class="page-subtitle">Database nomor rekening tabungan</p></div></div>
             <div class="coa-card">
                 <div class="coa-toolbar">
                     <div class="coa-toolbar-left">
                         <input type="text" class="search-box" id="rek-search" placeholder="🔍 Cari nomor atau nama pemilik..." oninput="renderRekeningTable()">
-                        <input type="text" class="search-box" style="max-width: 200px;" id="rek-bank-filter" placeholder="Filter Bank..." oninput="renderRekeningTable()">
                     </div>
                     <div class="coa-toolbar-right">
                         <button class="btn btn-secondary" onclick="downloadRekeningTemplate()">📥 Template</button>
@@ -449,7 +416,7 @@
                 </div>
                 <input type="file" id="rek-excel-upload" accept=".xlsx,.xls,.csv" style="display:none" onchange="handleRekeningUpload(event)">
                 <table class="coa-table">
-                    <thead><tr><th>No. Rekening</th><th>Nama Pemilik</th><th>Bank</th><th>Nama Buku Besar</th><th style="text-align: right;">Aksi</th></tr></thead>
+                    <thead><tr><th>No. Rekening</th><th>Nama Pemilik</th><th>Nama Buku Besar</th><th style="text-align: right;">Aksi</th></tr></thead>
                     <tbody id="rek-tbody"></tbody>
                 </table>
             </div>
@@ -478,13 +445,12 @@
         </div>
     </div>
 
-    <!-- MODAL REKENING -->
+    <!-- MODAL REKENING (3 KOLOM SAJA) -->
     <div class="modal-overlay" id="rek-modal">
         <div class="modal">
             <h3 id="rek-modal-title">Tambah Rekening Baru</h3>
-            <div class="form-group"><label>Nomor Rekening</label><input type="text" id="rek-number" placeholder="Contoh: 0123456789"></div>
-            <div class="form-group"><label>Nama Pemilik</label><input type="text" id="rek-name" placeholder="Contoh: Budi Santoso"></div>
-            <div class="form-group"><label>Bank</label><input type="text" id="rek-bank" placeholder="Contoh: BCA, Mandiri, BRI"></div>
+            <div class="form-group"><label>No. Rekening *</label><input type="text" id="rek-number" placeholder="Contoh: 0123456789"></div>
+            <div class="form-group"><label>Nama Pemilik Rekening *</label><input type="text" id="rek-name" placeholder="Contoh: Ahmad Fauzi"></div>
             <div class="form-group"><label>Nama Buku Besar</label><input type="text" id="rek-ledger" placeholder="Auto-generate jika kosong"></div>
             <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
                 <button class="btn btn-secondary" onclick="closeRekeningModal()">Batal</button>
@@ -493,7 +459,7 @@
         </div>
     </div>
 
-    <!-- MODAL IMPORT EXCEL (COA) -->
+    <!-- MODAL IMPORT COA -->
     <div class="modal-overlay" id="import-modal">
         <div class="modal large">
             <h3>📤 Preview Import Data COA</h3>
@@ -548,7 +514,7 @@
     <div class="toast" id="toast">Berhasil!</div>
 
     <script>
-        // ===== DATABASE COA (dengan ledgerName) =====
+        // ===== DATABASE COA =====
         let coaDatabase = JSON.parse(localStorage.getItem('coaDatabase')) || [
             { code: '1-1001', name: 'Kas', ledgerName: 'Kas dan Setara Kas', type: 'Aset', normal: 'Debet' },
             { code: '1-1002', name: 'Bank BCA', ledgerName: 'Bank BCA', type: 'Aset', normal: 'Debet' },
@@ -576,12 +542,12 @@
             { code: '7-7004', name: 'Biaya Izin & Perizinan', ledgerName: 'Beban Legalitas', type: 'Administratif', normal: 'Debet' },
         ];
 
-        // ===== DATABASE REKENING TABUNGAN (BARU) =====
+        // ===== DATABASE REKENING (3 KOLOM SAJA) =====
         let rekeningDatabase = JSON.parse(localStorage.getItem('rekeningDatabase')) || [
-            { number: '0123456789', name: 'Ahmad Fauzi', bank: 'BCA', ledgerName: 'Rek. BCA a.n. Ahmad Fauzi' },
-            { number: '9876543210', name: 'Siti Aminah', bank: 'Mandiri', ledgerName: 'Rek. Mandiri a.n. Siti Aminah' },
-            { number: '5551234567', name: 'Budi Santoso', bank: 'BRI', ledgerName: 'Rek. BRI a.n. Budi Santoso' },
-            { number: '7778889990', name: 'Dewi Lestari', bank: 'BNI', ledgerName: 'Rek. BNI a.n. Dewi Lestari' },
+            { number: '0123456789', name: 'Ahmad Fauzi', ledgerName: 'Rekening a.n. Ahmad Fauzi' },
+            { number: '9876543210', name: 'Siti Aminah', ledgerName: 'Rekening a.n. Siti Aminah' },
+            { number: '5551234567', name: 'Budi Santoso', ledgerName: 'Rekening a.n. Budi Santoso' },
+            { number: '7778889990', name: 'Dewi Lestari', ledgerName: 'Rekening a.n. Dewi Lestari' },
         ];
 
         let vouchers = JSON.parse(localStorage.getItem('vouchers')) || [];
@@ -595,19 +561,16 @@
 
         function setTextIf(id, text) { const el = document.getElementById(id); if (el) el.textContent = text; }
 
-        // Helper: dapatkan Nama Buku Besar dari COA
         function getCoaLedgerName(code) {
             const acc = coaDatabase.find(a => a.code === code);
             if (!acc) return '';
             return acc.ledgerName || acc.name;
         }
 
-        // Helper: dapatkan Nama Buku Besar dari Rekening
         function getRekeningLedgerName(number) {
             const rek = rekeningDatabase.find(r => r.number === number);
             if (!rek) return '';
-            if (rek.ledgerName) return rek.ledgerName;
-            return `Rek. ${rek.bank} a.n. ${rek.name}`;
+            return rek.ledgerName || `Rekening a.n. ${rek.name}`;
         }
 
         function init() {
@@ -668,14 +631,13 @@
             }
         });
 
-        // ===== ADD ACCOUNT ROW =====
         function addAccountRow(containerId, type, showDesc = true) {
             const container = document.getElementById(containerId);
             const row = document.createElement('div');
             row.className = 'account-row' + (showDesc ? ' multi' : '');
 
             const coaOptions = coaDatabase.map(a => `<option value="${a.code}">${a.code} - ${a.name}</option>`).join('');
-            const rekOptions = rekeningDatabase.map(r => `<option value="${r.number}">${r.number} - ${r.name} (${r.bank})</option>`).join('');
+            const rekOptions = rekeningDatabase.map(r => `<option value="${r.number}">${r.number} - ${r.name}</option>`).join('');
 
             row.innerHTML = `
                 <select class="account-coa-select" onchange="handleAccountChange(this, '${type}')">
@@ -706,7 +668,6 @@
             }
         }
 
-        // Handler saat user pilih COA atau Rekening
         function handleAccountChange(selectEl, type) {
             const row = selectEl.closest('.account-row');
             const coaSelect = row.querySelector('.account-coa-select');
@@ -714,13 +675,10 @@
             const ledgerField = row.querySelector('.account-ledger');
 
             let ledgerName = '';
-
             if (selectEl === coaSelect && coaSelect.value) {
-                // Mode COA dipilih
                 ledgerName = getCoaLedgerName(coaSelect.value);
                 rekSelect.value = '';
             } else if (selectEl === rekSelect && rekSelect.value) {
-                // Mode Rekening dipilih
                 ledgerName = getRekeningLedgerName(rekSelect.value);
                 coaSelect.value = '';
             }
@@ -732,11 +690,9 @@
                 ledgerField.textContent = 'Nama Buku Besar (otomatis)';
                 ledgerField.classList.add('empty');
             }
-
             updateTotals(type);
         }
 
-        // Apply mode kolom (COA / Rekening) ke semua baris
         function applyColumnMode(column, type) {
             const modeSelect = document.getElementById(`mode-${column}-${type}`);
             if (!modeSelect) return;
@@ -758,7 +714,6 @@
                     rekSelect.style.display = '';
                     coaSelect.value = '';
                 }
-                // Reset ledger
                 ledgerField.textContent = 'Nama Buku Besar (otomatis)';
                 ledgerField.classList.add('empty');
             });
@@ -815,7 +770,6 @@
 
         function updateVoucherNumbers() { setTextIf('voucher-no-umum', generateVoucherNumber('umum')); }
 
-        // Baca data baris akun (dengan Nama Buku Besar)
         function readAccountRow(r) {
             const container = r.parentElement;
             const columnId = container.id;
@@ -850,8 +804,7 @@
                     mode: 'rekening',
                     rekeningNumber: rekNumber,
                     rekeningName: rek ? rek.name : '',
-                    bank: rek ? rek.bank : '',
-                    ledgerName: ledgerName || (rek ? `Rek. ${rek.bank} a.n. ${rek.name}` : ''),
+                    ledgerName: ledgerName || (rek ? `Rekening a.n. ${rek.name}` : ''),
                     amount: amt, description: rowDesc
                 };
             }
@@ -878,7 +831,6 @@
                 return showToast('Slip Debet hanya boleh 1 akun Debet dan 1 akun Kredit!', 'error');
             }
 
-            // Untuk Slip Debet, nominal per baris = nominal header
             if (type === 'debet') {
                 const headerAmount = parseAmount(document.getElementById('amount-debet').value);
                 if (headerAmount <= 0) return showToast('Nominal Total wajib diisi!', 'error');
@@ -946,7 +898,7 @@
                 if (r.mode === 'coa') {
                     return `<span class="preview-mode-badge coa">COA</span><strong>${r.code}</strong><br><span style="font-size: 0.75rem; color: var(--text-secondary);">${r.ledgerName || r.accountName}</span>`;
                 } else {
-                    return `<span class="preview-mode-badge rek">REK</span><strong>${r.rekeningNumber}</strong><br><span style="font-size: 0.75rem; color: var(--text-secondary);">${r.ledgerName || `Rek. ${r.bank} a.n. ${r.rekeningName}`}</span>`;
+                    return `<span class="preview-mode-badge rek">REK</span><strong>${r.rekeningNumber}</strong><br><span style="font-size: 0.75rem; color: var(--text-secondary);">${r.ledgerName || `Rekening a.n. ${r.rekeningName}`}</span>`;
                 }
             }
 
@@ -1051,19 +1003,16 @@
             renderCoaTable(); updateDashboardStats(); showToast('Akun dihapus!');
         }
 
-        // ===== REKENING CRUD =====
+        // ===== REKENING CRUD (3 KOLOM) =====
         function renderRekeningTable() {
             const search = document.getElementById('rek-search').value.toLowerCase();
-            const bankFilter = document.getElementById('rek-bank-filter').value.toLowerCase();
             const filtered = rekeningDatabase.filter(r =>
-                (!bankFilter || r.bank.toLowerCase().includes(bankFilter)) &&
-                (r.number.toLowerCase().includes(search) || r.name.toLowerCase().includes(search) || (r.ledgerName || '').toLowerCase().includes(search)));
+                r.number.toLowerCase().includes(search) || r.name.toLowerCase().includes(search) || (r.ledgerName || '').toLowerCase().includes(search));
             document.getElementById('rek-tbody').innerHTML = filtered.map(r => `
                 <tr>
                     <td class="coa-code">${r.number}</td>
                     <td>${r.name}</td>
-                    <td><span class="coa-type-badge type-Pendapatan">${r.bank}</span></td>
-                    <td style="font-style: italic; color: #3b82f6;">${r.ledgerName || `Rek. ${r.bank} a.n. ${r.name}`}</td>
+                    <td style="font-style: italic; color: #3b82f6;">${r.ledgerName || `Rekening a.n. ${r.name}`}</td>
                     <td style="text-align: right;">
                         <button class="btn-remove" style="display:inline-flex;width:32px;height:32px;" onclick="editRekening('${r.number}')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></button>
                         <button class="btn-remove" style="display:inline-flex;width:32px;height:32px;margin-left:6px;" onclick="deleteRekening('${r.number}')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"></path></svg></button>
@@ -1077,12 +1026,10 @@
                 const r = rekeningDatabase.find(x => x.number === number);
                 document.getElementById('rek-number').value = r.number;
                 document.getElementById('rek-name').value = r.name;
-                document.getElementById('rek-bank').value = r.bank;
                 document.getElementById('rek-ledger').value = r.ledgerName || '';
             } else {
                 document.getElementById('rek-number').value = '';
                 document.getElementById('rek-name').value = '';
-                document.getElementById('rek-bank').value = '';
                 document.getElementById('rek-ledger').value = '';
             }
             document.getElementById('rek-modal').classList.add('show');
@@ -1091,16 +1038,15 @@
         function saveRekening() {
             const number = document.getElementById('rek-number').value.trim();
             const name = document.getElementById('rek-name').value.trim();
-            const bank = document.getElementById('rek-bank').value.trim();
             const ledgerName = document.getElementById('rek-ledger').value.trim();
-            if (!number || !name || !bank) return showToast('Nomor, Nama, dan Bank wajib diisi!', 'error');
-            const autoLedger = ledgerName || `Rek. ${bank} a.n. ${name}`;
+            if (!number || !name) return showToast('No. Rekening dan Nama Pemilik wajib diisi!', 'error');
+            const autoLedger = ledgerName || `Rekening a.n. ${name}`;
             if (editingRekNumber) {
                 const idx = rekeningDatabase.findIndex(r => r.number === editingRekNumber);
-                rekeningDatabase[idx] = { number, name, bank, ledgerName: autoLedger };
+                rekeningDatabase[idx] = { number, name, ledgerName: autoLedger };
             } else {
                 if (rekeningDatabase.find(r => r.number === number)) return showToast('Nomor rekening sudah ada!', 'error');
-                rekeningDatabase.push({ number, name, bank, ledgerName: autoLedger });
+                rekeningDatabase.push({ number, name, ledgerName: autoLedger });
             }
             localStorage.setItem('rekeningDatabase', JSON.stringify(rekeningDatabase));
             closeRekeningModal(); renderRekeningTable(); updateDashboardStats(); showToast('Rekening berhasil disimpan!');
@@ -1123,7 +1069,7 @@
             const wb = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(wb, ws, 'COA Template');
             XLSX.writeFile(wb, 'Template_COA_SmartVoucher.xlsx');
-            showToast('Template Excel berhasil didownload!');
+            showToast('Template COA berhasil didownload!');
         }
         function handleExcelUpload(event) {
             const file = event.target.files[0];
@@ -1204,11 +1150,12 @@
         }
         function closeImportModal() { document.getElementById('import-modal').classList.remove('show'); pendingImportData = []; selectedImportMode = 'merge'; document.querySelectorAll('#import-modal .import-option').forEach(o => o.classList.remove('selected')); document.querySelector('#import-modal .import-option[data-mode="merge"]').classList.add('selected'); }
 
-        // ===== REKENING EXCEL UPLOAD =====
+        // ===== REKENING EXCEL UPLOAD (3 KOLOM) =====
         function downloadRekeningTemplate() {
             const template = [
-                { 'Nomor Rekening': '0123456789', 'Nama Pemilik': 'Ahmad Fauzi', 'Bank': 'BCA', 'Nama Buku Besar': 'Rek. BCA a.n. Ahmad Fauzi' },
-                { 'Nomor Rekening': '9876543210', 'Nama Pemilik': 'Siti Aminah', 'Bank': 'Mandiri', 'Nama Buku Besar': '' }
+                { 'No Rekening': '0123456789', 'Nama Pemilik Rekening': 'Ahmad Fauzi', 'Nama Buku Besar': 'Rekening a.n. Ahmad Fauzi' },
+                { 'No Rekening': '9876543210', 'Nama Pemilik Rekening': 'Siti Aminah', 'Nama Buku Besar': '' },
+                { 'No Rekening': '5551234567', 'Nama Pemilik Rekening': 'Budi Santoso', 'Nama Buku Besar': 'Rek. Tabungan Budi Santoso' }
             ];
             const ws = XLSX.utils.json_to_sheet(template);
             const wb = XLSX.utils.book_new();
@@ -1239,19 +1186,17 @@
                 const normalized = {};
                 Object.keys(row).forEach(key => {
                     const k = key.trim().toLowerCase();
-                    if (k === 'nomor rekening' || k === 'nomor' || k === 'no rekening') normalized.number = String(row[key]).trim();
-                    else if (k === 'nama pemilik' || k === 'nama') normalized.name = String(row[key]).trim();
-                    else if (k === 'bank') normalized.bank = String(row[key]).trim();
+                    if (k === 'no rekening' || k === 'nomor rekening' || k === 'nomor' || k === 'no') normalized.number = String(row[key]).trim();
+                    else if (k === 'nama pemilik rekening' || k === 'nama pemilik' || k === 'nama') normalized.name = String(row[key]).trim();
                     else if (k === 'nama buku besar' || k === 'buku besar') normalized.ledgerName = String(row[key]).trim();
                 });
                 const rowNum = idx + 2; const rowErrors = [];
-                if (!normalized.number) rowErrors.push('Nomor kosong');
-                if (!normalized.name) rowErrors.push('Nama kosong');
-                if (!normalized.bank) rowErrors.push('Bank kosong');
+                if (!normalized.number) rowErrors.push('No. Rekening kosong');
+                if (!normalized.name) rowErrors.push('Nama Pemilik kosong');
                 if (rowErrors.length > 0) errors.push({ row: rowNum, data: normalized, errors: rowErrors });
                 else {
-                    const ledgerName = normalized.ledgerName || `Rek. ${normalized.bank} a.n. ${normalized.name}`;
-                    parsed.push({ number: normalized.number, name: normalized.name, bank: normalized.bank, ledgerName });
+                    const ledgerName = normalized.ledgerName || `Rekening a.n. ${normalized.name}`;
+                    parsed.push({ number: normalized.number, name: normalized.name, ledgerName });
                 }
             });
             pendingRekImportData = { parsed, errors };
@@ -1267,12 +1212,12 @@
                 <div class="stat-row"><span>➕ Rekening baru:</span><span class="stat-ok"><strong>${newCount}</strong></span></div>
                 <div class="stat-row"><span>⚠️ Nomor sudah ada:</span><span class="stat-skip"><strong>${existingCount}</strong></span></div>
                 <div class="stat-row"><span>❌ Baris error:</span><span class="stat-err"><strong>${errors.length}</strong></span></div>`;
-            let previewHtml = '<table class="preview-table"><thead><tr><th>Row</th><th>No. Rekening</th><th>Nama</th><th>Bank</th><th>Buku Besar</th><th>Status</th></tr></thead><tbody>';
+            let previewHtml = '<table class="preview-table"><thead><tr><th>Row</th><th>No. Rekening</th><th>Nama Pemilik</th><th>Nama Buku Besar</th><th>Status</th></tr></thead><tbody>';
             parsed.forEach(p => {
                 const exists = rekeningDatabase.find(r => r.number === p.number);
-                previewHtml += `<tr><td>-</td><td>${p.number}</td><td>${p.name}</td><td>${p.bank}</td><td>${p.ledgerName}</td><td class="stat-${exists ? 'skip' : 'ok'}">${exists ? '⚠️ Sudah ada' : '✅ Baru'}</td></tr>`;
+                previewHtml += `<tr><td>-</td><td>${p.number}</td><td>${p.name}</td><td>${p.ledgerName}</td><td class="stat-${exists ? 'skip' : 'ok'}">${exists ? '⚠️ Sudah ada' : '✅ Baru'}</td></tr>`;
             });
-            errors.forEach(e => { previewHtml += `<tr class="error-row"><td>${e.row}</td><td>${e.data.number || '-'}</td><td>${e.data.name || '-'}</td><td>${e.data.bank || '-'}</td><td>-</td><td class="stat-err">❌ ${e.errors.join(', ')}</td></tr>`; });
+            errors.forEach(e => { previewHtml += `<tr class="error-row"><td>${e.row}</td><td>${e.data.number || '-'}</td><td>${e.data.name || '-'}</td><td>-</td><td class="stat-err">❌ ${e.errors.join(', ')}</td></tr>`; });
             previewHtml += '</tbody></table>';
             document.getElementById('rek-import-preview').innerHTML = previewHtml;
             document.getElementById('rek-import-modal').classList.add('show');
