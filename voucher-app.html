@@ -56,10 +56,68 @@
         .amount-field input:focus, .reference-field input:focus { outline: none; border-color: var(--accent-glow); background: rgba(255,255,255,0.08); }
         .amount-field input { font-size: 1.4rem; font-weight: 700; color: var(--accent-glow); background: rgba(0, 242, 254, 0.08); text-align: right; }
         .reference-field input { text-align: left; font-family: 'Inter', monospace; letter-spacing: 0.5px; }
-        .top-date-bar { display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: rgba(0, 242, 254, 0.06); border: 1px solid rgba(0, 242, 254, 0.2); border-radius: 12px; margin-bottom: 20px; }
-        .top-date-bar label { font-size: 0.75rem; color: var(--accent-glow); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; white-space: nowrap; }
-        .top-date-bar input[type="date"] { flex: 1; padding: 10px 14px; background: rgba(255,255,255,0.08); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--text-primary); font-size: 1rem; font-weight: 600; font-family: inherit; transition: var(--transition); }
-        .top-date-bar input[type="date"]:focus { outline: none; border-color: var(--accent-glow); background: rgba(255,255,255,0.12); }
+
+        /* ✅ BARU: Top date bar dengan 1 field gabungan */
+        .top-date-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            background: rgba(0, 242, 254, 0.06);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        .top-date-bar label {
+            font-size: 0.75rem;
+            color: var(--accent-glow);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .date-field-combined {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+        .date-field-combined:hover {
+            border-color: var(--accent-glow);
+            background: rgba(255,255,255,0.12);
+        }
+        .date-field-combined .date-text {
+            flex: 1;
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        .date-field-combined .date-text.empty {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+        .date-field-combined .date-icon {
+            font-size: 1.1rem;
+            opacity: 0.7;
+            flex-shrink: 0;
+        }
+        .date-field-combined input[type="date"] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            cursor: pointer;
+        }
+
         .journal-section-title { font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; font-weight: 600; }
         .journal-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 15px; margin-bottom: 15px; }
         .journal-column { background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 12px; padding: 14px; min-width: 0; overflow: hidden; }
@@ -206,7 +264,7 @@
         .preview-mode-badge.rek { background: rgba(59, 130, 246, 0.2); color: #3b82f6; }
         @media print { body { background: white; color: black; } .sidebar, .hamburger, .action-buttons, .bg-blob, .btn-add, .btn-remove, .btn { display: none !important; } .main-content { margin-left: 0; padding: 20px; max-width: 100%; } .voucher-card { background: white; border: 1px solid #ccc; box-shadow: none; color: black; } .voucher-type, .coa-type-badge, .balance-status, .vl-status, .preview-mode-badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; } * { color: black !important; } }
         @media (max-width: 1200px) { .main-content { padding: 20px; max-width: calc(100vw - var(--sidebar-width) - 40px); } .journal-grid { gap: 10px; } .journal-column { padding: 12px; } }
-        @media (max-width: 900px) { .hamburger { display: block; } .sidebar { left: -100%; top: 0; bottom: 0; border-radius: 0 24px 24px 0; } .sidebar.open { left: 0; } .main-content { margin-left: 0; padding: 80px 20px 20px; max-width: 100vw; } .voucher-info-grid { grid-template-columns: 1fr; } .journal-grid { grid-template-columns: 1fr; } .voucher-list-item { grid-template-columns: 1fr 1fr; gap: 10px; } .coa-toolbar { flex-direction: column; align-items: stretch; } .coa-toolbar-left, .coa-toolbar-right { width: 100%; } .import-options { grid-template-columns: 1fr; } .column-header { flex-direction: column; align-items: flex-start; } .column-controls { width: 100%; } .column-mode-select, .column-account-select, .rek-input-wrapper { width: 100%; max-width: 100%; } }
+        @media (max-width: 900px) { .hamburger { display: block; } .sidebar { left: -100%; top: 0; bottom: 0; border-radius: 0 24px 24px 0; } .sidebar.open { left: 0; } .main-content { margin-left: 0; padding: 80px 20px 20px; max-width: 100vw; } .voucher-info-grid { grid-template-columns: 1fr; } .journal-grid { grid-template-columns: 1fr; } .voucher-list-item { grid-template-columns: 1fr 1fr; gap: 10px; } .coa-toolbar { flex-direction: column; align-items: stretch; } .coa-toolbar-left, .coa-toolbar-right { width: 100%; } .import-options { grid-template-columns: 1fr; } .column-header { flex-direction: column; align-items: flex-start; } .column-controls { width: 100%; } .column-mode-select, .column-account-select, .rek-input-wrapper { width: 100%; max-width: 100%; } .top-date-bar { flex-direction: column; align-items: stretch; } }
     </style>
 </head>
 <body>
@@ -259,10 +317,14 @@
                 </div>
             </div>
             <div class="voucher-card" id="voucher-print-debet">
+                <!-- ✅ 1 FIELD SAJA: Tanggal Transaksi -->
                 <div class="top-date-bar">
                     <label>📅 Tanggal Transaksi</label>
-                    <input type="date" id="date-debet-top" onchange="updateDateDisplay('debet')">
-                    <span id="date-display-debet" style="color: var(--text-secondary); font-size: 0.9rem; font-weight: 600;"></span>
+                    <div class="date-field-combined" onclick="document.getElementById('date-debet-top').showPicker?.()">
+                        <input type="date" id="date-debet-top" onchange="updateDateDisplay('debet')">
+                        <span class="date-text empty" id="date-display-debet">Pilih tanggal...</span>
+                        <span class="date-icon">📅</span>
+                    </div>
                 </div>
                 <div class="voucher-info-grid">
                     <div class="info-block">
@@ -348,10 +410,14 @@
         <div class="view" id="view-slip-umum">
             <div class="page-header"><div><h1 class="page-title">Slip Umum</h1><p class="page-subtitle">Voucher untuk transaksi kompleks (multi akun)</p></div></div>
             <div class="voucher-card">
+                <!-- ✅ 1 FIELD SAJA: Tanggal Transaksi -->
                 <div class="top-date-bar">
                     <label>📅 Tanggal Transaksi</label>
-                    <input type="date" id="date-umum-top" onchange="updateDateDisplay('umum')">
-                    <span id="date-display-umum" style="color: var(--text-secondary); font-size: 0.9rem; font-weight: 600;"></span>
+                    <div class="date-field-combined" onclick="document.getElementById('date-umum-top').showPicker?.()">
+                        <input type="date" id="date-umum-top" onchange="updateDateDisplay('umum')">
+                        <span class="date-text empty" id="date-display-umum">Pilih tanggal...</span>
+                        <span class="date-icon">📅</span>
+                    </div>
                 </div>
                 <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 15px;">
                     <div>
@@ -591,22 +657,27 @@
         function getCoaData(code) { const acc = coaDatabase.find(a => a.code === code); if (!acc) return null; return { name: acc.name, ledgerName: acc.ledgerName || acc.name }; }
         function getRekeningData(number) { const rek = rekeningDatabase.find(r => r.number === number); if (!rek) return null; return { name: rek.name, ledgerName: rek.ledgerName || `Rekening a.n. ${rek.name}` }; }
 
-        // ✅ BARU: Format tanggal DD MMMM YYYY
+        // ✅ Format tanggal DD MMMM YYYY
         function formatDateIndo(dateString) {
             if (!dateString) return '';
             const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
             const date = new Date(dateString);
-            const day = date.getDate();
-            const month = months[date.getMonth()];
-            const year = date.getFullYear();
-            return `${day} ${month} ${year}`;
+            if (isNaN(date.getTime())) return '';
+            return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
         }
 
+        // ✅ Update display tanggal (1 field saja)
         function updateDateDisplay(type) {
             const dateInput = document.getElementById(`date-${type}-top`);
             const dateDisplay = document.getElementById(`date-display-${type}`);
             if (dateInput && dateDisplay) {
-                dateDisplay.textContent = formatDateIndo(dateInput.value);
+                if (dateInput.value) {
+                    dateDisplay.textContent = formatDateIndo(dateInput.value);
+                    dateDisplay.classList.remove('empty');
+                } else {
+                    dateDisplay.textContent = 'Pilih tanggal...';
+                    dateDisplay.classList.add('empty');
+                }
             }
         }
 
@@ -789,12 +860,9 @@
 
         function updateTerbilang(type) { const amount = parseAmount(document.getElementById(`amount-${type}`).value); setTextIf(`terbilang-${type}`, amount > 0 ? numberToWords(amount) + ' Rupiah' : '-'); }
 
-        // ✅ BARU: Fungsi terbilang yang diperbaiki
         function numberToWords(num) {
             if (num === 0) return 'Nol';
-            
             const satuan = ['', 'Satu', 'Dua', 'Tiga', 'Empat', 'Lima', 'Enam', 'Tujuh', 'Delapan', 'Sembilan', 'Sepuluh', 'Sebelas'];
-            
             function convert(n) {
                 if (n === 0) return '';
                 if (n < 12) return satuan[n];
@@ -808,7 +876,6 @@
                 if (n < 1000000000000) return convert(Math.floor(n / 1000000000)) + ' Miliar' + (n % 1000000000 !== 0 ? ' ' + convert(n % 1000000000) : '');
                 return convert(Math.floor(n / 1000000000000)) + ' Triliun' + (n % 1000000000000 !== 0 ? ' ' + convert(n % 1000000000000) : '');
             }
-            
             return convert(num);
         }
 
@@ -821,20 +888,18 @@
             const nameField = document.getElementById(`${column}-name-${type}`);
             const ledgerField = document.getElementById(`${column}-ledger-${type}`);
             const headerAmount = parseAmount(document.getElementById(`amount-${type}`).value);
-            const nameText = nameField && !nameField.classList.contains('empty') ? nameField.textContent : '';
-            const ledgerText = ledgerField && !ledgerField.classList.contains('empty') ? ledgerField.textContent : '';
             if (mode === 'coa') {
                 const pickSelect = document.getElementById(`pick-${column}-${type}`);
                 const value = pickSelect ? pickSelect.value : '';
                 if (!value) return null;
                 const acc = coaDatabase.find(a => a.code === value);
-                return { mode: 'coa', code: value, accountName: acc ? acc.name : value, ledgerName: ledgerText || (acc ? (acc.ledgerName || acc.name) : ''), amount: headerAmount };
+                return { mode: 'coa', code: value, accountName: acc ? acc.name : value, ledgerName: (ledgerField && !ledgerField.classList.contains('empty')) ? ledgerField.textContent : (acc ? (acc.ledgerName || acc.name) : ''), amount: headerAmount };
             } else {
                 const pickInput = document.getElementById(`pick-${column}-${type}`);
                 const value = pickInput ? pickInput.value : '';
                 if (!value || value.length !== 10) return null;
                 const rek = rekeningDatabase.find(r => r.number === value);
-                return { mode: 'rekening', rekeningNumber: value, rekeningName: rek ? rek.name : '(tidak terdaftar)', ledgerName: ledgerText || (rek ? `Rekening a.n. ${rek.name}` : `Rekening a.n. ???`), amount: headerAmount };
+                return { mode: 'rekening', rekeningNumber: value, rekeningName: rek ? rek.name : '(tidak terdaftar)', ledgerName: (ledgerField && !ledgerField.classList.contains('empty')) ? ledgerField.textContent : (rek ? `Rekening a.n. ${rek.name}` : `Rekening a.n. ???`), amount: headerAmount };
             }
         }
 
