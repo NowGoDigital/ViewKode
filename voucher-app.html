@@ -170,10 +170,6 @@
         .preview-table th { background: rgba(255,255,255,0.05); position: sticky; top: 0; }
         .preview-table tr.error-row { background: rgba(239, 68, 68, 0.1); }
         .preview-table tr.error-row td { color: #fca5a5; }
-        .company-header { display: flex; align-items: center; gap: 15px; padding-bottom: 18px; border-bottom: 2px dashed var(--glass-border); margin-bottom: 20px; }
-        .company-logo { width: 60px; height: 60px; background: linear-gradient(135deg, var(--accent-glow), #4facfe); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #0f172a; font-size: 1.5rem; flex-shrink: 0; }
-        .company-info h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
-        .company-info p { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4; }
         .voucher-info-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 20px; }
         .info-block { background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 12px; padding: 15px; }
         .info-block-title { font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; font-weight: 600; }
@@ -195,7 +191,7 @@
         }
 
         @media (max-width: 1200px) { .main-content { padding: 20px; max-width: calc(100vw - var(--sidebar-width) - 40px); } .journal-grid { gap: 10px; } .journal-column { padding: 12px; } }
-        @media (max-width: 900px) { .hamburger { display: block; } .sidebar { left: -100%; top: 0; bottom: 0; border-radius: 0 24px 24px 0; } .sidebar.open { left: 0; } .main-content { margin-left: 0; padding: 80px 20px 20px; max-width: 100vw; } .voucher-info-grid { grid-template-columns: 1fr; } .journal-grid { grid-template-columns: 1fr; } .voucher-list-item { grid-template-columns: 1fr 1fr; gap: 10px; } .coa-toolbar { flex-direction: column; align-items: stretch; } .coa-toolbar-left, .coa-toolbar-right { width: 100%; } .import-options { grid-template-columns: 1fr; } .company-header { flex-direction: column; text-align: center; } }
+        @media (max-width: 900px) { .hamburger { display: block; } .sidebar { left: -100%; top: 0; bottom: 0; border-radius: 0 24px 24px 0; } .sidebar.open { left: 0; } .main-content { margin-left: 0; padding: 80px 20px 20px; max-width: 100vw; } .voucher-info-grid { grid-template-columns: 1fr; } .journal-grid { grid-template-columns: 1fr; } .voucher-list-item { grid-template-columns: 1fr 1fr; gap: 10px; } .coa-toolbar { flex-direction: column; align-items: stretch; } .coa-toolbar-left, .coa-toolbar-right { width: 100%; } .import-options { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
@@ -236,7 +232,7 @@
             </div>
         </div>
 
-        <!-- SLIP DEBET (TANPA SIGNATURE) -->
+        <!-- SLIP DEBET (MINIMALIS - TANPA HEADER & NO. VOUCHER) -->
         <div class="view" id="view-slip-debet">
             <div class="page-header">
                 <div><h1 class="page-title">Slip Debet</h1><p class="page-subtitle">Voucher transaksi sederhana (1 Debet ↔ 1 Kredit)</p></div>
@@ -247,24 +243,7 @@
             </div>
 
             <div class="voucher-card" id="voucher-print-debet">
-                <div class="company-header">
-                    <div class="company-logo">SV</div>
-                    <div class="company-info">
-                        <h2>PT. SMART VOUCHER INDONESIA</h2>
-                        <p>Jl. Sudirman No. 123, Jakarta Pusat 10220<br>Telp: (021) 555-1234 | Email: finance@smartvoucher.id</p>
-                    </div>
-                </div>
-
-                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
-                    <div>
-                        <span class="voucher-type debet">SLIP DEBET</span>
-                        <div class="voucher-no" style="margin-top: 10px;">No. Voucher: <strong id="voucher-no-debet">SD/1226/0001</strong></div>
-                        <div class="voucher-no">Tanggal Cetak: <strong id="print-date-debet">-</strong></div>
-                    </div>
-                    <div style="text-align: right;">
-                        <div class="voucher-no">Periode: <strong id="period-display-debet">-</strong></div>
-                    </div>
-                </div>
+                <div style="margin-bottom: 18px;"><span class="voucher-type debet">SLIP DEBET</span></div>
 
                 <div class="voucher-info-grid">
                     <div class="info-block">
@@ -282,7 +261,7 @@
                         <div class="info-block-title">💰 Detail Nominal</div>
                         <div class="date-field" style="margin-top: 0;">
                             <label>Tanggal Transaksi *</label>
-                            <input type="date" id="date-debet" onchange="updatePeriodDisplay('debet')">
+                            <input type="date" id="date-debet">
                         </div>
                         <div class="amount-field">
                             <label>Nominal Total (Rp) *</label>
@@ -477,11 +456,12 @@
         let selectedImportMode = 'merge';
         let currentPreviewType = null;
 
+        // Helper: set text hanya jika elemen ada (untuk field yang dihapus dari DOM)
+        function setTextIf(id, text) { const el = document.getElementById(id); if (el) el.textContent = text; }
+
         function init() {
             document.getElementById('date-debet').valueAsDate = new Date();
             document.getElementById('date-umum').valueAsDate = new Date();
-            updatePrintDate('debet');
-            updatePeriodDisplay('debet');
             addAccountRow('debet-accounts-debet', 'debet', false);
             addAccountRow('kredit-accounts-debet', 'debet', false);
             addAccountRow('debet-accounts-umum', 'umum', true);
@@ -565,20 +545,22 @@
             let tD = 0, tK = 0;
             d.querySelectorAll('.account-amount').forEach(i => tD += parseAmount(i.value));
             k.querySelectorAll('.account-amount').forEach(i => tK += parseAmount(i.value));
-            document.getElementById(`total-debet-${type}`).textContent = 'Rp ' + tD.toLocaleString('id-ID');
-            document.getElementById(`total-kredit-${type}`).textContent = 'Rp ' + tK.toLocaleString('id-ID');
+            setTextIf(`total-debet-${type}`, 'Rp ' + tD.toLocaleString('id-ID'));
+            setTextIf(`total-kredit-${type}`, 'Rp ' + tK.toLocaleString('id-ID'));
             const diff = Math.abs(tD - tK);
             const balanced = tD === tK && tD > 0;
             const ind = document.getElementById(`balance-${type}`);
-            ind.classList.toggle('balanced', balanced);
-            ind.classList.toggle('unbalanced', !balanced);
-            document.getElementById(`balance-diff-${type}`).textContent = `Selisih: Rp ${diff.toLocaleString('id-ID')}`;
-            ind.querySelector('.balance-status').textContent = balanced ? '✓ BALANCED' : '✗ TIDAK BALANCE';
+            if (ind) {
+                ind.classList.toggle('balanced', balanced);
+                ind.classList.toggle('unbalanced', !balanced);
+                setTextIf(`balance-diff-${type}`, `Selisih: Rp ${diff.toLocaleString('id-ID')}`);
+                ind.querySelector('.balance-status').textContent = balanced ? '✓ BALANCED' : '✗ TIDAK BALANCE';
+            }
         }
 
         function updateTerbilang(type) {
             const amount = parseAmount(document.getElementById(`amount-${type}`).value);
-            document.getElementById(`terbilang-${type}`).textContent = amount > 0 ? numberToWords(amount) + ' Rupiah' : '-';
+            setTextIf(`terbilang-${type}`, amount > 0 ? numberToWords(amount) + ' Rupiah' : '-');
         }
 
         function numberToWords(num) {
@@ -595,21 +577,7 @@
             return numberToWords(Math.floor(num / 1000000000)) + ' Miliar ' + numberToWords(num % 1000000000);
         }
 
-        function updatePeriodDisplay(type) {
-            const dateVal = document.getElementById(`date-${type}`).value;
-            if (dateVal) {
-                const d = new Date(dateVal);
-                const month = String(d.getMonth() + 1).padStart(2, '0');
-                const year = String(d.getFullYear()).slice(-2);
-                document.getElementById(`period-display-${type}`).textContent = `${month}/${year}`;
-            }
-        }
-
-        function updatePrintDate(type) {
-            const now = new Date();
-            document.getElementById(`print-date-${type}`).textContent = now.toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
-        }
-
+        // Nomor voucher digenerate internal (untuk Riwayat), tidak ditampilkan di form Slip Debet
         function generateVoucherNumber(type) {
             const now = new Date();
             const month = String(now.getMonth() + 1).padStart(2, '0');
@@ -619,9 +587,9 @@
             return `${prefix}/${month}${year}/${String(count).padStart(4, '0')}`;
         }
 
+        // Hanya update DOM No. Voucher Slip Umum (Slip Debet tidak punya DOM-nya lagi)
         function updateVoucherNumbers() {
-            document.getElementById('voucher-no-debet').textContent = generateVoucherNumber('debet');
-            document.getElementById('voucher-no-umum').textContent = generateVoucherNumber('umum');
+            setTextIf('voucher-no-umum', generateVoucherNumber('umum'));
         }
 
         function saveVoucher(type, status = 'posted') {
@@ -660,7 +628,7 @@
             const voucher = {
                 id: Date.now(),
                 type: type === 'debet' ? 'Slip Debet' : 'Slip Umum',
-                number: document.getElementById(`voucher-no-${type}`).textContent,
+                number: generateVoucherNumber(type),
                 description: desc,
                 reference,
                 date,
@@ -690,8 +658,6 @@
             addAccountRow(`debet-accounts-${type}`, type, showDesc);
             addAccountRow(`kredit-accounts-${type}`, type, showDesc);
             updateTotals(type);
-            updatePeriodDisplay(type);
-            updatePrintDate(type);
             updateTerbilang(type);
         }
 
@@ -700,7 +666,7 @@
             const desc = document.getElementById(`desc-${type}`).value.trim() || '(Belum diisi)';
             const date = document.getElementById(`date-${type}`).value;
             const reference = document.getElementById(`reference-${type}`) ? document.getElementById(`reference-${type}`).value.trim() : '-';
-            const number = document.getElementById(`voucher-no-${type}`).textContent;
+            const number = generateVoucherNumber(type);
             const typeLabel = type === 'debet' ? 'SLIP DEBET' : 'SLIP UMUM';
 
             const debetRows = [], kreditRows = [];
@@ -731,14 +697,10 @@
             let html = `
                 <div class="preview-voucher">
                     <div style="display: flex; justify-content: space-between; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
-                        <div>
-                            <h3 style="margin-bottom: 5px;">PT. SMART VOUCHER INDONESIA</h3>
-                            <p style="font-size: 0.8rem; color: var(--text-secondary);">Jl. Sudirman No. 123, Jakarta</p>
-                        </div>
-                        <div style="text-align: right;">
-                            <span class="voucher-type ${type}">${typeLabel}</span>
-                            <div style="margin-top: 8px; font-size: 0.85rem;"><strong>No:</strong> ${number}</div>
-                            <div style="font-size: 0.85rem;"><strong>Tanggal:</strong> ${date ? new Date(date).toLocaleDateString('id-ID') : '-'}</div>
+                        <span class="voucher-type ${type}">${typeLabel}</span>
+                        <div style="text-align: right; font-size: 0.85rem;">
+                            <div><strong>No:</strong> ${number}</div>
+                            <div><strong>Tanggal:</strong> ${date ? new Date(date).toLocaleDateString('id-ID') : '-'}</div>
                         </div>
                     </div>
                     <div style="background: rgba(255,255,255,0.03); padding: 12px; border-radius: 8px; margin-bottom: 15px;">
