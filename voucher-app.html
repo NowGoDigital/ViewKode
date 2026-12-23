@@ -58,6 +58,44 @@
         .date-field input:focus, .amount-field input:focus, .reference-field input:focus { outline: none; border-color: var(--accent-glow); background: rgba(255,255,255,0.08); }
         .amount-field input { font-size: 1.4rem; font-weight: 700; color: var(--accent-glow); background: rgba(0, 242, 254, 0.08); }
         .reference-field input { text-align: left; font-family: 'Inter', monospace; letter-spacing: 0.5px; }
+
+        /* ===== TOP DATE FIELD (BARU) ===== */
+        .top-date-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            background: rgba(0, 242, 254, 0.06);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        .top-date-bar label {
+            font-size: 0.75rem;
+            color: var(--accent-glow);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .top-date-bar input[type="date"] {
+            flex: 1;
+            padding: 10px 14px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+        .top-date-bar input[type="date"]:focus {
+            outline: none;
+            border-color: var(--accent-glow);
+            background: rgba(255,255,255,0.12);
+        }
+
         .journal-section-title { font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; font-weight: 600; }
         .journal-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 15px; margin-bottom: 15px; }
         .journal-column { background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 12px; padding: 14px; min-width: 0; overflow: hidden; }
@@ -68,15 +106,64 @@
         .column-title .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
         .debet-col .dot { background: var(--success); box-shadow: 0 0 8px var(--success); }
         .kredit-col .dot { background: var(--danger); box-shadow: 0 0 8px var(--danger); }
-        .account-row { display: flex; gap: 8px; align-items: center; }
-        .account-row select { flex: 1; min-width: 0; padding: 12px 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--text-primary); font-size: 0.9rem; cursor: pointer; transition: var(--transition); }
-        .account-row select:focus { outline: none; border-color: var(--accent-glow); background: rgba(255,255,255,0.08); }
-        .account-row select option { background: #1e293b; color: white; }
-        .account-row .account-amount { flex: 0 0 140px; width: 140px; padding: 12px 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--text-primary); font-size: 0.95rem; font-weight: 600; text-align: right; }
-        .account-row .account-amount:focus { outline: none; border-color: var(--accent-glow); background: rgba(255,255,255,0.08); }
-        .account-row.multi { flex-wrap: wrap; margin-bottom: 6px; }
-        .account-row.multi .account-amount { flex: 0 0 110px; width: 110px; font-size: 0.8rem; padding: 8px 10px; }
-        .account-row.multi select { font-size: 0.8rem; padding: 8px 10px; }
+
+        /* ===== ACCOUNT ROW - SINGLE MODE (Slip Debet) ===== */
+        .account-row { display: flex; gap: 6px; align-items: flex-start; flex-wrap: wrap; }
+        .account-mode-select {
+            flex: 0 0 140px;
+            padding: 10px 10px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .account-mode-select:focus { outline: none; border-color: var(--accent-glow); }
+        .account-mode-select option { background: #1e293b; color: white; }
+        .account-coa-select, .account-rekening-input, .account-rekening-name {
+            flex: 1;
+            min-width: 0;
+            padding: 10px 10px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+        .account-coa-select:focus, .account-rekening-input:focus, .account-rekening-name:focus { outline: none; border-color: var(--accent-glow); }
+        .account-coa-select option { background: #1e293b; color: white; }
+        .account-rekening-input::placeholder, .account-rekening-name::placeholder { color: rgba(255,255,255,0.35); }
+        .account-rekening-name {
+            flex: 1 1 100%;
+            font-size: 0.75rem;
+            padding: 8px 10px;
+            margin-top: 4px;
+            background: rgba(255,255,255,0.03);
+        }
+        .account-amount {
+            flex: 0 0 130px;
+            width: 130px;
+            padding: 10px 10px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: right;
+        }
+        .account-amount:focus { outline: none; border-color: var(--accent-glow); }
+
+        /* ===== ACCOUNT ROW - MULTI MODE (Slip Umum) ===== */
+        .account-row.multi { margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px dashed rgba(255,255,255,0.08); }
+        .account-row.multi:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .account-row.multi .account-mode-select { flex: 0 0 130px; font-size: 0.75rem; padding: 8px; }
+        .account-row.multi .account-coa-select, .account-row.multi .account-rekening-input { font-size: 0.8rem; padding: 8px; }
+        .account-row.multi .account-amount { flex: 0 0 110px; width: 110px; font-size: 0.8rem; padding: 8px; }
         .account-row.multi .account-desc { flex: 1 1 100%; padding: 6px 10px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; color: var(--text-secondary); font-size: 0.75rem; margin-top: 4px; }
         .account-row.multi .account-desc::placeholder { color: rgba(255,255,255,0.3); }
         .account-row.multi .account-desc:focus { outline: none; border-color: var(--accent-glow); color: var(--text-primary); }
@@ -180,18 +267,21 @@
         .preview-voucher th, .preview-voucher td { padding: 10px; border: 1px solid var(--glass-border); font-size: 0.85rem; text-align: left; }
         .preview-voucher th { background: rgba(255,255,255,0.05); }
         .preview-voucher .total-row { font-weight: 700; background: rgba(0, 242, 254, 0.05); }
+        .preview-mode-badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 0.65rem; font-weight: 600; margin-right: 6px; }
+        .preview-mode-badge.coa { background: rgba(16, 185, 129, 0.2); color: #10b981; }
+        .preview-mode-badge.rek { background: rgba(59, 130, 246, 0.2); color: #3b82f6; }
 
         @media print {
             body { background: white; color: black; }
             .sidebar, .hamburger, .action-buttons, .bg-blob, .btn-add, .btn-remove, .btn { display: none !important; }
             .main-content { margin-left: 0; padding: 20px; max-width: 100%; }
             .voucher-card { background: white; border: 1px solid #ccc; box-shadow: none; color: black; }
-            .voucher-type, .coa-type-badge, .balance-status, .vl-status { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .voucher-type, .coa-type-badge, .balance-status, .vl-status, .preview-mode-badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             * { color: black !important; }
         }
 
         @media (max-width: 1200px) { .main-content { padding: 20px; max-width: calc(100vw - var(--sidebar-width) - 40px); } .journal-grid { gap: 10px; } .journal-column { padding: 12px; } }
-        @media (max-width: 900px) { .hamburger { display: block; } .sidebar { left: -100%; top: 0; bottom: 0; border-radius: 0 24px 24px 0; } .sidebar.open { left: 0; } .main-content { margin-left: 0; padding: 80px 20px 20px; max-width: 100vw; } .voucher-info-grid { grid-template-columns: 1fr; } .journal-grid { grid-template-columns: 1fr; } .voucher-list-item { grid-template-columns: 1fr 1fr; gap: 10px; } .coa-toolbar { flex-direction: column; align-items: stretch; } .coa-toolbar-left, .coa-toolbar-right { width: 100%; } .import-options { grid-template-columns: 1fr; } }
+        @media (max-width: 900px) { .hamburger { display: block; } .sidebar { left: -100%; top: 0; bottom: 0; border-radius: 0 24px 24px 0; } .sidebar.open { left: 0; } .main-content { margin-left: 0; padding: 80px 20px 20px; max-width: 100vw; } .voucher-info-grid { grid-template-columns: 1fr; } .journal-grid { grid-template-columns: 1fr; } .voucher-list-item { grid-template-columns: 1fr 1fr; gap: 10px; } .coa-toolbar { flex-direction: column; align-items: stretch; } .coa-toolbar-left, .coa-toolbar-right { width: 100%; } .import-options { grid-template-columns: 1fr; } .account-mode-select { flex: 1 1 100%; } }
     </style>
 </head>
 <body>
@@ -227,12 +317,12 @@
                     Selamat datang di <strong>SmartVoucher</strong>!<br>
                     • <strong style="color: var(--success);">Slip Debet</strong> — transaksi sederhana (1 akun debet vs 1 akun kredit)<br>
                     • <strong style="color: var(--warning);">Slip Umum</strong> — transaksi kompleks (multi akun debet/kredit)<br><br>
-                    💡 Import COA massal via Excel di menu <strong>Chart of Accounts</strong>.
+                    💡 Setiap baris jurnal bisa pilih mode: <strong>📒 Akun COA</strong> atau <strong>🏦 No. Rekening Tabungan</strong>.
                 </p>
             </div>
         </div>
 
-        <!-- SLIP DEBET (MINIMALIS - TANPA HEADER & NO. VOUCHER) -->
+        <!-- SLIP DEBET -->
         <div class="view" id="view-slip-debet">
             <div class="page-header">
                 <div><h1 class="page-title">Slip Debet</h1><p class="page-subtitle">Voucher transaksi sederhana (1 Debet ↔ 1 Kredit)</p></div>
@@ -243,7 +333,11 @@
             </div>
 
             <div class="voucher-card" id="voucher-print-debet">
-                <div style="margin-bottom: 18px;"><span class="voucher-type debet">SLIP DEBET</span></div>
+                <!-- ✅ BARU: Tanggal Transaksi di atas (menggantikan badge) -->
+                <div class="top-date-bar">
+                    <label>📅 Tanggal Transaksi</label>
+                    <input type="date" id="date-debet-top">
+                </div>
 
                 <div class="voucher-info-grid">
                     <div class="info-block">
@@ -259,11 +353,7 @@
                     </div>
                     <div class="info-block">
                         <div class="info-block-title">💰 Detail Nominal</div>
-                        <div class="date-field" style="margin-top: 0;">
-                            <label>Tanggal Transaksi *</label>
-                            <input type="date" id="date-debet">
-                        </div>
-                        <div class="amount-field">
+                        <div class="amount-field" style="margin-top: 0;">
                             <label>Nominal Total (Rp) *</label>
                             <input type="text" id="amount-debet" placeholder="0" inputmode="numeric">
                         </div>
@@ -305,14 +395,19 @@
         <div class="view" id="view-slip-umum">
             <div class="page-header"><div><h1 class="page-title">Slip Umum</h1><p class="page-subtitle">Voucher untuk transaksi kompleks (multi akun)</p></div></div>
             <div class="voucher-card">
+                <!-- Tanggal di atas untuk Slip Umum juga -->
+                <div class="top-date-bar">
+                    <label>📅 Tanggal Transaksi</label>
+                    <input type="date" id="date-umum-top">
+                </div>
+
                 <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 15px;">
                     <div>
                         <span class="voucher-type umum">SLIP UMUM</span>
                         <div class="voucher-no" style="margin-top: 10px;">No. Voucher: <strong id="voucher-no-umum">SU/1226/0001</strong></div>
                     </div>
                     <div style="min-width: 200px;">
-                        <div class="date-field" style="margin-top: 0;"><label>Tanggal Transaksi</label><input type="date" id="date-umum"></div>
-                        <div class="amount-field"><label>Nominal Total (Rp)</label><input type="text" id="amount-umum" placeholder="0" inputmode="numeric"></div>
+                        <div class="amount-field" style="margin-top: 0;"><label>Nominal Total (Rp)</label><input type="text" id="amount-umum" placeholder="0" inputmode="numeric"></div>
                     </div>
                 </div>
                 <div class="description-field" style="margin-top: 15px;"><label>Deskripsi Transaksi</label><textarea id="desc-umum" placeholder="Contoh: Pembelian aset tetap secara kredit dan tunai..."></textarea></div>
@@ -456,12 +551,14 @@
         let selectedImportMode = 'merge';
         let currentPreviewType = null;
 
-        // Helper: set text hanya jika elemen ada (untuk field yang dihapus dari DOM)
         function setTextIf(id, text) { const el = document.getElementById(id); if (el) el.textContent = text; }
 
         function init() {
-            document.getElementById('date-debet').valueAsDate = new Date();
-            document.getElementById('date-umum').valueAsDate = new Date();
+            // Set tanggal hari ini ke kedua field tanggal (top)
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date-debet-top').value = today;
+            document.getElementById('date-umum-top').value = today;
+
             addAccountRow('debet-accounts-debet', 'debet', false);
             addAccountRow('kredit-accounts-debet', 'debet', false);
             addAccountRow('debet-accounts-umum', 'umum', true);
@@ -508,33 +605,62 @@
             }
         });
 
+        // ===== ACCOUNT ROWS (DENGAN MODE COA / REKENING) =====
         function addAccountRow(containerId, type, showDesc = true) {
             const container = document.getElementById(containerId);
             const row = document.createElement('div');
             row.className = 'account-row' + (showDesc ? ' multi' : '');
-            let html = `
-                <select class="account-select" onchange="updateTotals('${type}')">
-                    <option value="">-- Pilih Akun --</option>
-                    ${coaDatabase.map(a => `<option value="${a.code}" data-type="${a.type}">${a.code} - ${a.name} [${a.type}]</option>`).join('')}
+
+            const coaOptions = coaDatabase.map(a => `<option value="${a.code}" data-name="${a.name}">${a.code} - ${a.name}</option>`).join('');
+
+            row.innerHTML = `
+                <select class="account-mode-select" onchange="handleModeChange(this)">
+                    <option value="coa">📒 Akun COA</option>
+                    <option value="rekening">🏦 No. Rekening</option>
                 </select>
+                <select class="account-coa-select" onchange="updateTotals('${type}')">
+                    <option value="">-- Pilih Akun --</option>
+                    ${coaOptions}
+                </select>
+                <input type="text" class="account-rekening-input" placeholder="No. Rekening Tabungan" style="display: none;">
+                <input type="text" class="account-rekening-name" placeholder="Nama Pemilik Rekening (opsional)" style="display: none;">
                 <input type="text" class="account-amount" placeholder="0" inputmode="numeric">
-            `;
-            if (showDesc) {
-                html += `
+                ${showDesc ? `
                     <button class="btn-remove" onclick="this.parentElement.remove(); updateTotals('${type}')">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                     </button>
                     <input type="text" class="account-desc" placeholder="Keterangan baris ini (opsional)...">
-                `;
-            }
-            row.innerHTML = html;
+                ` : ''}
+            `;
             container.appendChild(row);
+
             row.querySelector('.account-amount').addEventListener('input', (e) => {
                 let val = e.target.value.replace(/\D/g, '');
                 e.target.value = val ? parseInt(val).toLocaleString('id-ID') : '';
                 updateTotals(type);
                 if (type === 'debet') updateTerbilang('debet');
             });
+        }
+
+        // Handler: toggle field COA vs Rekening
+        function handleModeChange(modeSelect) {
+            const row = modeSelect.closest('.account-row');
+            const coaSelect = row.querySelector('.account-coa-select');
+            const rekInput = row.querySelector('.account-rekening-input');
+            const rekName = row.querySelector('.account-rekening-name');
+
+            if (modeSelect.value === 'coa') {
+                coaSelect.style.display = '';
+                rekInput.style.display = 'none';
+                rekName.style.display = 'none';
+                rekInput.value = '';
+                rekName.value = '';
+            } else {
+                coaSelect.style.display = 'none';
+                rekInput.style.display = '';
+                rekName.style.display = '';
+                coaSelect.value = '';
+            }
         }
 
         function parseAmount(str) { return parseInt((str || '').replace(/\D/g, '')) || 0; }
@@ -577,7 +703,6 @@
             return numberToWords(Math.floor(num / 1000000000)) + ' Miliar ' + numberToWords(num % 1000000000);
         }
 
-        // Nomor voucher digenerate internal (untuk Riwayat), tidak ditampilkan di form Slip Debet
         function generateVoucherNumber(type) {
             const now = new Date();
             const month = String(now.getMonth() + 1).padStart(2, '0');
@@ -587,14 +712,46 @@
             return `${prefix}/${month}${year}/${String(count).padStart(4, '0')}`;
         }
 
-        // Hanya update DOM No. Voucher Slip Umum (Slip Debet tidak punya DOM-nya lagi)
         function updateVoucherNumbers() {
             setTextIf('voucher-no-umum', generateVoucherNumber('umum'));
         }
 
+        // Helper: baca data dari satu baris akun (COA atau Rekening)
+        function readAccountRow(r) {
+            const mode = r.querySelector('.account-mode-select').value;
+            const amt = parseAmount(r.querySelector('.account-amount').value);
+            const descEl = r.querySelector('.account-desc');
+            const rowDesc = descEl ? descEl.value.trim() : '';
+
+            if (mode === 'coa') {
+                const code = r.querySelector('.account-coa-select').value;
+                if (!code || amt <= 0) return null;
+                const acc = coaDatabase.find(a => a.code === code);
+                return {
+                    mode: 'coa',
+                    code,
+                    accountName: acc ? acc.name : code,
+                    amount: amt,
+                    description: rowDesc
+                };
+            } else {
+                const rekNumber = r.querySelector('.account-rekening-input').value.trim();
+                const rekName = r.querySelector('.account-rekening-name').value.trim();
+                if (!rekNumber || amt <= 0) return null;
+                return {
+                    mode: 'rekening',
+                    rekeningNumber: rekNumber,
+                    rekeningName: rekName,
+                    amount: amt,
+                    description: rowDesc
+                };
+            }
+        }
+
         function saveVoucher(type, status = 'posted') {
+            // Baca tanggal dari field top
+            const date = document.getElementById(`date-${type}-top`).value;
             const desc = document.getElementById(`desc-${type}`).value.trim();
-            const date = document.getElementById(`date-${type}`).value;
             const reference = document.getElementById(`reference-${type}`) ? document.getElementById(`reference-${type}`).value.trim() : '';
 
             if (!desc) return showToast('Deskripsi transaksi wajib diisi!', 'error');
@@ -602,21 +759,15 @@
 
             const debetRows = [], kreditRows = [];
             document.getElementById(`debet-accounts-${type}`).querySelectorAll('.account-row').forEach(r => {
-                const code = r.querySelector('.account-select').value;
-                const amt = parseAmount(r.querySelector('.account-amount').value);
-                const descEl = r.querySelector('.account-desc');
-                const rowDesc = descEl ? descEl.value.trim() : '';
-                if (code && amt > 0) debetRows.push({ code, amount: amt, description: rowDesc });
+                const data = readAccountRow(r);
+                if (data) debetRows.push(data);
             });
             document.getElementById(`kredit-accounts-${type}`).querySelectorAll('.account-row').forEach(r => {
-                const code = r.querySelector('.account-select').value;
-                const amt = parseAmount(r.querySelector('.account-amount').value);
-                const descEl = r.querySelector('.account-desc');
-                const rowDesc = descEl ? descEl.value.trim() : '';
-                if (code && amt > 0) kreditRows.push({ code, amount: amt, description: rowDesc });
+                const data = readAccountRow(r);
+                if (data) kreditRows.push(data);
             });
 
-            if (debetRows.length === 0 || kreditRows.length === 0) return showToast('Pilih minimal 1 akun debet dan 1 akun kredit dengan nominal!', 'error');
+            if (debetRows.length === 0 || kreditRows.length === 0) return showToast('Isi minimal 1 akun Debet dan 1 akun Kredit dengan nominal!', 'error');
             if (type === 'debet' && (debetRows.length !== 1 || kreditRows.length !== 1)) {
                 return showToast('Slip Debet hanya boleh 1 akun Debet dan 1 akun Kredit!', 'error');
             }
@@ -650,7 +801,7 @@
         function resetForm(type) {
             document.getElementById(`desc-${type}`).value = '';
             document.getElementById(`amount-${type}`).value = '';
-            document.getElementById(`date-${type}`).valueAsDate = new Date();
+            document.getElementById(`date-${type}-top`).value = new Date().toISOString().split('T')[0];
             if (document.getElementById(`reference-${type}`)) document.getElementById(`reference-${type}`).value = '';
             document.getElementById(`debet-accounts-${type}`).innerHTML = '';
             document.getElementById(`kredit-accounts-${type}`).innerHTML = '';
@@ -664,35 +815,31 @@
         function openPreviewModal(type) {
             currentPreviewType = type;
             const desc = document.getElementById(`desc-${type}`).value.trim() || '(Belum diisi)';
-            const date = document.getElementById(`date-${type}`).value;
+            const date = document.getElementById(`date-${type}-top`).value;
             const reference = document.getElementById(`reference-${type}`) ? document.getElementById(`reference-${type}`).value.trim() : '-';
             const number = generateVoucherNumber(type);
             const typeLabel = type === 'debet' ? 'SLIP DEBET' : 'SLIP UMUM';
 
             const debetRows = [], kreditRows = [];
             document.getElementById(`debet-accounts-${type}`).querySelectorAll('.account-row').forEach(r => {
-                const code = r.querySelector('.account-select').value;
-                const amt = parseAmount(r.querySelector('.account-amount').value);
-                const descEl = r.querySelector('.account-desc');
-                const d = descEl ? descEl.value.trim() : '';
-                if (code) {
-                    const acc = coaDatabase.find(a => a.code === code);
-                    debetRows.push({ code, name: acc ? acc.name : code, amount: amt, desc: d });
-                }
+                const data = readAccountRow(r);
+                if (data) debetRows.push(data);
             });
             document.getElementById(`kredit-accounts-${type}`).querySelectorAll('.account-row').forEach(r => {
-                const code = r.querySelector('.account-select').value;
-                const amt = parseAmount(r.querySelector('.account-amount').value);
-                const descEl = r.querySelector('.account-desc');
-                const d = descEl ? descEl.value.trim() : '';
-                if (code) {
-                    const acc = coaDatabase.find(a => a.code === code);
-                    kreditRows.push({ code, name: acc ? acc.name : code, amount: amt, desc: d });
-                }
+                const data = readAccountRow(r);
+                if (data) kreditRows.push(data);
             });
 
             const totalD = debetRows.reduce((s, r) => s + r.amount, 0);
             const totalK = kreditRows.reduce((s, r) => s + r.amount, 0);
+
+            function renderAccountCell(r) {
+                if (r.mode === 'coa') {
+                    return `<span class="preview-mode-badge coa">COA</span><strong>${r.code}</strong><br><span style="font-size: 0.75rem; color: var(--text-secondary);">${r.accountName}</span>`;
+                } else {
+                    return `<span class="preview-mode-badge rek">REK</span><strong>${r.rekeningNumber}</strong><br><span style="font-size: 0.75rem; color: var(--text-secondary);">${r.rekeningName || '(tanpa nama)'}</span>`;
+                }
+            }
 
             let html = `
                 <div class="preview-voucher">
@@ -714,10 +861,10 @@
                         <tbody>
             `;
             debetRows.forEach(r => {
-                html += `<tr><td><strong>${r.code}</strong><br><span style="font-size: 0.75rem; color: var(--text-secondary);">${r.name}</span></td>${type === 'umum' ? `<td>${r.desc || '-'}</td>` : ''}<td style="text-align: right;">${r.amount > 0 ? 'Rp ' + r.amount.toLocaleString('id-ID') : '-'}</td><td></td></tr>`;
+                html += `<tr><td>${renderAccountCell(r)}</td>${type === 'umum' ? `<td>${r.description || '-'}</td>` : ''}<td style="text-align: right;">Rp ${r.amount.toLocaleString('id-ID')}</td><td></td></tr>`;
             });
             kreditRows.forEach(r => {
-                html += `<tr><td><strong>${r.code}</strong><br><span style="font-size: 0.75rem; color: var(--text-secondary);">${r.name}</span></td>${type === 'umum' ? `<td>${r.desc || '-'}</td>` : ''}<td></td><td style="text-align: right;">${r.amount > 0 ? 'Rp ' + r.amount.toLocaleString('id-ID') : '-'}</td></tr>`;
+                html += `<tr><td>${renderAccountCell(r)}</td>${type === 'umum' ? `<td>${r.description || '-'}</td>` : ''}<td></td><td style="text-align: right;">Rp ${r.amount.toLocaleString('id-ID')}</td></tr>`;
             });
             html += `
                         <tr class="total-row"><td colspan="${type === 'umum' ? 2 : 1}" style="text-align: right;"><strong>TOTAL</strong></td><td style="text-align: right;"><strong>Rp ${totalD.toLocaleString('id-ID')}</strong></td><td style="text-align: right;"><strong>Rp ${totalK.toLocaleString('id-ID')}</strong></td></tr>
