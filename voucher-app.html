@@ -75,17 +75,43 @@
         .column-mode-select:focus { outline: none; border-color: var(--accent-glow); }
         .column-mode-select option { background: #1e293b; color: white; }
 
-        /* ===== HEADER PICK (Dropdown COA / Input Rekening) - SEJAJAR ===== */
+        /* ===== HEADER PICK - SEJAJAR 140px ===== */
         .column-account-select { width: 140px; padding: 6px 10px; background: rgba(255,255,255,0.08); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--text-primary); font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: var(--transition); }
         .column-account-select:focus { outline: none; border-color: var(--accent-glow); }
         .column-account-select option { background: #1e293b; color: white; }
 
-        .rek-input-wrapper { width: 140px; display: flex; flex-direction: column; }
-        .rek-input { width: 100%; padding: 6px 10px; background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 8px; color: var(--text-primary); font-size: 0.75rem; font-weight: 600; font-family: 'Inter', monospace; letter-spacing: 1px; transition: var(--transition); }
+        /* ✅ BARU: Wrapper horizontal (input + counter sejajar) */
+        .rek-input-wrapper {
+            width: 140px;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 4px;
+        }
+        .rek-input {
+            flex: 1;
+            min-width: 0;
+            padding: 6px 8px;
+            background: rgba(59, 130, 246, 0.08);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            font-family: 'Inter', monospace;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
         .rek-input:focus { outline: none; border-color: #3b82f6; background: rgba(59, 130, 246, 0.12); }
         .rek-input.invalid { border-color: var(--danger); background: rgba(239, 68, 68, 0.08); }
         .rek-input.valid { border-color: var(--success); background: rgba(16, 185, 129, 0.08); }
-        .rek-counter { font-size: 0.6rem; color: var(--text-secondary); margin-top: 3px; text-align: right; font-weight: 600; }
+        .rek-counter {
+            font-size: 0.6rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
         .rek-counter.invalid { color: var(--danger); }
         .rek-counter.valid { color: var(--success); }
 
@@ -596,6 +622,7 @@
         function getCoaData(code) { const acc = coaDatabase.find(a => a.code === code); if (!acc) return null; return { name: acc.name, ledgerName: acc.ledgerName || acc.name }; }
         function getRekeningData(number) { const rek = rekeningDatabase.find(r => r.number === number); if (!rek) return null; return { name: rek.name, ledgerName: rek.ledgerName || `Rekening a.n. ${rek.name}` }; }
 
+        // ✅ BARU: Render header pick dengan counter di sebelah kanan input
         function renderHeaderPick(column, type) {
             const container = document.getElementById(`pick-container-${column}-${type}`);
             const modeSelect = document.getElementById(`mode-${column}-${type}`);
@@ -606,6 +633,7 @@
                 coaDatabase.forEach(a => { options += `<option value="${a.code}">${a.code} - ${a.name}</option>`; });
                 container.innerHTML = `<select class="column-account-select" id="pick-${column}-${type}" onchange="handleHeaderPick('${column}','${type}')">${options}</select>`;
             } else {
+                // ✅ Counter dipindah ke sebelah kanan input (inline)
                 container.innerHTML = `
                     <div class="rek-input-wrapper">
                         <input type="text" class="rek-input" id="pick-${column}-${type}" placeholder="10 digit" maxlength="10" inputmode="numeric" oninput="handleRekInput('${column}','${type}')">
