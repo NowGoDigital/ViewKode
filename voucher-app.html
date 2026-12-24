@@ -96,18 +96,39 @@
         body.sidebar-collapsed .sidebar-toggle svg { transform: rotate(180deg); }
         body.sidebar-collapsed .logo-reset { display: none !important; }
 
+        /* ✅ ADMIN GROUP - TOGGLE */
         .admin-group-label {
             font-size: 0.65rem;
             font-weight: 700;
             color: var(--gold);
             text-transform: uppercase;
             letter-spacing: 1.5px;
-            padding: 12px 16px 6px;
+            padding: 10px 16px 6px;
             margin-top: 8px;
-            opacity: 0.7;
-            transition: opacity 0.3s;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: var(--transition);
+            border-radius: 8px;
+            user-select: none;
         }
+        .admin-group-label:hover { background: rgba(244,212,124,0.08); }
+        .admin-group-label .arrow { transition: transform 0.3s ease; font-size: 0.7rem; }
+        .admin-group-label.expanded .arrow { transform: rotate(90deg); }
         body.sidebar-collapsed .admin-group-label { opacity: 0; pointer-events: none; }
+
+        .admin-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+            opacity: 0;
+        }
+        .admin-menu.show {
+            max-height: 300px;
+            opacity: 1;
+        }
+        body.sidebar-collapsed .admin-menu { display: none !important; }
 
         .hamburger { display: none; position: fixed; top: 16px; left: 16px; z-index: 200; background: var(--glass-bg); backdrop-filter: blur(10px); border: 1px solid var(--glass-border); padding: 11px; border-radius: 11px; cursor: pointer; color: var(--gold-light); }
 
@@ -116,7 +137,7 @@
         .page-title { font-size: 1.7rem; font-weight: 700; background: linear-gradient(90deg, #fff 30%, var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .page-subtitle { color: var(--text-secondary); font-size: 0.85rem; margin-top: 3px; }
 
-        /* ===== DASHBOARD - PADDING MINIMALIS ===== */
+        /* ===== DASHBOARD ===== */
         .dash-hero {
             display: flex; flex-direction: column; gap: 12px;
             background: linear-gradient(120deg, rgba(244,212,124,0.18) 0%, rgba(42,74,111,0.6) 45%, rgba(96,165,250,0.18) 100%);
@@ -158,7 +179,6 @@
         .dash-stat.coa .num { color: #c4b5fd; }
         .dash-stat.rek .num { color: var(--rek-blue); }
 
-        /* ✅ Panduan Cepat di dalam hero */
         .dash-guide {
             border-top: 1px dashed rgba(244,212,124,0.3);
             padding-top: 10px;
@@ -170,26 +190,26 @@
             letter-spacing: 1.2px;
             font-weight: 700;
             margin-bottom: 6px;
-            display: flex; align-items: center; gap: 6px;
+            display: inline;
         }
-        .dash-guide p { color: var(--text-secondary); font-size: 0.8rem; line-height: 1.6; }
+        .dash-guide .guide-text { color: var(--text-secondary); font-size: 0.8rem; line-height: 1.6; display: inline; }
         .dash-guide strong { color: var(--gold-light); font-weight: 600; }
-        .dash-guide .feat { margin-top: 6px; }
+        .dash-guide .feat { margin-top: 8px; }
         .dash-guide .feat-item { display: flex; align-items: flex-start; gap: 8px; margin: 4px 0; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; }
         .dash-guide .feat-icon { flex-shrink: 0; margin-top: 2px; font-size: 0.7rem; }
 
+        /* ✅ VIDEO CARD - TANPA BORDER, TANPA JUDUL */
         .video-card {
             background: var(--glass-bg); backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border); border-radius: 16px;
-            padding: 14px 18px;
-            box-shadow: 0 8px 28px rgba(0,0,0,0.3), inset 0 1px 0 rgba(244,212,124,0.15);
+            border: none;
+            border-radius: 16px;
+            padding: 0;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.25);
+            overflow: hidden;
         }
-        .video-card h3 { font-size: 0.95rem; color: var(--gold-light); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
         .video-frame {
-            position: relative; width: 100%; aspect-ratio: 16 / 9;
-            border-radius: 12px; overflow: hidden;
-            border: 1px solid var(--glass-border-soft);
-            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+            position: relative; width: 100%; aspect-ratio: 21 / 9;
+            border-radius: 16px; overflow: hidden;
             background: #0a1a2f;
         }
         .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
@@ -440,8 +460,12 @@
             <li class="nav-item" data-view="slip-umum"><a title="Slip Umum"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H5l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg><span>Slip Umum</span></a></li>
         </ul>
 
-        <div class="admin-group-label">⚙️ Admin</div>
-        <ul class="nav-menu" style="flex: none;">
+        <!-- ✅ ADMIN GROUP - TOGGLE -->
+        <div class="admin-group-label" id="adminToggle" title="Klik untuk buka/tutup menu Admin">
+            <span>⚙️ Admin</span>
+            <span class="arrow">▶</span>
+        </div>
+        <ul class="nav-menu admin-menu" id="adminMenu" style="flex: none;">
             <li class="nav-item" data-view="coa"><a title="Chart of Accounts"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg><span>Chart of Accounts</span></a></li>
             <li class="nav-item" data-view="rekening"><a title="Rekening Tabungan"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg><span>Rekening Tabungan</span></a></li>
             <li class="nav-item" id="nav-edit-layout"><a onclick="openLayoutEditor()" title="Edit Layout Cetak"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg><span>Edit Layout</span></a></li>
@@ -450,7 +474,7 @@
     </aside>
 
     <main class="main-content">
-        <!-- ✅ DASHBOARD - PANDUAN CEPAT DI DALAM HERO -->
+        <!-- ✅ DASHBOARD -->
         <div class="view active" id="view-dashboard">
             <div class="dash-hero">
                 <div class="dash-hero-top">
@@ -474,10 +498,10 @@
                         </div>
                     </div>
                 </div>
-                <!-- ✅ Panduan Cepat di bawah stat cards -->
+                <!-- ✅ Panduan Cepat - teks digabung -->
                 <div class="dash-guide">
-                    <h4>📌 Panduan Cepat</h4>
-                    <p>Catat transaksi Anda dengan dua jenis voucher:</p>
+                    <h4>📌 Panduan Cepat,</h4>
+                    <span class="guide-text"> catat transaksi Anda dengan dua jenis voucher:</span>
                     <div class="feat">
                         <div class="feat-item">
                             <span class="feat-icon" style="color: var(--success);">●</span>
@@ -491,9 +515,8 @@
                 </div>
             </div>
 
-            <!-- Video Tutorial full-width -->
+            <!-- ✅ Video Tutorial - tanpa judul, tanpa border -->
             <div class="video-card">
-                <h3>🎬 Video Tutorial</h3>
                 <div class="video-frame">
                     <iframe id="ytFrame" src="https://www.youtube.com/embed/3d69l9d4wZ0" title="Tutorial SmartVoucher" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                 </div>
@@ -976,6 +999,16 @@
             item.addEventListener('click', () => goView(item.dataset.view));
         });
 
+        // ✅ ADMIN TOGGLE
+        function setupAdminToggle() {
+            const toggle = document.getElementById('adminToggle');
+            const menu = document.getElementById('adminMenu');
+            toggle.addEventListener('click', () => {
+                toggle.classList.toggle('expanded');
+                menu.classList.toggle('show');
+            });
+        }
+
         document.getElementById('hamburger').addEventListener('click', (e) => { e.stopPropagation(); document.getElementById('sidebar').classList.toggle('open'); });
         document.addEventListener('click', (e) => { const sb = document.getElementById('sidebar'); if (window.innerWidth <= 900 && !sb.contains(e.target) && !document.getElementById('hamburger').contains(e.target)) { sb.classList.remove('open'); } });
 
@@ -1048,6 +1081,7 @@
             setupSidebarToggle();
             setupLogo();
             setupVideo();
+            setupAdminToggle();
             loadDraft();
         }
 
