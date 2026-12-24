@@ -96,7 +96,6 @@
         body.sidebar-collapsed .sidebar-toggle svg { transform: rotate(180deg); }
         body.sidebar-collapsed .logo-reset { display: none !important; }
 
-        /* ✅ ADMIN GROUP - TOGGLE */
         .admin-group-label {
             font-size: 0.65rem;
             font-weight: 700;
@@ -137,7 +136,6 @@
         .page-title { font-size: 1.7rem; font-weight: 700; background: linear-gradient(90deg, #fff 30%, var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .page-subtitle { color: var(--text-secondary); font-size: 0.85rem; margin-top: 3px; }
 
-        /* ===== DASHBOARD ===== */
         .dash-hero {
             display: flex; flex-direction: column; gap: 12px;
             background: linear-gradient(120deg, rgba(244,212,124,0.18) 0%, rgba(42,74,111,0.6) 45%, rgba(96,165,250,0.18) 100%);
@@ -198,28 +196,35 @@
         .dash-guide .feat-item { display: flex; align-items: flex-start; gap: 8px; margin: 4px 0; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; }
         .dash-guide .feat-icon { flex-shrink: 0; margin-top: 2px; font-size: 0.7rem; }
 
-        /* ✅ VIDEO CARD - TANPA BORDER, TANPA JUDUL */
+        /* ✅ VIDEO CARD - UKURAN 720px CENTER */
         .video-card {
             background: var(--glass-bg); backdrop-filter: blur(20px);
             border: none;
             border-radius: 16px;
-            padding: 0;
+            padding: 10px 0;
             box-shadow: 0 8px 28px rgba(0,0,0,0.25);
-            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
-        
         .video-frame {
-        position: relative;
-        width: 100%;
-        max-width: 560px;
-        margin: 0 auto;
-        aspect-ratio: 16 / 9;
-        border-radius: 16px;
-        overflow: hidden;
-        background: #0a1a2f;
-        }        
-        
-        .video-frame iframe { position: absolute; inset: 0; width: 80%; height: 100%; border: none; }
+            position: relative;
+            width: 100%;
+            max-width: 720px;
+            margin: 0 auto;
+            aspect-ratio: 16 / 9;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #0a1a2f;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+        }
+        .video-frame iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
 
         .voucher-card { background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 16px; padding: 18px; box-shadow: 0 8px 28px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.08) inset, inset 0 1px 0 rgba(244,212,124,0.15); margin-bottom: 16px; overflow: hidden; }
         .voucher-type { display: inline-block; padding: 5px 12px; border-radius: 18px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.5px; }
@@ -438,6 +443,7 @@
             .dash-hero-top { flex-direction: column; align-items: flex-start; }
             .dash-stats { width: 100%; }
             .dash-stat { flex: 1; }
+            .video-frame { max-width: 100%; }
         }
     </style>
 </head>
@@ -467,7 +473,6 @@
             <li class="nav-item" data-view="slip-umum"><a title="Slip Umum"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H5l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg><span>Slip Umum</span></a></li>
         </ul>
 
-        <!-- ✅ ADMIN GROUP - TOGGLE -->
         <div class="admin-group-label" id="adminToggle" title="Klik untuk buka/tutup menu Admin">
             <span>⚙️ Admin</span>
             <span class="arrow">▶</span>
@@ -481,7 +486,7 @@
     </aside>
 
     <main class="main-content">
-        <!-- ✅ DASHBOARD -->
+        <!-- DASHBOARD -->
         <div class="view active" id="view-dashboard">
             <div class="dash-hero">
                 <div class="dash-hero-top">
@@ -505,7 +510,6 @@
                         </div>
                     </div>
                 </div>
-                <!-- ✅ Panduan Cepat - teks digabung -->
                 <div class="dash-guide">
                     <h4>📌 Panduan Cepat,</h4>
                     <span class="guide-text"> catat transaksi Anda dengan dua jenis voucher:</span>
@@ -522,7 +526,7 @@
                 </div>
             </div>
 
-            <!-- ✅ Video Tutorial - tanpa judul, tanpa border -->
+            <!-- Video Tutorial - ukuran 720px center -->
             <div class="video-card">
                 <div class="video-frame">
                     <iframe id="ytFrame" src="https://www.youtube.com/embed/3d69l9d4wZ0" title="Tutorial SmartVoucher" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -1006,7 +1010,6 @@
             item.addEventListener('click', () => goView(item.dataset.view));
         });
 
-        // ✅ ADMIN TOGGLE
         function setupAdminToggle() {
             const toggle = document.getElementById('adminToggle');
             const menu = document.getElementById('adminMenu');
