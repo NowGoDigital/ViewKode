@@ -177,35 +177,14 @@
         .dash-stat.coa .num { color: #c4b5fd; }
         .dash-stat.rek .num { color: var(--rek-blue); }
 
-        .dash-guide {
-            border-top: 1px dashed rgba(244,212,124,0.3);
-            padding-top: 10px;
-        }
-        .dash-guide h4 {
-            font-size: 0.7rem;
-            color: var(--gold-light);
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            font-weight: 700;
-            margin-bottom: 6px;
-            display: inline;
-        }
+        .dash-guide { border-top: 1px dashed rgba(244,212,124,0.3); padding-top: 10px; }
+        .dash-guide h4 { font-size: 0.7rem; color: var(--gold-light); text-transform: uppercase; letter-spacing: 1.2px; font-weight: 700; margin-bottom: 6px; display: inline; }
         .dash-guide .guide-text { color: var(--text-secondary); font-size: 0.8rem; line-height: 1.6; display: inline; }
         .dash-guide strong { color: var(--gold-light); font-weight: 600; }
         .dash-guide .feat { margin-top: 8px; }
         .dash-guide .feat-item { display: flex; align-items: flex-start; gap: 8px; margin: 4px 0; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; }
         .dash-guide .feat-icon { flex-shrink: 0; margin-top: 2px; font-size: 0.7rem; }
 
-        .video-card {
-            background: var(--glass-bg); backdrop-filter: blur(20px);
-            border: none;
-            border-radius: 16px;
-            padding: 0;
-            box-shadow: 0 8px 28px rgba(0,0,0,0.25);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
         .video-frame {
             position: relative;
             width: 100%;
@@ -217,19 +196,9 @@
             background: #0a1a2f;
             box-shadow: 0 12px 32px rgba(0,0,0,0.4);
         }
-        .video-frame iframe {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
+        .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
 
         .voucher-card { background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 16px; padding: 18px; box-shadow: 0 8px 28px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.08) inset, inset 0 1px 0 rgba(244,212,124,0.15); margin-bottom: 16px; overflow: hidden; }
-        .voucher-type { display: inline-block; padding: 5px 12px; border-radius: 18px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.5px; }
-        .voucher-type.umum { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--navy-1); }
-        .voucher-no { font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 6px; }
-        .voucher-no strong { color: var(--gold-light); font-size: 0.95rem; }
 
         .description-field, .amount-field { margin-top: 10px; }
         .description-field label, .amount-field label { display: block; font-size: 0.68rem; color: var(--text-secondary); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.5px; }
@@ -409,14 +378,14 @@
         .print-value-preview.large { font-size: 15px; font-weight: 700; }
         .print-value-preview.tall { white-space: pre-wrap; }
 
-        /* ✅ MODAL KONFIRMASI AKSI */
+        /* ✅ MODAL KONFIRMASI AKSI + PASSWORD */
         .confirm-modal {
             background: linear-gradient(180deg, var(--navy-3), var(--navy-2));
             border: 1px solid var(--glass-border);
             border-radius: 18px;
             padding: 28px;
             width: 100%;
-            max-width: 420px;
+            max-width: 440px;
             box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 1px 0 rgba(244,212,124,0.2);
             text-align: center;
         }
@@ -432,14 +401,68 @@
         .confirm-icon.success { background: rgba(74,222,128,0.15); color: var(--success); }
         .confirm-icon.info { background: rgba(96,165,250,0.15); color: var(--rek-blue); }
         .confirm-title { font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin-bottom: 10px; }
-        .confirm-message { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px; }
-        .confirm-details { background: rgba(10,25,45,0.4); border: 1px solid var(--glass-border-soft); border-radius: 10px; padding: 12px; margin-bottom: 20px; text-align: left; font-size: 0.82rem; }
+        .confirm-message { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px; }
+        .confirm-details {
+            background: rgba(10,25,45,0.4);
+            border: 1px solid var(--glass-border-soft);
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 16px;
+            text-align: left;
+            font-size: 0.82rem;
+        }
         .confirm-details .detail-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed rgba(180,210,240,0.15); }
         .confirm-details .detail-row:last-child { border-bottom: none; }
         .confirm-details .detail-label { color: var(--text-secondary); }
         .confirm-details .detail-value { color: var(--gold-light); font-weight: 600; }
+        .confirm-password-box {
+            background: rgba(10,25,45,0.4);
+            border: 1px solid var(--glass-border-soft);
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 18px;
+            text-align: left;
+        }
+        .confirm-password-box label {
+            display: block;
+            font-size: 0.72rem;
+            color: var(--gold-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        .confirm-password-box input {
+            width: 100%;
+            padding: 9px 12px;
+            background: rgba(30,58,95,0.6);
+            border: 1px solid var(--glass-border-soft);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 0.88rem;
+            font-family: 'Inter', monospace;
+            letter-spacing: 1px;
+        }
+        .confirm-password-box input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(244,212,124,0.15); }
+        .confirm-password-box input.invalid { border-color: var(--danger); background: rgba(248,113,113,0.08); }
+        .password-hint { font-size: 0.72rem; color: var(--text-secondary); margin-top: 6px; font-style: italic; }
+        .password-error { font-size: 0.78rem; color: var(--danger); margin-top: 6px; display: none; font-weight: 600; }
+        .password-error.show { display: block; }
         .confirm-buttons { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
         .confirm-buttons .btn { flex: 1; min-width: 120px; justify-content: center; }
+
+        /* ✅ MODAL UPLOAD FILE INFO */
+        .file-info-box {
+            background: rgba(10,25,45,0.4);
+            border: 1px solid var(--glass-border-soft);
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 14px;
+            text-align: left;
+        }
+        .file-info-row { display: flex; justify-content: space-between; padding: 4px 0; font-size: 0.82rem; }
+        .file-info-row .label { color: var(--text-secondary); }
+        .file-info-row .value { color: var(--gold-light); font-weight: 600; word-break: break-all; }
 
         @media print {
             @page { size: A4; margin: 2.5cm 2cm 2cm 2cm; }
@@ -530,32 +553,19 @@
                         </div>
                     </div>
                     <div class="dash-stats">
-                        <div class="dash-stat coa">
-                            <div class="num" id="stat-coa">0</div>
-                            <div class="lbl">Total Akun COA</div>
-                        </div>
-                        <div class="dash-stat rek">
-                            <div class="num" id="stat-rekening">0</div>
-                            <div class="lbl">Total Rekening</div>
-                        </div>
+                        <div class="dash-stat coa"><div class="num" id="stat-coa">0</div><div class="lbl">Total Akun COA</div></div>
+                        <div class="dash-stat rek"><div class="num" id="stat-rekening">0</div><div class="lbl">Total Rekening</div></div>
                     </div>
                 </div>
                 <div class="dash-guide">
                     <h4>📌 Panduan Cepat,</h4>
                     <span class="guide-text"> catat transaksi Anda dengan dua jenis voucher:</span>
                     <div class="feat">
-                        <div class="feat-item">
-                            <span class="feat-icon" style="color: var(--success);">●</span>
-                            <span><strong>Slip Debet</strong> — transaksi sederhana (1 akun debet vs 1 akun kredit)</span>
-                        </div>
-                        <div class="feat-item">
-                            <span class="feat-icon" style="color: var(--warning);">●</span>
-                            <span><strong>Slip Umum</strong> — transaksi kompleks (multi akun debet/kredit)</span>
-                        </div>
+                        <div class="feat-item"><span class="feat-icon" style="color: var(--success);">●</span><span><strong>Slip Debet</strong> — transaksi sederhana (1 akun debet vs 1 akun kredit)</span></div>
+                        <div class="feat-item"><span class="feat-icon" style="color: var(--warning);">●</span><span><strong>Slip Umum</strong> — transaksi kompleks (multi akun debet/kredit)</span></div>
                     </div>
                 </div>
             </div>
-
             <div class="video-frame">
                 <iframe id="ytFrame" src="https://www.youtube.com/embed/3d69l9d4wZ0" title="Tutorial SmartVoucher" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
@@ -600,7 +610,6 @@
                         <div id="terbilang-debet">-</div>
                     </div>
                 </div>
-
                 <p class="journal-section-title">📒 Jurnal Akuntansi</p>
                 <div class="journal-grid">
                     <div class="journal-column debet-col">
@@ -615,14 +624,8 @@
                             </div>
                         </div>
                         <div class="single-row" id="debet-accounts-debet">
-                            <div class="field-group-main">
-                                <div class="field-label">Nama Akun / Pemilik</div>
-                                <div class="field-box empty" id="debet-name-debet">-</div>
-                            </div>
-                            <div class="field-group-ledger">
-                                <div class="field-label-dummy">-</div>
-                                <div class="field-box empty" id="debet-ledger-debet">-</div>
-                            </div>
+                            <div class="field-group-main"><div class="field-label">Nama Akun / Pemilik</div><div class="field-box empty" id="debet-name-debet">-</div></div>
+                            <div class="field-group-ledger"><div class="field-label-dummy">-</div><div class="field-box empty" id="debet-ledger-debet">-</div></div>
                         </div>
                     </div>
                     <div class="journal-column kredit-col">
@@ -637,14 +640,8 @@
                             </div>
                         </div>
                         <div class="single-row" id="kredit-accounts-debet">
-                            <div class="field-group-main">
-                                <div class="field-label">Nama Akun / Pemilik</div>
-                                <div class="field-box empty" id="kredit-name-debet">-</div>
-                            </div>
-                            <div class="field-group-ledger">
-                                <div class="field-label-dummy">-</div>
-                                <div class="field-box empty" id="kredit-ledger-debet">-</div>
-                            </div>
+                            <div class="field-group-main"><div class="field-label">Nama Akun / Pemilik</div><div class="field-box empty" id="kredit-name-debet">-</div></div>
+                            <div class="field-group-ledger"><div class="field-label-dummy">-</div><div class="field-box empty" id="kredit-ledger-debet">-</div></div>
                         </div>
                     </div>
                 </div>
@@ -690,7 +687,6 @@
                         <div id="terbilang-umum">-</div>
                     </div>
                 </div>
-
                 <p class="journal-section-title">📒 Jurnal Akuntansi</p>
                 <div class="journal-grid">
                     <div class="journal-column debet-col">
@@ -743,7 +739,7 @@
                     <div class="coa-toolbar-right">
                         <button class="btn btn-secondary" onclick="downloadCoaTemplate()">📥 Template</button>
                         <button class="btn btn-success" onclick="triggerCoaUpload()">📤 Upload Excel</button>
-                        <button class="btn btn-primary" onclick="openCoaModal()">+ Tambah Manual</button>
+                        <button class="btn btn-primary" onclick="triggerAddCoa()">+ Tambah Manual</button>
                     </div>
                 </div>
                 <input type="file" id="excel-upload" accept=".xlsx,.xls,.csv" style="display:none" onchange="handleCoaUpload(event)">
@@ -754,7 +750,7 @@
             </div>
         </div>
 
-        <!-- REKENING TABUNGAN -->
+        <!-- REKENING -->
         <div class="view" id="view-rekening">
             <div class="page-header"><div><h1 class="page-title">Rekening Tabungan</h1><p class="page-subtitle">Database nomor rekening tabungan</p></div></div>
             <div class="coa-card">
@@ -765,7 +761,7 @@
                     <div class="coa-toolbar-right">
                         <button class="btn btn-secondary" onclick="downloadRekeningTemplate()">📥 Template</button>
                         <button class="btn btn-success" onclick="triggerRekeningUpload()">📤 Upload Excel</button>
-                        <button class="btn btn-primary" onclick="openRekeningModal()">+ Tambah Manual</button>
+                        <button class="btn btn-primary" onclick="triggerAddRekening()">+ Tambah Manual</button>
                     </div>
                 </div>
                 <input type="file" id="rek-excel-upload" accept=".xlsx,.xls,.csv" style="display:none" onchange="handleRekeningUpload(event)">
@@ -784,9 +780,7 @@
                 <h3 style="margin: 0;">⚙️ Edit Layout Cetak</h3>
                 <button class="btn btn-secondary" onclick="closeLayoutEditor()" style="padding: 8px 16px;">✕ Tutup</button>
             </div>
-            <p style="color: var(--text-secondary); font-size: 0.8rem; margin-bottom: 15px;">
-                📐 Kertas A4: 21cm × 29.7cm | Margin: Top 2.5cm | Left 2cm | Right 2cm | Bottom 2cm | Area efektif: 17cm × 25.2cm
-            </p>
+            <p style="color: var(--text-secondary); font-size: 0.8rem; margin-bottom: 15px;">📐 Kertas A4: 21cm × 29.7cm | Margin: Top 2.5cm | Left 2cm | Right 2cm | Bottom 2cm | Area efektif: 17cm × 25.2cm</p>
             <div class="layout-editor-container">
                 <div class="layout-editor-panel preview-panel">
                     <h4>👁️ Preview Cetak (A4 - Skala Proporsional)</h4>
@@ -811,7 +805,7 @@
         </div>
     </div>
 
-    <!-- MODAL COA -->
+    <!-- MODAL FORM COA -->
     <div class="modal-overlay" id="coa-modal">
         <div class="modal">
             <h3 id="coa-modal-title">Tambah Akun Baru</h3>
@@ -827,7 +821,7 @@
         </div>
     </div>
 
-    <!-- MODAL REKENING -->
+    <!-- MODAL FORM REKENING -->
     <div class="modal-overlay" id="rek-modal">
         <div class="modal">
             <h3 id="rek-modal-title">Tambah Rekening Baru</h3>
@@ -881,14 +875,20 @@
         </div>
     </div>
 
-    <!-- ✅ MODAL PASSWORD UPLOAD -->
+    <!-- ✅ MODAL PASSWORD UPLOAD (dengan info file) -->
     <div class="modal-overlay" id="password-modal">
         <div class="modal">
             <div class="confirm-icon info">🔐</div>
             <h3 style="text-align: center;">Otorisasi Upload</h3>
-            <p style="color: var(--text-secondary); font-size: 0.88rem; text-align: center; margin-bottom: 20px;">
-                Masukkan password untuk melanjutkan upload data
+            <p style="color: var(--text-secondary); font-size: 0.88rem; text-align: center; margin-bottom: 16px;">
+                Masukkan password untuk melanjutkan upload
             </p>
+            <!-- Info File -->
+            <div class="file-info-box" id="file-info-box" style="display: none;">
+                <div class="file-info-row"><span class="label">📄 Nama File:</span><span class="value" id="file-info-name">-</span></div>
+                <div class="file-info-row"><span class="label">📦 Ukuran:</span><span class="value" id="file-info-size">-</span></div>
+                <div class="file-info-row"><span class="label">📂 Sumber:</span><span class="value" id="file-info-source">-</span></div>
+            </div>
             <div class="form-group">
                 <label>Password Admin</label>
                 <input type="password" id="upload-password" placeholder="Masukkan password..." onkeypress="if(event.key==='Enter')verifyPassword()">
@@ -901,23 +901,48 @@
         </div>
     </div>
 
-    <!-- ✅ MODAL KONFIRMASI AKSI -->
+    <!-- ✅ MODAL PASSWORD TAMBAH MANUAL -->
+    <div class="modal-overlay" id="password-manual-modal">
+        <div class="modal">
+            <div class="confirm-icon info">🔐</div>
+            <h3 style="text-align: center;">Otorisasi Tambah Manual</h3>
+            <p style="color: var(--text-secondary); font-size: 0.88rem; text-align: center; margin-bottom: 16px;">
+                Masukkan password untuk membuka form tambah data
+            </p>
+            <div class="form-group">
+                <label>Password Admin</label>
+                <input type="password" id="manual-password" placeholder="Masukkan password..." onkeypress="if(event.key==='Enter')verifyManualPassword()">
+            </div>
+            <div id="manual-password-error" style="color: var(--danger); font-size: 0.82rem; margin-bottom: 10px; display: none;">❌ Password salah!</div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+                <button class="btn btn-secondary" onclick="closeManualPasswordModal()">Batal</button>
+                <button class="btn btn-primary" onclick="verifyManualPassword()">🔓 Verifikasi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ✅ MODAL KONFIRMASI AKSI (dengan password) -->
     <div class="modal-overlay" id="confirm-modal">
         <div class="confirm-modal">
             <div class="confirm-icon" id="confirm-icon">⚠️</div>
             <div class="confirm-title" id="confirm-title">Konfirmasi</div>
             <div class="confirm-message" id="confirm-message">Apakah Anda yakin?</div>
             <div class="confirm-details" id="confirm-details" style="display: none;"></div>
+            <!-- Password di dalam modal konfirmasi -->
+            <div class="confirm-password-box">
+                <label>🔐 Password Admin (wajib)</label>
+                <input type="password" id="confirm-password" placeholder="Masukkan password untuk konfirmasi..." onkeypress="if(event.key==='Enter')executeConfirmAction()">
+                <div class="password-hint">Aksi hanya akan dieksekusi dengan password yang benar</div>
+                <div class="password-error" id="confirm-password-error">❌ Password salah! Aksi dibatalkan.</div>
+            </div>
             <div class="confirm-buttons">
                 <button class="btn btn-secondary" onclick="closeConfirmModal()">Batal</button>
-                <button class="btn btn-primary" id="confirm-ok-btn" onclick="executeConfirmAction()">Ya, Lanjutkan</button>
+                <button class="btn btn-primary" id="confirm-ok-btn" onclick="executeConfirmAction()">✅ Ya, Lanjutkan</button>
             </div>
         </div>
     </div>
 
-    <!-- PRINT CONTAINER -->
     <div id="print-container"></div>
-
     <div class="toast" id="toast">Berhasil!</div>
 
     <script>
@@ -964,9 +989,12 @@
         let selectedImportMode = 'merge';
         let selectedRekImportMode = 'merge';
 
-        // ✅ Password upload (default: admin123)
+        // ✅ Password default: admin123
         const UPLOAD_PASSWORD = 'admin123';
-        let pendingUploadAction = null; // 'coa' atau 'rekening'
+        let pendingUploadAction = null;
+        let pendingUploadFile = null;
+        let pendingManualAction = null; // 'coa' atau 'rekening'
+        let pendingConfirmAction = null;
 
         const DEFAULT_LAYOUT = {
             tanggal: { top: 0.3, left: 11.5, width: 5, height: 0.8, size: 'normal' },
@@ -1550,7 +1578,13 @@
 
         function closeCoaModal() { document.getElementById('coa-modal').classList.remove('show'); editingCoaCode = null; }
 
-        // ✅ Konfirmasi sebelum simpan COA
+        // ✅ Tambah Manual COA - butuh password dulu
+        function triggerAddCoa() {
+            pendingManualAction = 'coa';
+            openManualPasswordModal();
+        }
+
+        // ✅ Konfirmasi simpan COA dengan password
         function confirmSaveCoa() {
             const code = document.getElementById('coa-code').value.trim();
             const name = document.getElementById('coa-name').value.trim();
@@ -1578,6 +1612,7 @@
                     ? 'Apakah Anda yakin ingin mengupdate data akun ini?' 
                     : 'Apakah Anda yakin ingin menambahkan akun baru ke database?',
                 details: details,
+                requirePassword: true,
                 onConfirm: () => {
                     if (editingCoaCode) {
                         const idx = coaDatabase.findIndex(a => a.code === editingCoaCode);
@@ -1596,7 +1631,6 @@
             });
         }
 
-        // ✅ Konfirmasi edit COA
         function confirmEditCoa(code) {
             const acc = coaDatabase.find(a => a.code === code);
             if (!acc) return;
@@ -1611,11 +1645,11 @@
                     <div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${acc.ledgerName || '-'}</span></div>
                     <div class="detail-row"><span class="detail-label">Tipe:</span><span class="detail-value">${acc.type}</span></div>
                 `,
+                requirePassword: true,
                 onConfirm: () => openCoaModal(code)
             });
         }
 
-        // ✅ Konfirmasi delete COA
         function confirmDeleteCoa(code) {
             const acc = coaDatabase.find(a => a.code === code);
             if (!acc) return;
@@ -1630,6 +1664,7 @@
                     <div class="detail-row"><span class="detail-label">Tipe:</span><span class="detail-value">${acc.type}</span></div>
                     <div class="detail-row"><span class="detail-label">Normal:</span><span class="detail-value">${acc.normal}</span></div>
                 `,
+                requirePassword: true,
                 onConfirm: () => {
                     coaDatabase = coaDatabase.filter(a => a.code !== code);
                     localStorage.setItem('coaDatabase', JSON.stringify(coaDatabase));
@@ -1659,15 +1694,286 @@
             showToast(`Template COA berhasil didownload! (${template.length} akun) 📥`);
         }
 
-        // ✅ Upload COA dengan password
+        // ✅ Upload COA - File picker dulu, baru password
         function triggerCoaUpload() {
             pendingUploadAction = 'coa';
-            openPasswordModal();
+            document.getElementById('excel-upload').click();
         }
 
         function handleCoaUpload(event) {
             const file = event.target.files[0];
             if (!file) return;
+            pendingUploadFile = file;
+            
+            // Tampilkan info file di modal password
+            document.getElementById('file-info-name').textContent = file.name;
+            document.getElementById('file-info-size').textContent = formatFileSize(file.size);
+            document.getElementById('file-info-source').textContent = 'Local Disk';
+            document.getElementById('file-info-box').style.display = 'block';
+            
+            openPasswordModal();
+            event.target.value = '';
+        }
+
+        // ===== REKENING CRUD =====
+        function renderRekeningTable() {
+            const search = document.getElementById('rek-search').value.toLowerCase();
+            const filtered = rekeningDatabase.filter(r => r.number.toLowerCase().includes(search) || r.name.toLowerCase().includes(search) || (r.ledgerName || '').toLowerCase().includes(search));
+            document.getElementById('rek-tbody').innerHTML = filtered.map(r => `
+                <tr>
+                    <td class="coa-code">${r.number}</td>
+                    <td>${r.name}</td>
+                    <td style="font-style: italic; color: var(--rek-blue);">${r.ledgerName || `Rekening a.n. ${r.name}`}</td>
+                    <td style="text-align: right;">
+                        <button class="btn btn-secondary" style="display:inline-flex;width:32px;height:32px;padding:0;" onclick="confirmEditRekening('${r.number}')" title="Edit">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                        </button>
+                        <button class="btn-remove" style="display:inline-flex;width:32px;height:32px;margin-left:6px;" onclick="confirmDeleteRekening('${r.number}')" title="Hapus">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"></path></svg>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function openRekeningModal(number = null) {
+            editingRekNumber = number;
+            document.getElementById('rek-modal-title').textContent = number ? 'Edit Rekening' : 'Tambah Rekening Baru';
+            if (number) {
+                const r = rekeningDatabase.find(x => x.number === number);
+                document.getElementById('rek-number').value = r.number;
+                document.getElementById('rek-name').value = r.name;
+                document.getElementById('rek-ledger').value = r.ledgerName || '';
+            } else {
+                document.getElementById('rek-number').value = '';
+                document.getElementById('rek-name').value = '';
+                document.getElementById('rek-ledger').value = '';
+            }
+            document.getElementById('rek-modal').classList.add('show');
+        }
+
+        function closeRekeningModal() { document.getElementById('rek-modal').classList.remove('show'); editingRekNumber = null; }
+
+        // ✅ Tambah Manual Rekening - butuh password dulu
+        function triggerAddRekening() {
+            pendingManualAction = 'rekening';
+            openManualPasswordModal();
+        }
+
+        // ✅ Konfirmasi simpan rekening dengan password
+        function confirmSaveRekening() {
+            const number = document.getElementById('rek-number').value.trim();
+            const name = document.getElementById('rek-name').value.trim();
+            const ledgerName = document.getElementById('rek-ledger').value.trim();
+            if (!number || !name) return showToast('No. Rekening dan Nama Pemilik wajib diisi!', 'error');
+            const autoLedger = ledgerName || `Rekening a.n. ${name}`;
+            if (!editingRekNumber && rekeningDatabase.find(r => r.number === number)) return showToast('Nomor rekening sudah ada!', 'error');
+
+            const details = `
+                <div class="detail-row"><span class="detail-label">No. Rekening:</span><span class="detail-value">${number}</span></div>
+                <div class="detail-row"><span class="detail-label">Nama Pemilik:</span><span class="detail-value">${name}</span></div>
+                <div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${autoLedger}</span></div>
+            `;
+
+            showConfirmModal({
+                icon: 'success',
+                iconText: '💾',
+                title: editingRekNumber ? 'Konfirmasi Update Rekening' : 'Konfirmasi Tambah Rekening',
+                message: editingRekNumber 
+                    ? 'Apakah Anda yakin ingin mengupdate data rekening ini?' 
+                    : 'Apakah Anda yakin ingin menambahkan rekening baru?',
+                details: details,
+                requirePassword: true,
+                onConfirm: () => {
+                    if (editingRekNumber) {
+                        const idx = rekeningDatabase.findIndex(r => r.number === editingRekNumber);
+                        rekeningDatabase[idx] = { number, name, ledgerName: autoLedger };
+                    } else {
+                        rekeningDatabase.push({ number, name, ledgerName: autoLedger });
+                    }
+                    localStorage.setItem('rekeningDatabase', JSON.stringify(rekeningDatabase));
+                    closeRekeningModal();
+                    renderRekeningTable();
+                    updateDashboardStats();
+                    renderHeaderPick('debet', 'debet');
+                    renderHeaderPick('kredit', 'debet');
+                    showToast(editingRekNumber ? 'Rekening berhasil diupdate! ✅' : 'Rekening baru berhasil ditambahkan! ✅');
+                }
+            });
+        }
+
+        function confirmEditRekening(number) {
+            const r = rekeningDatabase.find(x => x.number === number);
+            if (!r) return;
+            showConfirmModal({
+                icon: 'info',
+                iconText: '✏️',
+                title: 'Edit Rekening',
+                message: `Edit rekening <strong>${r.number}</strong> a.n. ${r.name}?`,
+                details: `
+                    <div class="detail-row"><span class="detail-label">No. Rekening:</span><span class="detail-value">${r.number}</span></div>
+                    <div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${r.name}</span></div>
+                    <div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${r.ledgerName || '-'}</span></div>
+                `,
+                requirePassword: true,
+                onConfirm: () => openRekeningModal(number)
+            });
+        }
+
+        function confirmDeleteRekening(number) {
+            const r = rekeningDatabase.find(x => x.number === number);
+            if (!r) return;
+            showConfirmModal({
+                icon: 'danger',
+                iconText: '🗑️',
+                title: 'Hapus Rekening',
+                message: `Hapus rekening <strong>${r.number}</strong> a.n. ${r.name} dari database?`,
+                details: `
+                    <div class="detail-row"><span class="detail-label">No. Rekening:</span><span class="detail-value">${r.number}</span></div>
+                    <div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${r.name}</span></div>
+                    <div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${r.ledgerName || '-'}</span></div>
+                `,
+                requirePassword: true,
+                onConfirm: () => {
+                    rekeningDatabase = rekeningDatabase.filter(x => x.number !== number);
+                    localStorage.setItem('rekeningDatabase', JSON.stringify(rekeningDatabase));
+                    renderRekeningTable();
+                    updateDashboardStats();
+                    renderHeaderPick('debet', 'debet');
+                    renderHeaderPick('kredit', 'debet');
+                    showToast('Rekening berhasil dihapus! 🗑️');
+                }
+            });
+        }
+
+        function downloadRekeningTemplate() {
+            const template = rekeningDatabase.map(r => ({
+                'No Rekening': r.number,
+                'Nama Pemilik Rekening': r.name,
+                'Nama Buku Besar': r.ledgerName || `Rekening a.n. ${r.name}`
+            }));
+            const ws = XLSX.utils.json_to_sheet(template);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Rekening Data');
+            const filename = `Rekening_Template_${new Date().toISOString().split('T')[0]}.xlsx`;
+            XLSX.writeFile(wb, filename);
+            showToast(`Template Rekening berhasil didownload! (${template.length} rekening) 📥`);
+        }
+
+        // ✅ Upload Rekening - File picker dulu, baru password
+        function triggerRekeningUpload() {
+            pendingUploadAction = 'rekening';
+            document.getElementById('rek-excel-upload').click();
+        }
+
+        function handleRekeningUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            pendingUploadFile = file;
+            
+            document.getElementById('file-info-name').textContent = file.name;
+            document.getElementById('file-info-size').textContent = formatFileSize(file.size);
+            document.getElementById('file-info-source').textContent = 'Local Disk';
+            document.getElementById('file-info-box').style.display = 'block';
+            
+            openPasswordModal();
+            event.target.value = '';
+        }
+
+        function processRekeningData(data) {
+            const errors = []; const parsed = [];
+            data.forEach((row, idx) => {
+                const normalized = {};
+                Object.keys(row).forEach(key => {
+                    const k = key.trim().toLowerCase();
+                    if (k === 'no rekening' || k === 'nomor rekening' || k === 'nomor' || k === 'no') normalized.number = String(row[key]).trim();
+                    else if (k === 'nama pemilik rekening' || k === 'nama pemilik' || k === 'nama') normalized.name = String(row[key]).trim();
+                    else if (k === 'nama buku besar' || k === 'buku besar') normalized.ledgerName = String(row[key]).trim();
+                });
+                const rowNum = idx + 2; const rowErrors = [];
+                if (!normalized.number) rowErrors.push('No. Rekening kosong');
+                if (!normalized.name) rowErrors.push('Nama Pemilik kosong');
+                if (rowErrors.length > 0) errors.push({ row: rowNum, data: normalized, errors: rowErrors });
+                else {
+                    const ledgerName = normalized.ledgerName || `Rekening a.n. ${normalized.name}`;
+                    parsed.push({ number: normalized.number, name: normalized.name, ledgerName });
+                }
+            });
+            pendingRekImportData = { parsed, errors };
+            showRekImportPreview(parsed, errors);
+        }
+
+        function showRekImportPreview(parsed, errors) {
+            const totalRows = parsed.length + errors.length;
+            const existingCount = parsed.filter(p => rekeningDatabase.find(r => r.number === p.number)).length;
+            const newCount = parsed.length - existingCount;
+            document.getElementById('rek-import-summary').innerHTML = `
+                <div class="stat-row"><span>Total baris di Excel:</span><span><strong>${totalRows}</strong></span></div>
+                <div class="stat-row"><span>✅ Data valid:</span><span class="stat-ok"><strong>${parsed.length}</strong></span></div>
+                <div class="stat-row"><span>➕ Rekening baru:</span><span class="stat-ok"><strong>${newCount}</strong></span></div>
+                <div class="stat-row"><span>⚠️ Nomor sudah ada:</span><span class="stat-skip"><strong>${existingCount}</strong></span></div>
+                <div class="stat-row"><span>❌ Baris error:</span><span class="stat-err"><strong>${errors.length}</strong></span></div>`;
+            let previewHtml = '<table class="preview-table"><thead><tr><th>Row</th><th>No. Rekening</th><th>Nama Pemilik</th><th>Nama Buku Besar</th><th>Status</th></tr></thead><tbody>';
+            parsed.forEach(p => {
+                const exists = rekeningDatabase.find(r => r.number === p.number);
+                previewHtml += `<tr><td>-</td><td>${p.number}</td><td>${p.name}</td><td>${p.ledgerName}</td><td class="stat-${exists ? 'skip' : 'ok'}">${exists ? '⚠️ Sudah ada' : '✅ Baru'}</td></tr>`;
+            });
+            errors.forEach(e => { previewHtml += `<tr class="error-row"><td>${e.row}</td><td>${e.data.number || '-'}</td><td>${e.data.name || '-'}</td><td>-</td><td class="stat-err">❌ ${e.errors.join(', ')}</td></tr>`; });
+            previewHtml += '</tbody></table>';
+            document.getElementById('rek-import-preview').innerHTML = previewHtml;
+            document.getElementById('rek-import-modal').classList.add('show');
+        }
+
+        function selectRekImportMode(mode, el) { selectedRekImportMode = mode; document.querySelectorAll('#rek-import-modal .import-option').forEach(o => o.classList.remove('selected')); el.classList.add('selected'); }
+
+        function confirmRekImport() {
+            const { parsed, errors } = pendingRekImportData;
+            let added = 0, skipped = 0;
+            if (selectedRekImportMode === 'replace') { rekeningDatabase = parsed.map(p => ({ ...p })); added = parsed.length; }
+            else { parsed.forEach(p => { const idx = rekeningDatabase.findIndex(r => r.number === p.number); if (idx >= 0) skipped++; else { rekeningDatabase.push({ ...p }); added++; } }); }
+            localStorage.setItem('rekeningDatabase', JSON.stringify(rekeningDatabase));
+            closeRekImportModal();
+            renderRekeningTable();
+            updateDashboardStats();
+            renderHeaderPick('debet', 'debet');
+            renderHeaderPick('kredit', 'debet');
+            let msg = `Import selesai! ✅ ${added} rekening ditambah.`;
+            if (skipped > 0) msg += ` ⚠️ ${skipped} di-skip.`;
+            if (errors.length > 0) msg += ` ❌ ${errors.length} error.`;
+            showToast(msg, errors.length > 0 ? 'warning' : 'success');
+        }
+
+        function closeRekImportModal() { document.getElementById('rek-import-modal').classList.remove('show'); pendingRekImportData = []; selectedRekImportMode = 'merge'; document.querySelectorAll('#rek-import-modal .import-option').forEach(o => o.classList.remove('selected')); document.querySelector('#rek-import-modal .import-option[data-mode="merge"]').classList.add('selected'); }
+
+        // ===== PASSWORD MODAL (UPLOAD) =====
+        function openPasswordModal() {
+            document.getElementById('upload-password').value = '';
+            document.getElementById('password-error').style.display = 'none';
+            document.getElementById('password-modal').classList.add('show');
+            setTimeout(() => document.getElementById('upload-password').focus(), 100);
+        }
+
+        function closePasswordModal() {
+            document.getElementById('password-modal').classList.remove('show');
+            pendingUploadAction = null;
+            pendingUploadFile = null;
+            document.getElementById('file-info-box').style.display = 'none';
+        }
+
+        function verifyPassword() {
+            const input = document.getElementById('upload-password').value;
+            if (input === UPLOAD_PASSWORD) {
+                closePasswordModal();
+                processUploadedFile();
+            } else {
+                document.getElementById('password-error').style.display = 'block';
+                document.getElementById('upload-password').value = '';
+                document.getElementById('upload-password').focus();
+            }
+        }
+
+        function processUploadedFile() {
+            if (!pendingUploadFile) return;
             const reader = new FileReader();
             reader.onload = (e) => {
                 try {
@@ -1676,11 +1982,112 @@
                     const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
                     const jsonData = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
                     if (jsonData.length === 0) return showToast('File Excel kosong!', 'error');
-                    processCoaData(jsonData);
+                    
+                    if (pendingUploadAction === 'coa') {
+                        processCoaData(jsonData);
+                    } else if (pendingUploadAction === 'rekening') {
+                        processRekeningData(jsonData);
+                    }
                 } catch (err) { showToast('Gagal membaca file Excel!', 'error'); }
             };
-            reader.readAsArrayBuffer(file);
-            event.target.value = '';
+            reader.readAsArrayBuffer(pendingUploadFile);
+            pendingUploadFile = null;
+        }
+
+        // ===== PASSWORD MODAL (TAMBAH MANUAL) =====
+        function openManualPasswordModal() {
+            document.getElementById('manual-password').value = '';
+            document.getElementById('manual-password-error').style.display = 'none';
+            document.getElementById('password-manual-modal').classList.add('show');
+            setTimeout(() => document.getElementById('manual-password').focus(), 100);
+        }
+
+        function closeManualPasswordModal() {
+            document.getElementById('password-manual-modal').classList.remove('show');
+            pendingManualAction = null;
+        }
+
+        function verifyManualPassword() {
+            const input = document.getElementById('manual-password').value;
+            if (input === UPLOAD_PASSWORD) {
+                closeManualPasswordModal();
+                if (pendingManualAction === 'coa') {
+                    openCoaModal();
+                } else if (pendingManualAction === 'rekening') {
+                    openRekeningModal();
+                }
+            } else {
+                document.getElementById('manual-password-error').style.display = 'block';
+                document.getElementById('manual-password').value = '';
+                document.getElementById('manual-password').focus();
+            }
+        }
+
+        // ===== CONFIRM MODAL (dengan password) =====
+        function showConfirmModal({ icon, iconText, title, message, details, requirePassword, onConfirm }) {
+            document.getElementById('confirm-icon').className = `confirm-icon ${icon}`;
+            document.getElementById('confirm-icon').textContent = iconText;
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').innerHTML = message;
+            
+            const detailsEl = document.getElementById('confirm-details');
+            if (details) {
+                detailsEl.innerHTML = details;
+                detailsEl.style.display = 'block';
+            } else {
+                detailsEl.style.display = 'none';
+            }
+
+            // Tampilkan/sembunyikan field password
+            const passwordBox = document.querySelector('.confirm-password-box');
+            if (requirePassword) {
+                passwordBox.style.display = 'block';
+                document.getElementById('confirm-password').value = '';
+                document.getElementById('confirm-password-error').classList.remove('show');
+            } else {
+                passwordBox.style.display = 'none';
+            }
+
+            pendingConfirmAction = onConfirm;
+            document.getElementById('confirm-modal').classList.add('show');
+            
+            if (requirePassword) {
+                setTimeout(() => document.getElementById('confirm-password').focus(), 100);
+            }
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirm-modal').classList.remove('show');
+            pendingConfirmAction = null;
+        }
+
+        function executeConfirmAction() {
+            const passwordBox = document.querySelector('.confirm-password-box');
+            const requirePassword = passwordBox.style.display !== 'none';
+            
+            if (requirePassword) {
+                const input = document.getElementById('confirm-password').value;
+                if (input !== UPLOAD_PASSWORD) {
+                    document.getElementById('confirm-password-error').classList.add('show');
+                    document.getElementById('confirm-password').value = '';
+                    document.getElementById('confirm-password').classList.add('invalid');
+                    document.getElementById('confirm-password').focus();
+                    setTimeout(() => document.getElementById('confirm-password').classList.remove('invalid'), 1500);
+                    return;
+                }
+            }
+            
+            if (pendingConfirmAction) {
+                pendingConfirmAction();
+                closeConfirmModal();
+            }
+        }
+
+        // ===== HELPER =====
+        function formatFileSize(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(2) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
         }
 
         function processCoaData(data) {
@@ -1753,295 +2160,6 @@
 
         function closeImportModal() { document.getElementById('import-modal').classList.remove('show'); pendingImportData = []; selectedImportMode = 'merge'; document.querySelectorAll('#import-modal .import-option').forEach(o => o.classList.remove('selected')); document.querySelector('#import-modal .import-option[data-mode="merge"]').classList.add('selected'); }
 
-        // ===== REKENING CRUD =====
-        function renderRekeningTable() {
-            const search = document.getElementById('rek-search').value.toLowerCase();
-            const filtered = rekeningDatabase.filter(r => r.number.toLowerCase().includes(search) || r.name.toLowerCase().includes(search) || (r.ledgerName || '').toLowerCase().includes(search));
-            document.getElementById('rek-tbody').innerHTML = filtered.map(r => `
-                <tr>
-                    <td class="coa-code">${r.number}</td>
-                    <td>${r.name}</td>
-                    <td style="font-style: italic; color: var(--rek-blue);">${r.ledgerName || `Rekening a.n. ${r.name}`}</td>
-                    <td style="text-align: right;">
-                        <button class="btn btn-secondary" style="display:inline-flex;width:32px;height:32px;padding:0;" onclick="confirmEditRekening('${r.number}')" title="Edit">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
-                        </button>
-                        <button class="btn-remove" style="display:inline-flex;width:32px;height:32px;margin-left:6px;" onclick="confirmDeleteRekening('${r.number}')" title="Hapus">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"></path></svg>
-                        </button>
-                    </td>
-                </tr>
-            `).join('');
-        }
-
-        function openRekeningModal(number = null) {
-            editingRekNumber = number;
-            document.getElementById('rek-modal-title').textContent = number ? 'Edit Rekening' : 'Tambah Rekening Baru';
-            if (number) {
-                const r = rekeningDatabase.find(x => x.number === number);
-                document.getElementById('rek-number').value = r.number;
-                document.getElementById('rek-name').value = r.name;
-                document.getElementById('rek-ledger').value = r.ledgerName || '';
-            } else {
-                document.getElementById('rek-number').value = '';
-                document.getElementById('rek-name').value = '';
-                document.getElementById('rek-ledger').value = '';
-            }
-            document.getElementById('rek-modal').classList.add('show');
-        }
-
-        function closeRekeningModal() { document.getElementById('rek-modal').classList.remove('show'); editingRekNumber = null; }
-
-        // ✅ Konfirmasi simpan rekening
-        function confirmSaveRekening() {
-            const number = document.getElementById('rek-number').value.trim();
-            const name = document.getElementById('rek-name').value.trim();
-            const ledgerName = document.getElementById('rek-ledger').value.trim();
-            if (!number || !name) return showToast('No. Rekening dan Nama Pemilik wajib diisi!', 'error');
-            const autoLedger = ledgerName || `Rekening a.n. ${name}`;
-            if (!editingRekNumber && rekeningDatabase.find(r => r.number === number)) return showToast('Nomor rekening sudah ada!', 'error');
-
-            const details = `
-                <div class="detail-row"><span class="detail-label">No. Rekening:</span><span class="detail-value">${number}</span></div>
-                <div class="detail-row"><span class="detail-label">Nama Pemilik:</span><span class="detail-value">${name}</span></div>
-                <div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${autoLedger}</span></div>
-            `;
-
-            showConfirmModal({
-                icon: 'success',
-                iconText: '💾',
-                title: editingRekNumber ? 'Konfirmasi Update Rekening' : 'Konfirmasi Tambah Rekening',
-                message: editingRekNumber 
-                    ? 'Apakah Anda yakin ingin mengupdate data rekening ini?' 
-                    : 'Apakah Anda yakin ingin menambahkan rekening baru?',
-                details: details,
-                onConfirm: () => {
-                    if (editingRekNumber) {
-                        const idx = rekeningDatabase.findIndex(r => r.number === editingRekNumber);
-                        rekeningDatabase[idx] = { number, name, ledgerName: autoLedger };
-                    } else {
-                        rekeningDatabase.push({ number, name, ledgerName: autoLedger });
-                    }
-                    localStorage.setItem('rekeningDatabase', JSON.stringify(rekeningDatabase));
-                    closeRekeningModal();
-                    renderRekeningTable();
-                    updateDashboardStats();
-                    renderHeaderPick('debet', 'debet');
-                    renderHeaderPick('kredit', 'debet');
-                    showToast(editingRekNumber ? 'Rekening berhasil diupdate! ✅' : 'Rekening baru berhasil ditambahkan! ✅');
-                }
-            });
-        }
-
-        function confirmEditRekening(number) {
-            const r = rekeningDatabase.find(x => x.number === number);
-            if (!r) return;
-            showConfirmModal({
-                icon: 'info',
-                iconText: '✏️',
-                title: 'Edit Rekening',
-                message: `Edit rekening <strong>${r.number}</strong> a.n. ${r.name}?`,
-                details: `
-                    <div class="detail-row"><span class="detail-label">No. Rekening:</span><span class="detail-value">${r.number}</span></div>
-                    <div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${r.name}</span></div>
-                    <div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${r.ledgerName || '-'}</span></div>
-                `,
-                onConfirm: () => openRekeningModal(number)
-            });
-        }
-
-        function confirmDeleteRekening(number) {
-            const r = rekeningDatabase.find(x => x.number === number);
-            if (!r) return;
-            showConfirmModal({
-                icon: 'danger',
-                iconText: '🗑️',
-                title: 'Hapus Rekening',
-                message: `Hapus rekening <strong>${r.number}</strong> a.n. ${r.name} dari database?`,
-                details: `
-                    <div class="detail-row"><span class="detail-label">No. Rekening:</span><span class="detail-value">${r.number}</span></div>
-                    <div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${r.name}</span></div>
-                    <div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${r.ledgerName || '-'}</span></div>
-                `,
-                onConfirm: () => {
-                    rekeningDatabase = rekeningDatabase.filter(x => x.number !== number);
-                    localStorage.setItem('rekeningDatabase', JSON.stringify(rekeningDatabase));
-                    renderRekeningTable();
-                    updateDashboardStats();
-                    renderHeaderPick('debet', 'debet');
-                    renderHeaderPick('kredit', 'debet');
-                    showToast('Rekening berhasil dihapus! 🗑️');
-                }
-            });
-        }
-
-        // ✅ Template Rekening dari data aktual
-        function downloadRekeningTemplate() {
-            const template = rekeningDatabase.map(r => ({
-                'No Rekening': r.number,
-                'Nama Pemilik Rekening': r.name,
-                'Nama Buku Besar': r.ledgerName || `Rekening a.n. ${r.name}`
-            }));
-            const ws = XLSX.utils.json_to_sheet(template);
-            const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, 'Rekening Data');
-            const filename = `Rekening_Template_${new Date().toISOString().split('T')[0]}.xlsx`;
-            XLSX.writeFile(wb, filename);
-            showToast(`Template Rekening berhasil didownload! (${template.length} rekening) 📥`);
-        }
-
-        // ✅ Upload Rekening dengan password
-        function triggerRekeningUpload() {
-            pendingUploadAction = 'rekening';
-            openPasswordModal();
-        }
-
-        function handleRekeningUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                try {
-                    const data = new Uint8Array(e.target.result);
-                    const workbook = XLSX.read(data, { type: 'array' });
-                    const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-                    const jsonData = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
-                    if (jsonData.length === 0) return showToast('File Excel kosong!', 'error');
-                    processRekeningData(jsonData);
-                } catch (err) { showToast('Gagal membaca file Excel!', 'error'); }
-            };
-            reader.readAsArrayBuffer(file);
-            event.target.value = '';
-        }
-
-        function processRekeningData(data) {
-            const errors = []; const parsed = [];
-            data.forEach((row, idx) => {
-                const normalized = {};
-                Object.keys(row).forEach(key => {
-                    const k = key.trim().toLowerCase();
-                    if (k === 'no rekening' || k === 'nomor rekening' || k === 'nomor' || k === 'no') normalized.number = String(row[key]).trim();
-                    else if (k === 'nama pemilik rekening' || k === 'nama pemilik' || k === 'nama') normalized.name = String(row[key]).trim();
-                    else if (k === 'nama buku besar' || k === 'buku besar') normalized.ledgerName = String(row[key]).trim();
-                });
-                const rowNum = idx + 2; const rowErrors = [];
-                if (!normalized.number) rowErrors.push('No. Rekening kosong');
-                if (!normalized.name) rowErrors.push('Nama Pemilik kosong');
-                if (rowErrors.length > 0) errors.push({ row: rowNum, data: normalized, errors: rowErrors });
-                else {
-                    const ledgerName = normalized.ledgerName || `Rekening a.n. ${normalized.name}`;
-                    parsed.push({ number: normalized.number, name: normalized.name, ledgerName });
-                }
-            });
-            pendingRekImportData = { parsed, errors };
-            showRekImportPreview(parsed, errors);
-        }
-
-        function showRekImportPreview(parsed, errors) {
-            const totalRows = parsed.length + errors.length;
-            const existingCount = parsed.filter(p => rekeningDatabase.find(r => r.number === p.number)).length;
-            const newCount = parsed.length - existingCount;
-            document.getElementById('rek-import-summary').innerHTML = `
-                <div class="stat-row"><span>Total baris di Excel:</span><span><strong>${totalRows}</strong></span></div>
-                <div class="stat-row"><span>✅ Data valid:</span><span class="stat-ok"><strong>${parsed.length}</strong></span></div>
-                <div class="stat-row"><span>➕ Rekening baru:</span><span class="stat-ok"><strong>${newCount}</strong></span></div>
-                <div class="stat-row"><span>⚠️ Nomor sudah ada:</span><span class="stat-skip"><strong>${existingCount}</strong></span></div>
-                <div class="stat-row"><span>❌ Baris error:</span><span class="stat-err"><strong>${errors.length}</strong></span></div>`;
-            let previewHtml = '<table class="preview-table"><thead><tr><th>Row</th><th>No. Rekening</th><th>Nama Pemilik</th><th>Nama Buku Besar</th><th>Status</th></tr></thead><tbody>';
-            parsed.forEach(p => {
-                const exists = rekeningDatabase.find(r => r.number === p.number);
-                previewHtml += `<tr><td>-</td><td>${p.number}</td><td>${p.name}</td><td>${p.ledgerName}</td><td class="stat-${exists ? 'skip' : 'ok'}">${exists ? '⚠️ Sudah ada' : '✅ Baru'}</td></tr>`;
-            });
-            errors.forEach(e => { previewHtml += `<tr class="error-row"><td>${e.row}</td><td>${e.data.number || '-'}</td><td>${e.data.name || '-'}</td><td>-</td><td class="stat-err">❌ ${e.errors.join(', ')}</td></tr>`; });
-            previewHtml += '</tbody></table>';
-            document.getElementById('rek-import-preview').innerHTML = previewHtml;
-            document.getElementById('rek-import-modal').classList.add('show');
-        }
-
-        function selectRekImportMode(mode, el) { selectedRekImportMode = mode; document.querySelectorAll('#rek-import-modal .import-option').forEach(o => o.classList.remove('selected')); el.classList.add('selected'); }
-
-        function confirmRekImport() {
-            const { parsed, errors } = pendingRekImportData;
-            let added = 0, skipped = 0;
-            if (selectedRekImportMode === 'replace') { rekeningDatabase = parsed.map(p => ({ ...p })); added = parsed.length; }
-            else { parsed.forEach(p => { const idx = rekeningDatabase.findIndex(r => r.number === p.number); if (idx >= 0) skipped++; else { rekeningDatabase.push({ ...p }); added++; } }); }
-            localStorage.setItem('rekeningDatabase', JSON.stringify(rekeningDatabase));
-            closeRekImportModal();
-            renderRekeningTable();
-            updateDashboardStats();
-            renderHeaderPick('debet', 'debet');
-            renderHeaderPick('kredit', 'debet');
-            let msg = `Import selesai! ✅ ${added} rekening ditambah.`;
-            if (skipped > 0) msg += ` ⚠️ ${skipped} di-skip.`;
-            if (errors.length > 0) msg += ` ❌ ${errors.length} error.`;
-            showToast(msg, errors.length > 0 ? 'warning' : 'success');
-        }
-
-        function closeRekImportModal() { document.getElementById('rek-import-modal').classList.remove('show'); pendingRekImportData = []; selectedRekImportMode = 'merge'; document.querySelectorAll('#rek-import-modal .import-option').forEach(o => o.classList.remove('selected')); document.querySelector('#rek-import-modal .import-option[data-mode="merge"]').classList.add('selected'); }
-
-        // ===== PASSWORD MODAL =====
-        function openPasswordModal() {
-            document.getElementById('upload-password').value = '';
-            document.getElementById('password-error').style.display = 'none';
-            document.getElementById('password-modal').classList.add('show');
-            setTimeout(() => document.getElementById('upload-password').focus(), 100);
-        }
-
-        function closePasswordModal() {
-            document.getElementById('password-modal').classList.remove('show');
-            pendingUploadAction = null;
-        }
-
-        function verifyPassword() {
-            const input = document.getElementById('upload-password').value;
-            if (input === UPLOAD_PASSWORD) {
-                closePasswordModal();
-                if (pendingUploadAction === 'coa') {
-                    document.getElementById('excel-upload').click();
-                } else if (pendingUploadAction === 'rekening') {
-                    document.getElementById('rek-excel-upload').click();
-                }
-            } else {
-                document.getElementById('password-error').style.display = 'block';
-                document.getElementById('upload-password').value = '';
-                document.getElementById('upload-password').focus();
-            }
-        }
-
-        // ===== CONFIRM MODAL =====
-        let pendingConfirmAction = null;
-
-        function showConfirmModal({ icon, iconText, title, message, details, onConfirm }) {
-            document.getElementById('confirm-icon').className = `confirm-icon ${icon}`;
-            document.getElementById('confirm-icon').textContent = iconText;
-            document.getElementById('confirm-title').textContent = title;
-            document.getElementById('confirm-message').innerHTML = message;
-            
-            const detailsEl = document.getElementById('confirm-details');
-            if (details) {
-                detailsEl.innerHTML = details;
-                detailsEl.style.display = 'block';
-            } else {
-                detailsEl.style.display = 'none';
-            }
-
-            pendingConfirmAction = onConfirm;
-            document.getElementById('confirm-modal').classList.add('show');
-        }
-
-        function closeConfirmModal() {
-            document.getElementById('confirm-modal').classList.remove('show');
-            pendingConfirmAction = null;
-        }
-
-        function executeConfirmAction() {
-            if (pendingConfirmAction) {
-                pendingConfirmAction();
-                closeConfirmModal();
-            }
-        }
-
-        // ===== DASHBOARD STATS =====
         function updateDashboardStats() { 
             document.getElementById('stat-coa').textContent = coaDatabase.length; 
             document.getElementById('stat-rekening').textContent = rekeningDatabase.length; 
