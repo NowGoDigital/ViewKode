@@ -143,7 +143,7 @@
         .rek-counter.invalid { color: var(--danger); }
         .rek-counter.valid { color: var(--success); }
 
-        /* ✅ BARU: Single row horizontal 80:20 */
+        /* ✅ BARU: Single row horizontal - field sejajar + auto width */
         .single-row {
             display: flex;
             flex-direction: row;
@@ -151,19 +151,19 @@
             align-items: flex-start;
         }
         .single-row .field-group-main {
-            flex: 0 0 80%;
+            flex: 1;
+            min-width: 0;
             display: flex;
             flex-direction: column;
             gap: 4px;
         }
         .single-row .field-group-ledger {
-            flex: 0 0 calc(20% - 8px);
+            flex: 0 0 auto;  /* ✅ Auto width sesuai konten */
             display: flex;
             flex-direction: column;
             gap: 4px;
         }
         .single-row .field-box {
-            flex: 1;
             padding: 8px 11px;
             background: rgba(212,175,55,0.06);
             border: 1px solid var(--glass-border);
@@ -177,6 +177,14 @@
             align-items: center;
             word-break: break-word;
         }
+        .single-row .field-group-main .field-box {
+            width: 100%;
+        }
+        .single-row .field-group-ledger .field-box {
+            white-space: nowrap;  /* ✅ Tidak wrap, lebar sesuai teks */
+            width: max-content;   /* ✅ Auto width */
+            min-width: 100px;     /* Minimal width */
+        }
         .single-row .field-box.empty {
             background: rgba(10,26,47,0.3);
             border-color: var(--glass-border-soft);
@@ -189,6 +197,15 @@
             text-transform: uppercase;
             letter-spacing: 0.5px;
             font-weight: 600;
+        }
+        /* Label dummy untuk alignment */
+        .single-row .field-label-dummy {
+            font-size: 0.62rem;
+            visibility: hidden;  /* ✅ Invisible tapi tetap occupy space */
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+            height: 12px;
         }
 
         .account-row { display: flex; gap: 6px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 5px; padding-bottom: 7px; border-bottom: 1px dashed rgba(212,175,55,0.12); }
@@ -358,9 +375,9 @@
             .column-mode-select, .column-account-select, .rek-input-wrapper { width: 100%; max-width: 100%; }
             .top-date-bar { flex-direction: column; align-items: stretch; }
             .layout-editor-container { grid-template-columns: 1fr; }
-            /* Mobile: single row kembali vertikal */
             .single-row { flex-direction: column; }
             .single-row .field-group-main, .single-row .field-group-ledger { flex: 1 1 100%; }
+            .single-row .field-group-ledger .field-box { width: 100%; white-space: normal; }
         }
     </style>
 </head>
@@ -463,13 +480,14 @@
                                 <div id="pick-container-debet-debet"></div>
                             </div>
                         </div>
-                        <!-- ✅ BARU: Layout horizontal 80:20 -->
+                        <!-- ✅ BARU: Sejajar + auto width -->
                         <div class="single-row" id="debet-accounts-debet">
                             <div class="field-group-main">
                                 <div class="field-label">Nama Akun / Pemilik</div>
                                 <div class="field-box empty" id="debet-name-debet">-</div>
                             </div>
                             <div class="field-group-ledger">
+                                <div class="field-label-dummy">-</div>
                                 <div class="field-box empty" id="debet-ledger-debet">-</div>
                             </div>
                         </div>
@@ -485,13 +503,14 @@
                                 <div id="pick-container-kredit-debet"></div>
                             </div>
                         </div>
-                        <!-- ✅ BARU: Layout horizontal 80:20 -->
+                        <!-- ✅ BARU: Sejajar + auto width -->
                         <div class="single-row" id="kredit-accounts-debet">
                             <div class="field-group-main">
                                 <div class="field-label">Nama Akun / Pemilik</div>
                                 <div class="field-box empty" id="kredit-name-debet">-</div>
                             </div>
                             <div class="field-group-ledger">
+                                <div class="field-label-dummy">-</div>
                                 <div class="field-box empty" id="kredit-ledger-debet">-</div>
                             </div>
                         </div>
