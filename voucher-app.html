@@ -12,7 +12,6 @@
             --gold-light: #f4d47c;
             --gold-dark: #b8962e;
             --gold-soft: rgba(212, 175, 55, 0.15);
-            /* ✅ Warna lebih cerah */
             --navy-1: #1e3a5f;
             --navy-2: #2a4a6f;
             --navy-3: #3a5a7f;
@@ -32,17 +31,7 @@
         body.sidebar-collapsed { --sidebar-width: 78px; }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-        body {
-            min-height: 100vh;
-            /* ✅ Background lebih cerah dengan radial gradient */
-            background: 
-                radial-gradient(circle at 15% 20%, rgba(244,212,124,0.15) 0%, transparent 45%),
-                radial-gradient(circle at 85% 80%, rgba(96,165,250,0.12) 0%, transparent 45%),
-                radial-gradient(circle at 50% 50%, rgba(244,212,124,0.05) 0%, transparent 60%),
-                linear-gradient(135deg, #1e3a5f 0%, #2a4a6f 50%, #3a5a7f 100%);
-            overflow-x: hidden;
-            color: var(--text-primary);
-        }
+        body { min-height: 100vh; background: radial-gradient(circle at 15% 20%, rgba(244,212,124,0.15) 0%, transparent 45%), radial-gradient(circle at 85% 80%, rgba(96,165,250,0.12) 0%, transparent 45%), radial-gradient(circle at 50% 50%, rgba(244,212,124,0.05) 0%, transparent 60%), linear-gradient(135deg, #1e3a5f 0%, #2a4a6f 50%, #3a5a7f 100%); overflow-x: hidden; color: var(--text-primary); }
         ::-webkit-scrollbar { width: 9px; height: 9px; }
         ::-webkit-scrollbar-track { background: rgba(30,58,95,0.5); }
         ::-webkit-scrollbar-thumb { background: linear-gradient(var(--gold), var(--gold-dark)); border-radius: 6px; }
@@ -54,135 +43,39 @@
         .blob-3 { width: 380px; height: 380px; background: #5b8fb9; top: 45%; left: 45%; animation-delay: -11s; }
         @keyframes float { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(50px, -50px) scale(1.15); } 100% { transform: translate(-30px, 30px) scale(0.95); } }
 
-        .sidebar {
-            position: fixed; top: 16px; left: 16px; bottom: 16px; width: var(--sidebar-width);
-            /* ✅ Glass lebih cerah */
-            background: linear-gradient(180deg, rgba(58,90,127,0.65) 0%, rgba(42,74,111,0.7) 100%);
-            backdrop-filter: blur(30px) saturate(180%);
-            -webkit-backdrop-filter: blur(30px) saturate(180%);
-            border: 1px solid rgba(244,212,124,0.35);
-            border-radius: 20px;
-            padding: 20px 14px;
-            display: flex; flex-direction: column;
-            z-index: 100;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.1) inset, 0 1px 0 rgba(244,212,124,0.4) inset;
-            transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
-            overflow: hidden;
-        }
+        .sidebar { position: fixed; top: 16px; left: 16px; bottom: 16px; width: var(--sidebar-width); background: linear-gradient(180deg, rgba(58,90,127,0.65) 0%, rgba(42,74,111,0.7) 100%); backdrop-filter: blur(30px) saturate(180%); -webkit-backdrop-filter: blur(30px) saturate(180%); border: 1px solid rgba(244,212,124,0.35); border-radius: 20px; padding: 20px 14px; display: flex; flex-direction: column; z-index: 100; box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.1) inset, 0 1px 0 rgba(244,212,124,0.4) inset; transition: width 0.4s cubic-bezier(0.4,0,0.2,1); overflow: hidden; }
         .logo { display: flex; align-items: center; gap: 12px; padding: 0 8px 18px; margin-bottom: 16px; position: relative; }
         .logo::after { content: ''; position: absolute; bottom: 0; left: 8px; right: 8px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: 0.6; }
-        .logo-icon {
-            width: 42px; height: 42px;
-            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
-            border-radius: 12px;
-            display: flex; align-items: center; justify-content: center;
-            font-weight: 800; color: var(--navy-1); font-size: 1.1rem;
-            flex-shrink: 0;
-            box-shadow: 0 0 25px rgba(244,212,124,0.6), 0 0 50px rgba(244,212,124,0.3), inset 0 1px 0 rgba(255,255,255,0.5);
-            position: relative;
-        }
+        .logo-icon { width: 42px; height: 42px; background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--navy-1); font-size: 1.1rem; flex-shrink: 0; box-shadow: 0 0 25px rgba(244,212,124,0.6), 0 0 50px rgba(244,212,124,0.3), inset 0 1px 0 rgba(255,255,255,0.5); position: relative; }
         .logo-icon::before { content: ''; position: absolute; inset: 0; border-radius: 12px; background: linear-gradient(135deg, rgba(255,255,255,0.5), transparent 50%); pointer-events: none; }
-        .logo-text {
-            font-size: 1.15rem; font-weight: 700; letter-spacing: -0.3px; white-space: nowrap;
-            transition: opacity 0.3s;
-            background: linear-gradient(90deg, #fff 0%, var(--gold-light) 50%, var(--gold) 100%);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: shimmerText 4s linear infinite;
-        }
+        .logo-text { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.3px; white-space: nowrap; transition: opacity 0.3s; background: linear-gradient(90deg, #fff 0%, var(--gold-light) 50%, var(--gold) 100%); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shimmerText 4s linear infinite; }
         @keyframes shimmerText { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
         body.sidebar-collapsed .logo-text { opacity: 0; pointer-events: none; }
 
-        .sidebar-toggle {
-            position: absolute; top: 10px; right: 6px;
-            width: 26px; height: 26px; border-radius: 8px;
-            border: 1px solid rgba(244,212,124,0.5);
-            background: rgba(30,58,95,0.7);
-            color: var(--gold-light);
-            cursor: pointer; display: flex; align-items: center; justify-content: center;
-            transition: var(--transition); z-index: 5; backdrop-filter: blur(10px);
-        }
+        .sidebar-toggle { position: absolute; top: 10px; right: 6px; width: 26px; height: 26px; border-radius: 8px; border: 1px solid rgba(244,212,124,0.5); background: rgba(30,58,95,0.7); color: var(--gold-light); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); z-index: 5; backdrop-filter: blur(10px); }
         .sidebar-toggle:hover { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--navy-1); transform: scale(1.1); box-shadow: 0 0 15px rgba(244,212,124,0.6); }
         .sidebar-toggle svg { transition: transform 0.4s; }
         body.sidebar-collapsed .sidebar-toggle svg { transform: rotate(180deg); }
 
         .nav-menu { list-style: none; display: flex; flex-direction: column; gap: 6px; flex: 1; }
         .nav-item { position: relative; }
-        .nav-item a {
-            position: relative; display: flex; align-items: center; gap: 14px;
-            padding: 12px 14px 12px 16px; border-radius: 14px;
-            color: var(--text-secondary); text-decoration: none;
-            font-size: 0.9rem; font-weight: 500; cursor: pointer;
-            transition: var(--transition); border: 1px solid transparent;
-            white-space: nowrap; overflow: hidden; isolation: isolate;
-        }
-        .nav-item a svg {
-            width: 22px; height: 22px; stroke: currentColor; stroke-width: 1.8; fill: none;
-            flex-shrink: 0; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative; z-index: 2; padding: 4px;
-            background: rgba(255,255,255,0.05); border-radius: 8px;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
+        .nav-item a { position: relative; display: flex; align-items: center; gap: 14px; padding: 12px 14px 12px 16px; border-radius: 14px; color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: var(--transition); border: 1px solid transparent; white-space: nowrap; overflow: hidden; isolation: isolate; }
+        .nav-item a svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 1.8; fill: none; flex-shrink: 0; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); position: relative; z-index: 2; padding: 4px; background: rgba(255,255,255,0.05); border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); }
         .nav-item a span { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); position: relative; z-index: 2; letter-spacing: 0.2px; }
-        .nav-item a::before {
-            content: ''; position: absolute; inset: 0; border-radius: 14px;
-            background: linear-gradient(105deg, transparent 20%, rgba(255,255,255,0.1) 40%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0.1) 60%, transparent 80%);
-            transform: translateX(-100%); transition: transform 0.6s ease; pointer-events: none; z-index: 1;
-        }
-        body:not(.sidebar-collapsed) .nav-item a:hover {
-            background: linear-gradient(90deg, rgba(244,212,124,0.2) 0%, rgba(244,212,124,0.08) 100%);
-            border-color: rgba(244,212,124,0.45); color: var(--gold-light);
-            transform: translateX(6px);
-            box-shadow: 0 8px 24px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.1) inset, 0 0 20px rgba(244,212,124,0.2);
-        }
+        .nav-item a::before { content: ''; position: absolute; inset: 0; border-radius: 14px; background: linear-gradient(105deg, transparent 20%, rgba(255,255,255,0.1) 40%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0.1) 60%, transparent 80%); transform: translateX(-100%); transition: transform 0.6s ease; pointer-events: none; z-index: 1; }
+        body:not(.sidebar-collapsed) .nav-item a:hover { background: linear-gradient(90deg, rgba(244,212,124,0.2) 0%, rgba(244,212,124,0.08) 100%); border-color: rgba(244,212,124,0.45); color: var(--gold-light); transform: translateX(6px); box-shadow: 0 8px 24px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.1) inset, 0 0 20px rgba(244,212,124,0.2); }
         body:not(.sidebar-collapsed) .nav-item a:hover::before { transform: translateX(100%); }
-        body:not(.sidebar-collapsed) .nav-item a:hover svg {
-            stroke: var(--gold-light); stroke-width: 2;
-            background: rgba(244,212,124,0.2); border-color: rgba(244,212,124,0.5);
-            transform: scale(1.1) rotate(-5deg);
-            box-shadow: 0 0 15px rgba(244,212,124,0.5); filter: drop-shadow(0 0 4px rgba(244,212,124,0.7));
-        }
+        body:not(.sidebar-collapsed) .nav-item a:hover svg { stroke: var(--gold-light); stroke-width: 2; background: rgba(244,212,124,0.2); border-color: rgba(244,212,124,0.5); transform: scale(1.1) rotate(-5deg); box-shadow: 0 0 15px rgba(244,212,124,0.5); filter: drop-shadow(0 0 4px rgba(244,212,124,0.7)); }
         body:not(.sidebar-collapsed) .nav-item a:hover span { letter-spacing: 0.8px; font-weight: 600; }
-        .nav-item.active a {
-            background: linear-gradient(135deg, rgba(244,212,124,0.3) 0%, rgba(244,212,124,0.1) 100%);
-            border: 1px solid rgba(244,212,124,0.6); color: var(--gold-light);
-            box-shadow: 0 0 0 1px rgba(244,212,124,0.4) inset, 0 8px 32px rgba(244,212,124,0.3), 0 0 40px rgba(244,212,124,0.2);
-            font-weight: 600;
-        }
-        .nav-item.active a::after {
-            content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
-            background: linear-gradient(180deg, var(--gold-light), var(--gold), var(--gold-dark), var(--gold-light));
-            background-size: 100% 200%; animation: gradientFlow 3s linear infinite;
-            border-radius: 3px 0 0 3px; box-shadow: 0 0 12px rgba(244,212,124,0.9);
-        }
+        .nav-item.active a { background: linear-gradient(135deg, rgba(244,212,124,0.3) 0%, rgba(244,212,124,0.1) 100%); border: 1px solid rgba(244,212,124,0.6); color: var(--gold-light); box-shadow: 0 0 0 1px rgba(244,212,124,0.4) inset, 0 8px 32px rgba(244,212,124,0.3), 0 0 40px rgba(244,212,124,0.2); font-weight: 600; }
+        .nav-item.active a::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, var(--gold-light), var(--gold), var(--gold-dark), var(--gold-light)); background-size: 100% 200%; animation: gradientFlow 3s linear infinite; border-radius: 3px 0 0 3px; box-shadow: 0 0 12px rgba(244,212,124,0.9); }
         @keyframes gradientFlow { 0% { background-position: 0% 0%; } 100% { background-position: 0% 200%; } }
-        .nav-item.active a::before {
-            opacity: 1;
-            background: linear-gradient(105deg, transparent 20%, rgba(255,255,255,0.15) 40%, rgba(255,255,255,0.25) 50%, rgba(255,255,255,0.15) 60%, transparent 80%);
-            animation: shimmerMove 3s ease-in-out infinite;
-        }
+        .nav-item.active a::before { opacity: 1; background: linear-gradient(105deg, transparent 20%, rgba(255,255,255,0.15) 40%, rgba(255,255,255,0.25) 50%, rgba(255,255,255,0.15) 60%, transparent 80%); animation: shimmerMove 3s ease-in-out infinite; }
         @keyframes shimmerMove { 0%, 100% { transform: translateX(-100%); } 50% { transform: translateX(100%); } }
-        .nav-item.active a svg {
-            stroke: var(--gold-light); stroke-width: 2.2;
-            background: linear-gradient(135deg, rgba(244,212,124,0.3), rgba(244,212,124,0.15));
-            border-color: rgba(244,212,124,0.7);
-            box-shadow: 0 0 20px rgba(244,212,124,0.7), 0 0 40px rgba(244,212,124,0.4), inset 0 0 10px rgba(244,212,124,0.3);
-            filter: drop-shadow(0 0 6px rgba(244,212,124,0.9));
-            animation: iconPulse 2s ease-in-out infinite;
-        }
+        .nav-item.active a svg { stroke: var(--gold-light); stroke-width: 2.2; background: linear-gradient(135deg, rgba(244,212,124,0.3), rgba(244,212,124,0.15)); border-color: rgba(244,212,124,0.7); box-shadow: 0 0 20px rgba(244,212,124,0.7), 0 0 40px rgba(244,212,124,0.4), inset 0 0 10px rgba(244,212,124,0.3); filter: drop-shadow(0 0 6px rgba(244,212,124,0.9)); animation: iconPulse 2s ease-in-out infinite; }
         @keyframes iconPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
-        .nav-item.active a span {
-            background: linear-gradient(90deg, #fff, var(--gold-light));
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            letter-spacing: 0.5px;
-        }
-        .nav-item.active::before {
-            content: ''; position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
-            width: 6px; height: 6px; background: var(--gold-light); border-radius: 50%;
-            box-shadow: 0 0 10px var(--gold-light), 0 0 20px var(--gold);
-            animation: dotPulse 2s ease-in-out infinite;
-        }
+        .nav-item.active a span { background: linear-gradient(90deg, #fff, var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 0.5px; }
+        .nav-item.active::before { content: ''; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 6px; height: 6px; background: var(--gold-light); border-radius: 50%; box-shadow: 0 0 10px var(--gold-light), 0 0 20px var(--gold); animation: dotPulse 2s ease-in-out infinite; }
         @keyframes dotPulse { 0%, 100% { opacity: 1; transform: translateY(-50%) scale(1); } 50% { opacity: 0.6; transform: translateY(-50%) scale(1.3); } }
         body.sidebar-collapsed .nav-item a { justify-content: center; padding: 13px 0; }
         body.sidebar-collapsed .nav-item.active::before { display: none; }
@@ -203,13 +96,7 @@
         .page-title { font-size: 1.7rem; font-weight: 700; background: linear-gradient(90deg, #fff 30%, var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .page-subtitle { color: var(--text-secondary); font-size: 0.85rem; margin-top: 3px; }
 
-        .voucher-card {
-            background: var(--glass-bg); backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border); border-radius: 16px;
-            padding: 18px;
-            box-shadow: 0 8px 28px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.08) inset, inset 0 1px 0 rgba(244,212,124,0.15);
-            margin-bottom: 16px; overflow: hidden;
-        }
+        .voucher-card { background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 16px; padding: 18px; box-shadow: 0 8px 28px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.08) inset, inset 0 1px 0 rgba(244,212,124,0.15); margin-bottom: 16px; overflow: hidden; }
         .voucher-type { display: inline-block; padding: 5px 12px; border-radius: 18px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.5px; }
         .voucher-type.umum { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--navy-1); }
         .voucher-no { font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 6px; }
@@ -333,7 +220,6 @@
         .type-Modal { background: rgba(244,114,182,0.2); color: #f9a8d4; }
         .type-Administratif { background: rgba(129,140,248,0.2); color: #a5b4fc; }
 
-        /* ✅ MODAL EDIT LAYOUT - LAYOUT BARU 70:30 */
         .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(10,25,45,0.8); backdrop-filter: blur(10px); z-index: 1000; align-items: center; justify-content: center; padding: 20px; }
         .modal-overlay.show { display: flex; }
         .modal { background: linear-gradient(180deg, var(--navy-3), var(--navy-2)); border: 1px solid var(--glass-border); border-radius: 18px; padding: 24px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 1px 0 rgba(244,212,124,0.2); }
@@ -386,89 +272,24 @@
         .info-block-title { font-size: 0.68rem; color: var(--gold-light); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 9px; font-weight: 600; }
         .info-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; font-size: 0.83rem; }
         .info-row .label { color: var(--text-secondary); }
-        #terbilang-debet { font-size: 0.82rem; color: var(--gold-light); font-style: italic; min-height: 36px; margin-top: 5px; line-height: 1.5; }
+        #terbilang-debet, #terbilang-umum { font-size: 0.82rem; color: var(--gold-light); font-style: italic; min-height: 36px; margin-top: 5px; line-height: 1.5; }
 
-        /* ✅ LAYOUT EDITOR 70:30 */
-        .layout-editor-container {
-            display: grid;
-            grid-template-columns: 7fr 3fr;
-            gap: 18px;
-            max-height: 75vh;
-            overflow: hidden;
-        }
-        .layout-editor-panel {
-            background: rgba(30,58,95,0.35);
-            border: 1px solid var(--glass-border-soft);
-            border-radius: 11px;
-            padding: 13px;
-            overflow-y: auto;
-            max-height: 75vh;
-        }
-        .layout-editor-panel.preview-panel {
-            padding: 0;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
-        .layout-editor-panel h4 {
-            font-size: 0.88rem;
-            margin-bottom: 11px;
-            color: var(--gold-light);
-        }
-        .layout-editor-row {
-            display: grid;
-            grid-template-columns: 1fr 66px 66px;
-            gap: 8px;
-            align-items: center;
-            padding: 7px 9px;
-            background: rgba(30,58,95,0.4);
-            border: 1px solid var(--glass-border-soft);
-            border-radius: 8px;
-            margin-bottom: 5px;
-        }
+        .layout-editor-container { display: grid; grid-template-columns: 7fr 3fr; gap: 18px; max-height: 75vh; overflow: hidden; }
+        .layout-editor-panel { background: rgba(30,58,95,0.35); border: 1px solid var(--glass-border-soft); border-radius: 11px; padding: 13px; overflow-y: auto; max-height: 75vh; }
+        .layout-editor-panel.preview-panel { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+        .layout-editor-panel h4 { font-size: 0.88rem; margin-bottom: 11px; color: var(--gold-light); }
+        .layout-editor-row { display: grid; grid-template-columns: 1fr 66px 66px; gap: 8px; align-items: center; padding: 7px 9px; background: rgba(30,58,95,0.4); border: 1px solid var(--glass-border-soft); border-radius: 8px; margin-bottom: 5px; }
         .layout-editor-row .element-name { font-size: 0.78rem; font-weight: 500; color: var(--text-primary); }
         .layout-editor-row .pos-input { display: flex; flex-direction: column; gap: 2px; }
         .layout-editor-row .pos-input label { font-size: 0.58rem; color: var(--text-secondary); text-transform: uppercase; }
-        .layout-editor-row .pos-input input {
-            padding: 5px 6px;
-            background: rgba(30,58,95,0.6);
-            border: 1px solid var(--glass-border-soft);
-            border-radius: 6px;
-            color: var(--gold-light);
-            font-size: 0.83rem;
-            width: 100%;
-        }
+        .layout-editor-row .pos-input input { padding: 5px 6px; background: rgba(30,58,95,0.6); border: 1px solid var(--glass-border-soft); border-radius: 6px; color: var(--gold-light); font-size: 0.83rem; width: 100%; }
         .layout-editor-row .pos-input input:focus { outline: none; border-color: var(--gold); }
 
-        /* ✅ A4 Preview scaled to fit panel */
-        .a4-preview-wrapper {
-            background: rgba(10,25,45,0.6);
-            padding: 12px;
-            border-radius: 8px;
-            overflow: auto;
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-        }
-        .a4-paper {
-            width: 21cm;
-            height: 29.7cm;
-            background: white;
-            position: relative;
-            box-shadow: 0 4px 24px rgba(0,0,0,0.5);
-            flex-shrink: 0;
-            transform-origin: top center;
-            transform: scale(0.55);
-            margin-bottom: -13cm;
-        }
+        .a4-preview-wrapper { background: rgba(10,25,45,0.6); padding: 12px; border-radius: 8px; overflow: auto; flex: 1; display: flex; justify-content: center; align-items: flex-start; }
+        .a4-paper { width: 21cm; height: 29.7cm; background: white; position: relative; box-shadow: 0 4px 24px rgba(0,0,0,0.5); flex-shrink: 0; transform-origin: top center; transform: scale(0.55); margin-bottom: -13cm; }
         .a4-margin-guide { position: absolute; top: 2.5cm; left: 2cm; right: 2cm; bottom: 2cm; border: 1px dashed #d4af37; pointer-events: none; }
         .a4-margin-label { position: absolute; top: 2.5cm; left: 2cm; font-size: 8px; color: #b8962e; background: white; padding: 1px 4px; }
-        .a4-grid {
-            position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none;
-            background-image: linear-gradient(to right, rgba(0,0,0,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.06) 1px, transparent 1px);
-            background-size: 1cm 1cm;
-        }
+        .a4-grid { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; background-image: linear-gradient(to right, rgba(0,0,0,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.06) 1px, transparent 1px); background-size: 1cm 1cm; }
         .print-element-preview { position: absolute; color: black; font-family: 'Inter', Arial, sans-serif; }
         .print-value-preview { font-size: 12px; color: black; font-weight: 600; background: transparent; border: none; word-wrap: break-word; overflow: hidden; line-height: 1.4; }
         .print-value-preview.large { font-size: 15px; font-weight: 700; }
@@ -654,10 +475,17 @@
             </div>
         </div>
 
-        <!-- SLIP UMUM -->
+        <!-- ✅ SLIP UMUM - SAMA PERSIS DENGAN SLIP DEBET -->
         <div class="view" id="view-slip-umum">
-            <div class="page-header"><div><h1 class="page-title">Slip Umum</h1><p class="page-subtitle">Voucher untuk transaksi kompleks (multi akun)</p></div></div>
-            <div class="voucher-card">
+            <div class="page-header">
+                <div><h1 class="page-title">Slip Umum</h1><p class="page-subtitle">Voucher untuk transaksi kompleks (multi akun)</p></div>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn btn-secondary" onclick="resetForm('umum')">🔄 Reset</button>
+                    <button class="btn btn-primary" onclick="saveDraftUmum()">💾 Save</button>
+                    <button class="btn btn-print" onclick="printVoucher('umum')">🖨️ Print</button>
+                </div>
+            </div>
+            <div class="voucher-card" id="voucher-print-umum">
                 <div class="top-date-bar">
                     <label>📅 Tanggal Transaksi</label>
                     <div class="date-field-combined" onclick="document.getElementById('date-umum-top').showPicker?.()">
@@ -666,17 +494,29 @@
                         <span class="date-icon">📅</span>
                     </div>
                 </div>
-                <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 15px;">
-                    <div>
-                        <span class="voucher-type umum">SLIP UMUM</span>
-                        <div class="voucher-no" style="margin-top: 10px;">No. Voucher: <strong id="voucher-no-umum">SU/1226/0001</strong></div>
+                <div class="voucher-info-grid">
+                    <div class="info-block">
+                        <div class="info-block-title">📝 Informasi Transaksi</div>
+                        <div class="voucher-no" style="margin-bottom: 10px;">No. Voucher: <strong id="voucher-no-umum">SU/1226/0001</strong></div>
+                        <div class="description-field" style="margin-top: 0;">
+                            <label>Deskripsi Transaksi *</label>
+                            <textarea id="desc-umum" placeholder="Contoh: Pembelian aset tetap secara kredit dan tunai..."></textarea>
+                        </div>
                     </div>
-                    <div style="min-width: 200px;">
-                        <div class="amount-field" style="margin-top: 0;"><label>Nominal Total (Rp)</label><input type="text" id="amount-umum" placeholder="0" inputmode="numeric"></div>
+                    <div class="info-block">
+                        <div class="info-block-title">💰 Detail Nominal</div>
+                        <div class="amount-field" style="margin-top: 0;">
+                            <label>Nominal Total (Rp) *</label>
+                            <input type="text" id="amount-umum" placeholder="0" inputmode="numeric">
+                        </div>
+                        <div class="info-row" style="margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--glass-border);">
+                            <span class="label" style="font-size: 0.72rem;">Terbilang:</span>
+                        </div>
+                        <div id="terbilang-umum">-</div>
                     </div>
                 </div>
-                <div class="description-field" style="margin-top: 12px;"><label>Deskripsi Transaksi</label><textarea id="desc-umum" placeholder="Contoh: Pembelian aset tetap secara kredit dan tunai..."></textarea></div>
-                <p class="journal-section-title" style="margin-top: 16px;">Jurnal Akuntansi</p>
+
+                <p class="journal-section-title">📒 Jurnal Akuntansi</p>
                 <div class="journal-grid">
                     <div class="journal-column debet-col">
                         <div class="column-header">
@@ -710,10 +550,6 @@
                 <div class="balance-indicator" id="balance-umum">
                     <div><div class="balance-label">Status Balance</div><div class="balance-value" id="balance-diff-umum">Selisih: Rp 0</div></div>
                     <span class="balance-status">BALANCED</span>
-                </div>
-                <div class="action-buttons">
-                    <button class="btn btn-secondary" onclick="resetForm('umum')">Reset</button>
-                    <button class="btn btn-primary" onclick="saveVoucher('umum','posted')">💾 Simpan Voucher</button>
                 </div>
             </div>
         </div>
@@ -772,18 +608,17 @@
         </div>
     </main>
 
-    <!-- MODAL LAYOUT EDITOR - 70:30 -->
+    <!-- MODAL LAYOUT EDITOR -->
     <div class="modal-overlay" id="layout-modal">
         <div class="modal xlarge">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
-                <h3 style="margin: 0;">⚙️ Edit Layout Cetak Slip Debet</h3>
+                <h3 style="margin: 0;">⚙️ Edit Layout Cetak</h3>
                 <button class="btn btn-secondary" onclick="closeLayoutEditor()" style="padding: 8px 16px;">✕ Tutup</button>
             </div>
             <p style="color: var(--text-secondary); font-size: 0.8rem; margin-bottom: 15px;">
                 📐 Kertas A4: 21cm × 29.7cm | Margin: Top 2.5cm | Left 2cm | Right 2cm | Bottom 2cm | Area efektif: 17cm × 25.2cm
             </p>
             <div class="layout-editor-container">
-                <!-- Preview 70% di kiri -->
                 <div class="layout-editor-panel preview-panel">
                     <h4>👁️ Preview Cetak (A4 - Skala Proporsional)</h4>
                     <div class="a4-preview-wrapper">
@@ -795,7 +630,6 @@
                         </div>
                     </div>
                 </div>
-                <!-- Editor 30% di kanan -->
                 <div class="layout-editor-panel">
                     <h4>📋 Posisi Elemen (cm)</h4>
                     <div id="layout-editor-content"></div>
@@ -1046,6 +880,7 @@
                     e.target.value = val ? parseInt(val).toLocaleString('id-ID') : '';
                     if (type === 'umum') updateTotals(type);
                     if (type === 'debet') updateTerbilang('debet');
+                    if (type === 'umum') updateTerbilang('umum');
                 });
             });
         }
@@ -1191,6 +1026,7 @@
             else { const rek = rekeningDatabase.find(x => x.number === value); return { mode: 'rekening', rekeningNumber: value, rekeningName: rek ? rek.name : '', ledgerName: ledgerText || (rek ? `Rekening a.n. ${rek.name}` : ''), amount: amt, description: rowDesc }; }
         }
 
+        // ✅ SAVE DRAFT untuk SLIP DEBET
         function saveDraft() {
             const debetData = readDebetRow('debet', 'debet');
             const kreditData = readDebetRow('kredit', 'debet');
@@ -1205,9 +1041,37 @@
                 savedAt: new Date().toISOString()
             };
             localStorage.setItem('slipDebetDraft', JSON.stringify(draftData));
-            showToast('Data berhasil disimpan! 💾 Data akan otomatis di-load saat refresh.');
+            showToast('Data Slip Debet berhasil disimpan! 💾');
         }
 
+        // ✅ SAVE DRAFT untuk SLIP UMUM
+        function saveDraftUmum() {
+            const debetRows = [];
+            const kreditRows = [];
+            document.getElementById('debet-accounts-umum').querySelectorAll('.account-row').forEach(r => {
+                const data = readUmumRow(r);
+                if (data) debetRows.push(data);
+            });
+            document.getElementById('kredit-accounts-umum').querySelectorAll('.account-row').forEach(r => {
+                const data = readUmumRow(r);
+                if (data) kreditRows.push(data);
+            });
+
+            const draftData = {
+                date: document.getElementById('date-umum-top').value,
+                desc: document.getElementById('desc-umum').value,
+                amount: document.getElementById('amount-umum').value,
+                modeDebet: document.getElementById('mode-debet-umum').value,
+                modeKredit: document.getElementById('mode-kredit-umum').value,
+                debetRows: debetRows,
+                kreditRows: kreditRows,
+                savedAt: new Date().toISOString()
+            };
+            localStorage.setItem('slipUmumDraft', JSON.stringify(draftData));
+            showToast('Data Slip Umum berhasil disimpan! 💾');
+        }
+
+        // ✅ LOAD DRAFT untuk SLIP DEBET
         function loadDraft() {
             const saved = localStorage.getItem('slipDebetDraft');
             if (!saved) return false;
@@ -1242,6 +1106,65 @@
                         }
                     }, 50);
                 }
+                return true;
+            } catch (e) { console.error('Error loading draft:', e); return false; }
+        }
+
+        // ✅ LOAD DRAFT untuk SLIP UMUM
+        function loadDraftUmum() {
+            const saved = localStorage.getItem('slipUmumDraft');
+            if (!saved) return false;
+            try {
+                const data = JSON.parse(saved);
+                if (data.date) { document.getElementById('date-umum-top').value = data.date; updateDateDisplay('umum'); }
+                if (data.desc) document.getElementById('desc-umum').value = data.desc;
+                if (data.amount) { document.getElementById('amount-umum').value = data.amount; updateTerbilang('umum'); }
+                if (data.modeDebet) {
+                    document.getElementById('mode-debet-umum').value = data.modeDebet;
+                    applyColumnMode('debet', 'umum');
+                }
+                if (data.modeKredit) {
+                    document.getElementById('mode-kredit-umum').value = data.modeKredit;
+                    applyColumnMode('kredit', 'umum');
+                }
+                // Restore rows
+                if (data.debetRows && data.debetRows.length > 0) {
+                    document.getElementById('debet-accounts-umum').innerHTML = '';
+                    data.debetRows.forEach(row => {
+                        addAccountRow('debet-accounts-umum', 'umum', true);
+                        const lastRow = document.getElementById('debet-accounts-umum').lastElementChild;
+                        const select = lastRow.querySelector('.row-select');
+                        select.value = row.mode === 'coa' ? row.code : row.rekeningNumber;
+                        handleRowChange(select, 'umum');
+                        if (row.amount) {
+                            const amountInput = lastRow.querySelector('.row-amount');
+                            if (amountInput) amountInput.value = row.amount.toLocaleString('id-ID');
+                        }
+                        if (row.description) {
+                            const descInput = lastRow.querySelector('.row-desc');
+                            if (descInput) descInput.value = row.description;
+                        }
+                    });
+                }
+                if (data.kreditRows && data.kreditRows.length > 0) {
+                    document.getElementById('kredit-accounts-umum').innerHTML = '';
+                    data.kreditRows.forEach(row => {
+                        addAccountRow('kredit-accounts-umum', 'umum', true);
+                        const lastRow = document.getElementById('kredit-accounts-umum').lastElementChild;
+                        const select = lastRow.querySelector('.row-select');
+                        select.value = row.mode === 'coa' ? row.code : row.rekeningNumber;
+                        handleRowChange(select, 'umum');
+                        if (row.amount) {
+                            const amountInput = lastRow.querySelector('.row-amount');
+                            if (amountInput) amountInput.value = row.amount.toLocaleString('id-ID');
+                        }
+                        if (row.description) {
+                            const descInput = lastRow.querySelector('.row-desc');
+                            if (descInput) descInput.value = row.description;
+                        }
+                    });
+                }
+                updateTotals('umum');
                 return true;
             } catch (e) { console.error('Error loading draft:', e); return false; }
         }
@@ -1283,6 +1206,7 @@
                 document.getElementById(`kredit-accounts-${type}`).innerHTML = '';
                 addAccountRow(`debet-accounts-${type}`, type, true);
                 addAccountRow(`kredit-accounts-${type}`, type, true);
+                localStorage.removeItem('slipUmumDraft');
             }
             if (type === 'umum') updateTotals(type);
             updateTerbilang(type);
@@ -1387,6 +1311,8 @@
                 const container = document.getElementById('print-container');
                 container.style.display = 'block';
                 setTimeout(() => { window.print(); setTimeout(() => { container.style.display = 'none'; }, 500); }, 100);
+            } else {
+                showToast('Print untuk Slip Umum akan segera tersedia! 🖨️', 'warning');
             }
         }
 
