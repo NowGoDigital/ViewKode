@@ -96,6 +96,20 @@
         body.sidebar-collapsed .sidebar-toggle svg { transform: rotate(180deg); }
         body.sidebar-collapsed .logo-reset { display: none !important; }
 
+        /* ✅ ADMIN GROUP LABEL */
+        .admin-group-label {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 12px 16px 6px;
+            margin-top: 8px;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+        body.sidebar-collapsed .admin-group-label { opacity: 0; pointer-events: none; }
+
         .sidebar-footer { margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(244,212,124,0.3); }
         .sidebar-footer .nav-item a { padding: 11px 12px 11px 14px; }
 
@@ -106,7 +120,7 @@
         .page-title { font-size: 1.7rem; font-weight: 700; background: linear-gradient(90deg, #fff 30%, var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .page-subtitle { color: var(--text-secondary); font-size: 0.85rem; margin-top: 3px; }
 
-        /* ===== DASHBOARD BARU ===== */
+        /* ===== DASHBOARD ===== */
         .dash-hero {
             display: flex; align-items: center; justify-content: space-between; gap: 20px;
             background: linear-gradient(120deg, rgba(244,212,124,0.18) 0%, rgba(42,74,111,0.6) 45%, rgba(96,165,250,0.18) 100%);
@@ -148,15 +162,14 @@
         .dash-stat.coa .num { color: #c4b5fd; }
         .dash-stat.rek .num { color: var(--rek-blue); }
 
-        .dash-grid { display: grid; grid-template-columns: 1fr 320px; gap: 18px; }
+        .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
         .video-card {
             background: var(--glass-bg); backdrop-filter: blur(20px);
             border: 1px solid var(--glass-border); border-radius: 18px;
             padding: 18px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.3), inset 0 1px 0 rgba(244,212,124,0.15);
         }
-        .video-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
-        .video-head h3 { font-size: 1rem; color: var(--gold-light); display: flex; align-items: center; gap: 8px; }
+        .video-card h3 { font-size: 1rem; color: var(--gold-light); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
         .video-frame {
             position: relative; width: 100%; aspect-ratio: 16 / 9;
             border-radius: 12px; overflow: hidden;
@@ -165,34 +178,19 @@
             background: #0a1a2f;
         }
         .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
-        .video-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 10px; flex-wrap: wrap; }
-        .video-foot .hint { font-size: 0.75rem; color: var(--text-secondary); }
 
-        .actions-card {
+        .guide-card {
             background: var(--glass-bg); backdrop-filter: blur(20px);
             border: 1px solid var(--glass-border); border-radius: 18px;
-            padding: 18px;
+            padding: 22px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.3), inset 0 1px 0 rgba(244,212,124,0.15);
-            display: flex; flex-direction: column; gap: 10px;
         }
-        .actions-card h3 { font-size: 1rem; color: var(--gold-light); margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
-        .quick-btn {
-            display: flex; align-items: center; gap: 12px;
-            padding: 13px 15px; border-radius: 12px;
-            background: rgba(30,58,95,0.45);
-            border: 1px solid var(--glass-border-soft);
-            color: var(--text-primary); font-size: 0.88rem; font-weight: 600;
-            cursor: pointer; transition: var(--transition); text-align: left; width: 100%;
-        }
-        .quick-btn:hover { background: rgba(244,212,124,0.12); border-color: var(--gold); color: var(--gold-light); transform: translateX(5px); box-shadow: 0 4px 15px rgba(0,0,0,0.25); }
-        .quick-btn .qi { width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1rem; }
-        .quick-btn .qi svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
-        .qi.gold { background: rgba(244,212,124,0.15); color: var(--gold-light); }
-        .qi.green { background: rgba(74,222,128,0.15); color: var(--success); }
-        .qi.red { background: rgba(248,113,113,0.15); color: var(--danger); }
-        .qi.purple { background: rgba(196,181,253,0.15); color: #c4b5fd; }
-        .qi.blue { background: rgba(96,165,250,0.15); color: var(--rek-blue); }
-        .quick-btn small { display: block; font-weight: 400; font-size: 0.72rem; color: var(--text-secondary); margin-top: 2px; }
+        .guide-card h3 { font-size: 1rem; color: var(--gold-light); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+        .guide-content { color: var(--text-secondary); line-height: 1.8; font-size: 0.9rem; }
+        .guide-content strong { color: var(--gold-light); }
+        .guide-content .feat { margin: 10px 0; padding-left: 20px; }
+        .guide-content .feat-item { margin: 8px 0; display: flex; align-items: flex-start; gap: 10px; }
+        .guide-content .feat-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 2px; }
 
         .voucher-card { background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 16px; padding: 18px; box-shadow: 0 8px 28px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.08) inset, inset 0 1px 0 rgba(244,212,124,0.15); margin-bottom: 16px; overflow: hidden; }
         .voucher-type { display: inline-block; padding: 5px 12px; border-radius: 18px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.5px; }
@@ -437,19 +435,16 @@
             <li class="nav-item active" data-view="dashboard"><a title="Dashboard"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg><span>Dashboard</span></a></li>
             <li class="nav-item" data-view="slip-debet"><a title="Slip Debet"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg><span>Slip Debet</span></a></li>
             <li class="nav-item" data-view="slip-umum"><a title="Slip Umum"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H5l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg><span>Slip Umum</span></a></li>
+        </ul>
+
+        <!-- ✅ MENU ADMIN GROUP -->
+        <div class="admin-group-label">⚙️ Admin</div>
+        <ul class="nav-menu" style="flex: none;">
             <li class="nav-item" data-view="coa"><a title="Chart of Accounts"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg><span>Chart of Accounts</span></a></li>
             <li class="nav-item" data-view="rekening"><a title="Rekening Tabungan"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg><span>Rekening Tabungan</span></a></li>
+            <li class="nav-item" id="nav-edit-layout"><a onclick="openLayoutEditor()" title="Edit Layout Cetak"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg><span>Edit Layout</span></a></li>
+            <li class="nav-item" id="nav-change-video"><a onclick="changeVideoFromMenu()" title="Ganti Video Tutorial"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg><span>Ganti Video</span></a></li>
         </ul>
-        <div class="sidebar-footer">
-            <ul class="nav-menu" style="flex: none;">
-                <li class="nav-item" id="nav-edit-layout" title="Edit Layout Cetak">
-                    <a onclick="openLayoutEditor()">
-                        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
-                        <span>Edit Layout</span>
-                    </a>
-                </li>
-            </ul>
-        </div>
     </aside>
 
     <main class="main-content">
@@ -478,41 +473,37 @@
             </div>
 
             <div class="dash-grid">
+                <!-- Video Tutorial (tanpa tombol Ganti) -->
                 <div class="video-card">
-                    <div class="video-head">
-                        <h3>🎬 Video Tutorial</h3>
-                        <button class="btn btn-secondary" style="padding: 8px 14px; font-size: 0.8rem;" onclick="changeVideo()">🔄 Ganti Video</button>
-                    </div>
+                    <h3>🎬 Video Tutorial</h3>
                     <div class="video-frame">
                         <iframe id="ytFrame" src="https://www.youtube.com/embed/3d69l9d4wZ0" title="Tutorial SmartVoucher" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                     </div>
-                    <div class="video-foot">
-                        <span class="hint">💡 Klik <strong>Ganti Video</strong> untuk mengubah video tutorial sesuai kebutuhan Anda</span>
-                    </div>
                 </div>
 
-                <div class="actions-card">
-                    <h3>⚡ Aksi Cepat</h3>
-                    <button class="quick-btn" onclick="goView('slip-debet')">
-                        <span class="qi green"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></span>
-                        <span>Buat Slip Debet<small>Transaksi 1 Debet ↔ 1 Kredit</small></span>
-                    </button>
-                    <button class="quick-btn" onclick="goView('slip-umum')">
-                        <span class="qi gold"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H5l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span>
-                        <span>Buat Slip Umum<small>Transaksi multi akun</small></span>
-                    </button>
-                    <button class="quick-btn" onclick="goView('coa')">
-                        <span class="qi purple"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span>
-                        <span>Kelola COA<small>Chart of Accounts</small></span>
-                    </button>
-                    <button class="quick-btn" onclick="goView('rekening')">
-                        <span class="qi blue"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg></span>
-                        <span>Kelola Rekening<small>Database rekening tabungan</small></span>
-                    </button>
-                    <button class="quick-btn" onclick="openLayoutEditor()">
-                        <span class="qi red"><svg viewBox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></span>
-                        <span>Edit Layout Cetak<small>Atur posisi elemen A4</small></span>
-                    </button>
+                <!-- ✅ Panduan Cepat (sebelumnya di bawah) -->
+                <div class="guide-card">
+                    <h3>📌 Panduan Cepat</h3>
+                    <div class="guide-content">
+                        <p>Selamat datang di <strong>SmartVoucher</strong>! Aplikasi ini membantu Anda mencatat transaksi dengan dua jenis voucher:</p>
+                        <div class="feat">
+                            <div class="feat-item">
+                                <span class="feat-icon" style="color: var(--success);">●</span>
+                                <span><strong>Slip Debet</strong> — untuk transaksi sederhana (1 akun debet vs 1 akun kredit)</span>
+                            </div>
+                            <div class="feat-item">
+                                <span class="feat-icon" style="color: var(--warning);">●</span>
+                                <span><strong>Slip Umum</strong> — untuk transaksi kompleks (multi akun debet/kredit)</span>
+                            </div>
+                        </div>
+                        <p style="margin-top: 14px;">💡 <strong>Fitur Utama:</strong></p>
+                        <div class="feat">
+                            <div class="feat-item"><span class="feat-icon">📊</span><span>Chart of Accounts (COA) dengan 7 tipe akun</span></div>
+                            <div class="feat-item"><span class="feat-icon">🏦</span><span>Database Rekening Tabungan dengan upload Excel</span></div>
+                            <div class="feat-item"><span class="feat-icon">🖨️</span><span>Cetak voucher dengan layout A4 yang bisa dikustomisasi</span></div>
+                            <div class="feat-item"><span class="feat-icon">💾</span><span>Auto-save draft — data tidak hilang saat refresh</span></div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -979,7 +970,7 @@
             if (ledgerField) { ledgerField.textContent = '-'; ledgerField.classList.add('empty'); }
         }
 
-        // ===== NAVIGASI =====
+        // ✅ NAVIGASI
         function goView(view) {
             document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
             const navItem = document.querySelector(`.nav-item[data-view="${view}"]`);
@@ -997,7 +988,7 @@
         document.getElementById('hamburger').addEventListener('click', (e) => { e.stopPropagation(); document.getElementById('sidebar').classList.toggle('open'); });
         document.addEventListener('click', (e) => { const sb = document.getElementById('sidebar'); if (window.innerWidth <= 900 && !sb.contains(e.target) && !document.getElementById('hamburger').contains(e.target)) { sb.classList.remove('open'); } });
 
-        // ===== LOGO UPLOAD =====
+        // ✅ LOGO UPLOAD
         function applyLogo(dataUrl) {
             document.getElementById('logoImg').src = dataUrl;
             document.getElementById('logoImg').style.display = 'block';
@@ -1035,12 +1026,12 @@
             });
         }
 
-        // ===== VIDEO YOUTUBE =====
+        // ✅ GANTI VIDEO DARI MENU ADMIN
         function extractVideoId(url) {
             const m = url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
             return m ? m[1] : (url.trim().length === 11 ? url.trim() : null);
         }
-        function changeVideo() {
+        function changeVideoFromMenu() {
             const current = document.getElementById('ytFrame').src;
             const url = prompt('Tempel URL / ID video YouTube:\n(Contoh: https://www.youtube.com/watch?v=xxxxxxx)', current);
             if (!url) return;
@@ -1049,10 +1040,6 @@
             document.getElementById('ytFrame').src = 'https://www.youtube.com/embed/' + id;
             localStorage.setItem('ytVideoId', id);
             showToast('Video berhasil diganti! 🎬');
-        }
-        function setupVideo() {
-            const saved = localStorage.getItem('ytVideoId');
-            if (saved) document.getElementById('ytFrame').src = 'https://www.youtube.com/embed/' + saved;
         }
 
         function init() {
@@ -1095,7 +1082,11 @@
             });
         }
 
-        // ✅ addAccountRow TANPA field keterangan baris
+        function setupVideo() {
+            const saved = localStorage.getItem('ytVideoId');
+            if (saved) document.getElementById('ytFrame').src = 'https://www.youtube.com/embed/' + saved;
+        }
+
         function addAccountRow(containerId, type, showDesc = true) {
             const container = document.getElementById(containerId);
             const row = document.createElement('div');
@@ -1189,7 +1180,6 @@
             }
         }
 
-        // ✅ readUmumRow TANPA description
         function readUmumRow(r) {
             const container = r.parentElement;
             const columnId = container.id;
@@ -1278,43 +1268,6 @@
                         }
                     }, 50);
                 }
-                return true;
-            } catch (e) { console.error('Error loading draft:', e); return false; }
-        }
-
-        function loadDraftUmum() {
-            const saved = localStorage.getItem('slipUmumDraft');
-            if (!saved) return false;
-            try {
-                const data = JSON.parse(saved);
-                if (data.date) { document.getElementById('date-umum-top').value = data.date; updateDateDisplay('umum'); }
-                if (data.desc) document.getElementById('desc-umum').value = data.desc;
-                if (data.amount) { document.getElementById('amount-umum').value = data.amount; updateTerbilang('umum'); }
-                if (data.modeDebet) { document.getElementById('mode-debet-umum').value = data.modeDebet; applyColumnMode('debet', 'umum'); }
-                if (data.modeKredit) { document.getElementById('mode-kredit-umum').value = data.modeKredit; applyColumnMode('kredit', 'umum'); }
-                if (data.debetRows && data.debetRows.length > 0) {
-                    document.getElementById('debet-accounts-umum').innerHTML = '';
-                    data.debetRows.forEach(row => {
-                        addAccountRow('debet-accounts-umum', 'umum', true);
-                        const lastRow = document.getElementById('debet-accounts-umum').lastElementChild;
-                        const select = lastRow.querySelector('.row-select');
-                        select.value = row.mode === 'coa' ? row.code : row.rekeningNumber;
-                        handleRowChange(select, 'umum');
-                        if (row.amount) { const amountInput = lastRow.querySelector('.row-amount'); if (amountInput) amountInput.value = row.amount.toLocaleString('id-ID'); }
-                    });
-                }
-                if (data.kreditRows && data.kreditRows.length > 0) {
-                    document.getElementById('kredit-accounts-umum').innerHTML = '';
-                    data.kreditRows.forEach(row => {
-                        addAccountRow('kredit-accounts-umum', 'umum', true);
-                        const lastRow = document.getElementById('kredit-accounts-umum').lastElementChild;
-                        const select = lastRow.querySelector('.row-select');
-                        select.value = row.mode === 'coa' ? row.code : row.rekeningNumber;
-                        handleRowChange(select, 'umum');
-                        if (row.amount) { const amountInput = lastRow.querySelector('.row-amount'); if (amountInput) amountInput.value = row.amount.toLocaleString('id-ID'); }
-                    });
-                }
-                updateTotals('umum');
                 return true;
             } catch (e) { console.error('Error loading draft:', e); return false; }
         }
