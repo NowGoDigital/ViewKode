@@ -1922,134 +1922,342 @@
 
         function closeRekImportModal() { document.getElementById('rek-import-modal').classList.remove('show'); pendingRekImportData = []; selectedRekImportMode = 'merge'; document.querySelectorAll('#rek-import-modal .import-option').forEach(o => o.classList.remove('selected')); document.querySelector('#rek-import-modal .import-option[data-mode="merge"]').classList.add('selected'); }
 
-        // ===== PASSWORD MODAL (UPLOAD) =====
-        function openPasswordModal() {
-            document.getElementById('upload-password').value = '';
-            document.getElementById('password-error').style.display = 'none';
-            document.getElementById('password-modal').classList.add('show');
-            setTimeout(() => document.getElementById('upload-password').focus(), 100);
-        }
+        // ===== UPLOAD EXCEL - ALUR LENGKAP =====
+let pendingUploadAction = null;  // 'coa' atau 'rekening'
+let pendingUploadFile = null;
+const UPLOAD_PASSWORD = 'admin123';
 
-        function closePasswordModal() {
-            document.getElementById('password-modal').classList.remove('show');
-            pendingUploadAction = null;
-            pendingUploadFile = null;
-            document.getElementById('file-info-box').style.display = 'none';
-        }
+// Trigger upload - buka file picker DULU
+function triggerCoaUpload() {
+    pendingUploadAction = 'coa';
+    document.getElementById('excel-upload').click();
+}
 
-        function verifyPassword() {
-            const input = document.getElementById('upload-password').value;
-            if (input === UPLOAD_PASSWORD) {
-                closePasswordModal();
-                processUploadedFile();
-            } else {
-                document.getElementById('password-error').style.display = 'block';
-                document.getElementById('upload-password').value = '';
-                document.getElementById('upload-password').focus();
-            }
-        }
+function triggerRekeningUpload() {
+    pendingUploadAction = 'rekening';
+    document.getElementById('rek-excel-upload').click();
+}
 
-        // ✅ BARU: Proses file setelah password benar
-        function processUploadedFile() {
-            if (!pendingUploadFile) return;
+// Handle file dipilih - tampilkan info + minta password
+function handleCoaUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    pendingUploadFile = file;
+    
+    // Tampilkan info file di modal password
+    document.getElementById('file-info-name').textContent = file.name;
+    document.getElementById('file-info-size').textContent = formatFileSize(file.size);
+    document.getElementById('file-info-source').textContent = 'Local Disk';
+    document.getElementById('file-info-box').style.display = 'block';
+    
+    // Buka modal password
+    openPasswordModal();
+    event.target.value = '';  // Reset input
+}
+
+function handleRekeningUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    pendingUploadFile = file;
+    
+    document.getElementById('file-info-name').textContent = file.name;
+    document.getElementById('file-info-size').textContent = formatFileSize(file.size);
+    document.getElementById('file-info-source').textContent = 'Local Disk';
+    document.getElementById('file-info-box').style.display = 'block';
+    
+    openPasswordModal();
+    event.target.value = '';
+}
+
+// Modal Password
+function openPasswordModal() {
+    document.getElementById('upload-password').value = '';
+    document.getElementById('password-error').style.display = 'none';
+    document.getElementById('password-modal').classList.add('show');
+    setTimeout(() => document.getElementById('upload-password').focus(), 100);
+}
+
+function closePasswordModal() {
+    document.getElementById('password-modal').classList.remove('show');
+    pendingUploadAction = null;
+    pendingUploadFile = null;
+    document.getElementById('file-info-box').style.display = 'none';
+}
+
+function verifyPassword() {
+    const input = document.getElementById('upload-password').value;
+    if (input === UPLOAD_PASSWORD) {
+        closePasswordModal();
+        processUploadedFile();  // ✅ Lanjut proses file
+    } else {
+        document.getElementById('password-error').style.display = 'block';
+        document.getElementById('upload-password').value = '';
+        document.getElementById('upload-password').focus();
+    }
+}
+
+// ✅ Proses file setelah password benar
+function processUploadedFile() {
+    if (!pendingUploadFile) {
+        showToast('Tidak ada file yang dipilih!', 'error');
+        return;
+    }
+    
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        try {
+            const data = new Uint8Array(e.target.result);
+            const workbook = XLSX.read(data, { type: 'array' });
+            const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+            const jsonData = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
             
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                try {
-                    const data = new Uint8Array(e.target.result);
-                    const workbook = XLSX.read(data, { type: 'array' });
-                    const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-                    const jsonData = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
-                    
-                    if (jsonData.length === 0) {
-                        showToast('File Excel kosong!', 'error');
-                        return;
-                    }
-                    
-                    // ✅ Setelah baca file, tampilkan preview import
-                    if (pendingUploadAction === 'coa') {
-                        processCoaData(jsonData);
-                    } else if (pendingUploadAction === 'rekening') {
-                        processRekeningData(jsonData);
-                    }
-                } catch (err) {
-                    showToast('Gagal membaca file Excel!', 'error');
-                }
-            };
-            reader.readAsArrayBuffer(pendingUploadFile);
-            pendingUploadFile = null;
+            if (jsonData.length === 0) {
+                showToast('File Excel kosong!', 'error');
+                return;
+            }
+            
+            // Validasi & tampilkan preview
+            if (pendingUploadAction === 'coa') {
+                processCoaData(jsonData);
+            } else if (pendingUploadAction === 'rekening') {
+                processRekeningData(jsonData);
+            }
+        } catch (err) {
+            console.error('Error:', err);
+            showToast('Gagal membaca file Excel! Pastikan format benar.', 'error');
         }
+    };
+    reader.readAsArrayBuffer(pendingUploadFile);
+    pendingUploadFile = null;
+}
 
-        function processCoaData(data) {
-            const validTypes = ['Aset', 'Kewajiban', 'Ekuitas', 'Modal', 'Pendapatan', 'Beban', 'Administratif'];
-            const validNormals = ['Debet', 'Kredit'];
-            const errors = []; const parsed = [];
-            data.forEach((row, idx) => {
-                const normalized = {};
-                Object.keys(row).forEach(key => {
-                    const k = key.trim().toLowerCase();
-                    if (k === 'kode') normalized.code = String(row[key]).trim();
-                    else if (k === 'nama akun' || k === 'nama') normalized.name = String(row[key]).trim();
-                    else if (k === 'nama buku besar' || k === 'buku besar') normalized.ledgerName = String(row[key]).trim();
-                    else if (k === 'tipe' || k === 'type') normalized.type = String(row[key]).trim();
-                    else if (k === 'normal' || k === 'saldo normal') normalized.normal = String(row[key]).trim();
-                });
-                const rowNum = idx + 2; const rowErrors = [];
-                if (!normalized.code) rowErrors.push('Kode kosong');
-                if (!normalized.name) rowErrors.push('Nama kosong');
-                if (!normalized.type) rowErrors.push('Tipe kosong');
-                else if (!validTypes.includes(normalized.type)) rowErrors.push(`Tipe '${normalized.type}' tidak valid`);
-                if (!normalized.normal) rowErrors.push('Normal kosong');
-                else if (!validNormals.includes(normalized.normal)) rowErrors.push(`Normal '${normalized.normal}' tidak valid`);
-                if (rowErrors.length > 0) errors.push({ row: rowNum, data: normalized, errors: rowErrors });
-                else parsed.push({ code: normalized.code, name: normalized.name, ledgerName: normalized.ledgerName || normalized.name, type: normalized.type, normal: normalized.normal });
+// Validasi data COA
+function processCoaData(data) {
+    const validTypes = ['Aset', 'Kewajiban', 'Ekuitas', 'Modal', 'Pendapatan', 'Beban', 'Administratif'];
+    const validNormals = ['Debet', 'Kredit'];
+    const errors = [];
+    const parsed = [];
+    
+    data.forEach((row, idx) => {
+        const normalized = {};
+        Object.keys(row).forEach(key => {
+            const k = key.trim().toLowerCase();
+            if (k === 'kode') normalized.code = String(row[key]).trim();
+            else if (k === 'nama akun' || k === 'nama') normalized.name = String(row[key]).trim();
+            else if (k === 'nama buku besar' || k === 'buku besar') normalized.ledgerName = String(row[key]).trim();
+            else if (k === 'tipe' || k === 'type') normalized.type = String(row[key]).trim();
+            else if (k === 'normal' || k === 'saldo normal') normalized.normal = String(row[key]).trim();
+        });
+        
+        const rowNum = idx + 2;
+        const rowErrors = [];
+        if (!normalized.code) rowErrors.push('Kode kosong');
+        if (!normalized.name) rowErrors.push('Nama kosong');
+        if (!normalized.type) rowErrors.push('Tipe kosong');
+        else if (!validTypes.includes(normalized.type)) rowErrors.push(`Tipe '${normalized.type}' tidak valid`);
+        if (!normalized.normal) rowErrors.push('Normal kosong');
+        else if (!validNormals.includes(normalized.normal)) rowErrors.push(`Normal '${normalized.normal}' tidak valid`);
+        
+        if (rowErrors.length > 0) {
+            errors.push({ row: rowNum, data: normalized, errors: rowErrors });
+        } else {
+            parsed.push({
+                code: normalized.code,
+                name: normalized.name,
+                ledgerName: normalized.ledgerName || normalized.name,
+                type: normalized.type,
+                normal: normalized.normal
             });
-            pendingImportData = { parsed, errors };
-            showImportPreview(parsed, errors);
         }
+    });
+    
+    pendingImportData = { parsed, errors };
+    showImportPreview(parsed, errors);
+}
 
-        function showImportPreview(parsed, errors) {
-            const totalRows = parsed.length + errors.length;
-            const existingCount = parsed.filter(p => coaDatabase.find(c => c.code === p.code)).length;
-            const newCount = parsed.length - existingCount;
-            document.getElementById('import-summary').innerHTML = `
-                <div class="stat-row"><span>Total baris di Excel:</span><span><strong>${totalRows}</strong></span></div>
-                <div class="stat-row"><span>✅ Data valid:</span><span class="stat-ok"><strong>${parsed.length}</strong></span></div>
-                <div class="stat-row"><span>➕ Akun baru:</span><span class="stat-ok"><strong>${newCount}</strong></span></div>
-                <div class="stat-row"><span>⚠️ Kode sudah ada:</span><span class="stat-skip"><strong>${existingCount}</strong></span></div>
-                <div class="stat-row"><span>❌ Baris error:</span><span class="stat-err"><strong>${errors.length}</strong></span></div>`;
-            let previewHtml = '<table class="preview-table"><thead><tr><th>Row</th><th>Kode</th><th>Nama</th><th>Buku Besar</th><th>Tipe</th><th>Status</th></tr></thead><tbody>';
-            parsed.forEach(p => {
-                const exists = coaDatabase.find(c => c.code === p.code);
-                previewHtml += `<tr><td>-</td><td>${p.code}</td><td>${p.name}</td><td>${p.ledgerName || '-'}</td><td>${p.type}</td><td class="stat-${exists ? 'skip' : 'ok'}">${exists ? '⚠️ Sudah ada' : '✅ Baru'}</td></tr>`;
-            });
-            errors.forEach(e => { previewHtml += `<tr class="error-row"><td>${e.row}</td><td>${e.data.code || '-'}</td><td>${e.data.name || '-'}</td><td>-</td><td>${e.data.type || '-'}</td><td class="stat-err">❌ ${e.errors.join(', ')}</td></tr>`; });
-            previewHtml += '</tbody></table>';
-            document.getElementById('import-preview').innerHTML = previewHtml;
-            document.getElementById('import-modal').classList.add('show');
+// Validasi data Rekening
+function processRekeningData(data) {
+    const errors = [];
+    const parsed = [];
+    
+    data.forEach((row, idx) => {
+        const normalized = {};
+        Object.keys(row).forEach(key => {
+            const k = key.trim().toLowerCase();
+            if (k === 'no rekening' || k === 'nomor rekening' || k === 'nomor' || k === 'no') {
+                normalized.number = String(row[key]).trim();
+            }
+            else if (k === 'nama pemilik rekening' || k === 'nama pemilik' || k === 'nama') {
+                normalized.name = String(row[key]).trim();
+            }
+            else if (k === 'nama buku besar' || k === 'buku besar') {
+                normalized.ledgerName = String(row[key]).trim();
+            }
+        });
+        
+        const rowNum = idx + 2;
+        const rowErrors = [];
+        if (!normalized.number) rowErrors.push('No. Rekening kosong');
+        if (!normalized.name) rowErrors.push('Nama Pemilik kosong');
+        
+        if (rowErrors.length > 0) {
+            errors.push({ row: rowNum, data: normalized, errors: rowErrors });
+        } else {
+            const ledgerName = normalized.ledgerName || `Rekening a.n. ${normalized.name}`;
+            parsed.push({ number: normalized.number, name: normalized.name, ledgerName });
         }
+    });
+    
+    pendingRekImportData = { parsed, errors };
+    showRekImportPreview(parsed, errors);
+}
 
-        function selectImportMode(mode, el) { selectedImportMode = mode; document.querySelectorAll('#import-modal .import-option').forEach(o => o.classList.remove('selected')); el.classList.add('selected'); }
+// Preview Import COA
+function showImportPreview(parsed, errors) {
+    const totalRows = parsed.length + errors.length;
+    const existingCount = parsed.filter(p => coaDatabase.find(c => c.code === p.code)).length;
+    const newCount = parsed.length - existingCount;
+    
+    document.getElementById('import-summary').innerHTML = `
+        <div class="stat-row"><span>Total baris di Excel:</span><span><strong>${totalRows}</strong></span></div>
+        <div class="stat-row"><span>✅ Data valid:</span><span class="stat-ok"><strong>${parsed.length}</strong></span></div>
+        <div class="stat-row"><span>➕ Akun baru:</span><span class="stat-ok"><strong>${newCount}</strong></span></div>
+        <div class="stat-row"><span>⚠️ Kode sudah ada:</span><span class="stat-skip"><strong>${existingCount}</strong></span></div>
+        <div class="stat-row"><span>❌ Baris error:</span><span class="stat-err"><strong>${errors.length}</strong></span></div>`;
+    
+    let previewHtml = '<table class="preview-table"><thead><tr><th>Row</th><th>Kode</th><th>Nama</th><th>Buku Besar</th><th>Tipe</th><th>Status</th></tr></thead><tbody>';
+    parsed.forEach(p => {
+        const exists = coaDatabase.find(c => c.code === p.code);
+        previewHtml += `<tr><td>-</td><td>${p.code}</td><td>${p.name}</td><td>${p.ledgerName || '-'}</td><td>${p.type}</td><td class="stat-${exists ? 'skip' : 'ok'}">${exists ? '⚠️ Sudah ada' : '✅ Baru'}</td></tr>`;
+    });
+    errors.forEach(e => {
+        previewHtml += `<tr class="error-row"><td>${e.row}</td><td>${e.data.code || '-'}</td><td>${e.data.name || '-'}</td><td>-</td><td>${e.data.type || '-'}</td><td class="stat-err">❌ ${e.errors.join(', ')}</td></tr>`;
+    });
+    previewHtml += '</tbody></table>';
+    
+    document.getElementById('import-preview').innerHTML = previewHtml;
+    document.getElementById('import-modal').classList.add('show');
+}
 
-        function confirmImport() {
-            const { parsed, errors } = pendingImportData;
-            let added = 0, skipped = 0;
-            if (selectedImportMode === 'replace') { coaDatabase = parsed.map(p => ({ ...p })); added = parsed.length; }
-            else { parsed.forEach(p => { const idx = coaDatabase.findIndex(c => c.code === p.code); if (idx >= 0) skipped++; else { coaDatabase.push({ ...p }); added++; } }); }
-            localStorage.setItem('coaDatabase', JSON.stringify(coaDatabase));
-            closeImportModal();
-            renderCoaTable();
-            updateDashboardStats();
-            renderHeaderPick('debet', 'debet');
-            renderHeaderPick('kredit', 'debet');
-            let msg = `Import selesai! ✅ ${added} akun ditambah.`;
-            if (skipped > 0) msg += ` ⚠️ ${skipped} di-skip.`;
-            if (errors.length > 0) msg += ` ❌ ${errors.length} error.`;
-            showToast(msg, errors.length > 0 ? 'warning' : 'success');
-        }
+// Preview Import Rekening
+function showRekImportPreview(parsed, errors) {
+    const totalRows = parsed.length + errors.length;
+    const existingCount = parsed.filter(p => rekeningDatabase.find(r => r.number === p.number)).length;
+    const newCount = parsed.length - existingCount;
+    
+    document.getElementById('rek-import-summary').innerHTML = `
+        <div class="stat-row"><span>Total baris di Excel:</span><span><strong>${totalRows}</strong></span></div>
+        <div class="stat-row"><span>✅ Data valid:</span><span class="stat-ok"><strong>${parsed.length}</strong></span></div>
+        <div class="stat-row"><span>➕ Rekening baru:</span><span class="stat-ok"><strong>${newCount}</strong></span></div>
+        <div class="stat-row"><span>⚠️ Nomor sudah ada:</span><span class="stat-skip"><strong>${existingCount}</strong></span></div>
+        <div class="stat-row"><span>❌ Baris error:</span><span class="stat-err"><strong>${errors.length}</strong></span></div>`;
+    
+    let previewHtml = '<table class="preview-table"><thead><tr><th>Row</th><th>No. Rekening</th><th>Nama Pemilik</th><th>Nama Buku Besar</th><th>Status</th></tr></thead><tbody>';
+    parsed.forEach(p => {
+        const exists = rekeningDatabase.find(r => r.number === p.number);
+        previewHtml += `<tr><td>-</td><td>${p.number}</td><td>${p.name}</td><td>${p.ledgerName}</td><td class="stat-${exists ? 'skip' : 'ok'}">${exists ? '⚠️ Sudah ada' : '✅ Baru'}</td></tr>`;
+    });
+    errors.forEach(e => {
+        previewHtml += `<tr class="error-row"><td>${e.row}</td><td>${e.data.number || '-'}</td><td>${e.data.name || '-'}</td><td>-</td><td class="stat-err">❌ ${e.errors.join(', ')}</td></tr>`;
+    });
+    previewHtml += '</tbody></table>';
+    
+    document.getElementById('rek-import-preview').innerHTML = previewHtml;
+    document.getElementById('rek-import-modal').classList.add('show');
+}
 
-        function closeImportModal() { document.getElementById('import-modal').classList.remove('show'); pendingImportData = []; selectedImportMode = 'merge'; document.querySelectorAll('#import-modal .import-option').forEach(o => o.classList.remove('selected')); document.querySelector('#import-modal .import-option[data-mode="merge"]').classList.add('selected'); }
+// Konfirmasi Import COA
+function selectImportMode(mode, el) {
+    selectedImportMode = mode;
+    document.querySelectorAll('#import-modal .import-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+}
 
+function confirmImport() {
+    const { parsed, errors } = pendingImportData;
+    let added = 0, skipped = 0;
+    
+    if (selectedImportMode === 'replace') {
+        coaDatabase = parsed.map(p => ({ ...p }));
+        added = parsed.length;
+    } else {
+        parsed.forEach(p => {
+            const idx = coaDatabase.findIndex(c => c.code === p.code);
+            if (idx >= 0) skipped++;
+            else { coaDatabase.push({ ...p }); added++; }
+        });
+    }
+    
+    localStorage.setItem('coaDatabase', JSON.stringify(coaDatabase));
+    closeImportModal();
+    renderCoaTable();
+    updateDashboardStats();
+    renderHeaderPick('debet', 'debet');
+    renderHeaderPick('kredit', 'debet');
+    
+    let msg = `Import selesai! ✅ ${added} akun ditambah.`;
+    if (skipped > 0) msg += ` ⚠️ ${skipped} di-skip.`;
+    if (errors.length > 0) msg += ` ❌ ${errors.length} error.`;
+    showToast(msg, errors.length > 0 ? 'warning' : 'success');
+}
+
+function closeImportModal() {
+    document.getElementById('import-modal').classList.remove('show');
+    pendingImportData = [];
+    selectedImportMode = 'merge';
+    document.querySelectorAll('#import-modal .import-option').forEach(o => o.classList.remove('selected'));
+    document.querySelector('#import-modal .import-option[data-mode="merge"]').classList.add('selected');
+}
+
+// Konfirmasi Import Rekening
+function selectRekImportMode(mode, el) {
+    selectedRekImportMode = mode;
+    document.querySelectorAll('#rek-import-modal .import-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+}
+
+function confirmRekImport() {
+    const { parsed, errors } = pendingRekImportData;
+    let added = 0, skipped = 0;
+    
+    if (selectedRekImportMode === 'replace') {
+        rekeningDatabase = parsed.map(p => ({ ...p }));
+        added = parsed.length;
+    } else {
+        parsed.forEach(p => {
+            const idx = rekeningDatabase.findIndex(r => r.number === p.number);
+            if (idx >= 0) skipped++;
+            else { rekeningDatabase.push({ ...p }); added++; }
+        });
+    }
+    
+    localStorage.setItem('rekeningDatabase', JSON.stringify(rekeningDatabase));
+    closeRekImportModal();
+    renderRekeningTable();
+    updateDashboardStats();
+    renderHeaderPick('debet', 'debet');
+    renderHeaderPick('kredit', 'debet');
+    
+    let msg = `Import selesai! ✅ ${added} rekening ditambah.`;
+    if (skipped > 0) msg += ` ⚠️ ${skipped} di-skip.`;
+    if (errors.length > 0) msg += ` ❌ ${errors.length} error.`;
+    showToast(msg, errors.length > 0 ? 'warning' : 'success');
+}
+
+function closeRekImportModal() {
+    document.getElementById('rek-import-modal').classList.remove('show');
+    pendingRekImportData = [];
+    selectedRekImportMode = 'merge';
+    document.querySelectorAll('#rek-import-modal .import-option').forEach(o => o.classList.remove('selected'));
+    document.querySelector('#rek-import-modal .import-option[data-mode="merge"]').classList.add('selected');
+}
+
+// Helper
+function formatFileSize(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(2) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+}
         // ===== PASSWORD MODAL (TAMBAH MANUAL) =====
         function openManualPasswordModal() {
             document.getElementById('manual-password').value = '';
