@@ -86,6 +86,16 @@
         body.sidebar-collapsed .sidebar-toggle { right: 50%; transform: translateX(50%); top: auto; bottom: 16px; }
         body.sidebar-collapsed .sidebar-toggle svg { transform: rotate(180deg); }
 
+        /* ✅ Tombol Edit Layout di sidebar */
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px solid rgba(212,175,55,0.2);
+        }
+        .sidebar-footer .nav-item a {
+            padding: 11px 12px 11px 14px;
+        }
+
         .hamburger { display: none; position: fixed; top: 16px; left: 16px; z-index: 200; background: var(--glass-bg); backdrop-filter: blur(10px); border: 1px solid var(--glass-border); padding: 11px; border-radius: 11px; cursor: pointer; color: var(--gold-light); }
 
         .main-content { margin-left: calc(var(--sidebar-width) + 32px); padding: 22px 30px; z-index: 10; position: relative; max-width: calc(100vw - var(--sidebar-width) - 48px); overflow-x: hidden; transition: margin-left 0.4s cubic-bezier(0.4,0,0.2,1), max-width 0.4s; }
@@ -143,70 +153,15 @@
         .rek-counter.invalid { color: var(--danger); }
         .rek-counter.valid { color: var(--success); }
 
-        /* ✅ BARU: Single row horizontal - field sejajar + auto width */
-        .single-row {
-            display: flex;
-            flex-direction: row;
-            gap: 8px;
-            align-items: flex-start;
-        }
-        .single-row .field-group-main {
-            flex: 1;
-            min-width: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-        .single-row .field-group-ledger {
-            flex: 0 0 auto;  /* ✅ Auto width sesuai konten */
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-        .single-row .field-box {
-            padding: 8px 11px;
-            background: rgba(212,175,55,0.06);
-            border: 1px solid var(--glass-border);
-            border-radius: 8px;
-            color: var(--gold-light);
-            font-size: 0.83rem;
-            font-weight: 600;
-            font-style: italic;
-            min-height: 36px;
-            display: flex;
-            align-items: center;
-            word-break: break-word;
-        }
-        .single-row .field-group-main .field-box {
-            width: 100%;
-        }
-        .single-row .field-group-ledger .field-box {
-            white-space: nowrap;  /* ✅ Tidak wrap, lebar sesuai teks */
-            width: max-content;   /* ✅ Auto width */
-            min-width: 100px;     /* Minimal width */
-        }
-        .single-row .field-box.empty {
-            background: rgba(10,26,47,0.3);
-            border-color: var(--glass-border-soft);
-            color: var(--text-secondary);
-            font-style: normal;
-        }
-        .single-row .field-label {
-            font-size: 0.62rem;
-            color: var(--text-secondary);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            font-weight: 600;
-        }
-        /* Label dummy untuk alignment */
-        .single-row .field-label-dummy {
-            font-size: 0.62rem;
-            visibility: hidden;  /* ✅ Invisible tapi tetap occupy space */
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            font-weight: 600;
-            height: 12px;
-        }
+        .single-row { display: flex; flex-direction: row; gap: 8px; align-items: flex-start; }
+        .single-row .field-group-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+        .single-row .field-group-ledger { flex: 0 0 auto; display: flex; flex-direction: column; gap: 4px; }
+        .single-row .field-box { padding: 8px 11px; background: rgba(212,175,55,0.06); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--gold-light); font-size: 0.83rem; font-weight: 600; font-style: italic; min-height: 36px; display: flex; align-items: center; word-break: break-word; }
+        .single-row .field-group-main .field-box { width: 100%; }
+        .single-row .field-group-ledger .field-box { white-space: nowrap; width: max-content; min-width: 100px; }
+        .single-row .field-box.empty { background: rgba(10,26,47,0.3); border-color: var(--glass-border-soft); color: var(--text-secondary); font-style: normal; }
+        .single-row .field-label { font-size: 0.62rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+        .single-row .field-label-dummy { font-size: 0.62rem; visibility: hidden; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; height: 12px; }
 
         .account-row { display: flex; gap: 6px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 5px; padding-bottom: 7px; border-bottom: 1px dashed rgba(212,175,55,0.12); }
         .account-row:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
@@ -249,8 +204,6 @@
         .btn-warning:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(212,175,55,0.4); }
         .btn-print { background: linear-gradient(135deg, #3a6ea5, #1d4e89); color: white; border: 1px solid var(--glass-border); }
         .btn-print:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(29,78,137,0.5); }
-        .btn-layout { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--navy-1); box-shadow: 0 4px 14px rgba(212,175,55,0.3); }
-        .btn-layout:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(212,175,55,0.45); }
 
         .coa-card { background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 16px; padding: 18px; box-shadow: 0 8px 28px rgba(0,0,0,0.28); overflow: hidden; }
         .coa-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 10px; flex-wrap: wrap; }
@@ -403,6 +356,17 @@
             <li class="nav-item" data-view="rekening"><a title="Rekening Tabungan"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg><span>Rekening Tabungan</span></a></li>
             <li class="nav-item" data-view="history"><a title="Riwayat Transaksi"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span>Riwayat Transaksi</span></a></li>
         </ul>
+        <!-- ✅ Tombol Edit Layout di sidebar paling bawah -->
+        <div class="sidebar-footer">
+            <ul class="nav-menu" style="flex: none;">
+                <li class="nav-item" id="nav-edit-layout" title="Edit Layout Cetak">
+                    <a onclick="openLayoutEditor()">
+                        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                        <span>Edit Layout</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
     </aside>
 
     <main class="main-content">
@@ -422,7 +386,7 @@
                     Selamat datang di <strong style="color: var(--gold-light);">SmartVoucher</strong>!<br>
                     • <strong style="color: var(--success);">Slip Debet</strong> — transaksi sederhana (1 akun debet vs 1 akun kredit)<br>
                     • <strong style="color: var(--warning);">Slip Umum</strong> — transaksi kompleks (multi akun debet/kredit)<br><br>
-                    💡 Coba hover menu sidebar untuk lihat efek glassmorphism premium!
+                    💡 Klik <strong style="color: var(--gold-light);">💾 Save</strong> untuk simpan data input. Data akan otomatis di-load saat refresh.
                 </p>
             </div>
         </div>
@@ -433,7 +397,7 @@
                 <div><h1 class="page-title">Slip Debet</h1><p class="page-subtitle">Voucher transaksi sederhana (1 Debet ↔ 1 Kredit)</p></div>
                 <div style="display: flex; gap: 10px;">
                     <button class="btn btn-secondary" onclick="resetForm('debet')">🔄 Reset</button>
-                    <button class="btn btn-layout" onclick="openLayoutEditor()">⚙️ Edit Layout</button>
+                    <button class="btn btn-primary" onclick="saveDraft()">💾 Save</button>
                     <button class="btn btn-print" onclick="printVoucher('debet')">🖨️ Print</button>
                 </div>
             </div>
@@ -480,7 +444,6 @@
                                 <div id="pick-container-debet-debet"></div>
                             </div>
                         </div>
-                        <!-- ✅ BARU: Sejajar + auto width -->
                         <div class="single-row" id="debet-accounts-debet">
                             <div class="field-group-main">
                                 <div class="field-label">Nama Akun / Pemilik</div>
@@ -503,7 +466,6 @@
                                 <div id="pick-container-kredit-debet"></div>
                             </div>
                         </div>
-                        <!-- ✅ BARU: Sejajar + auto width -->
                         <div class="single-row" id="kredit-accounts-debet">
                             <div class="field-group-main">
                                 <div class="field-label">Nama Akun / Pemilik</div>
@@ -883,6 +845,102 @@
             if (ledgerField) { ledgerField.textContent = '-'; ledgerField.classList.add('empty'); }
         }
 
+        // ✅ FUNGSI SAVE DRAFT - Simpan semua data input Slip Debet ke localStorage
+        function saveDraft() {
+            const debetData = readDebetRow('debet', 'debet');
+            const kreditData = readDebetRow('kredit', 'debet');
+
+            const draftData = {
+                date: document.getElementById('date-debet-top').value,
+                desc: document.getElementById('desc-debet').value,
+                amount: document.getElementById('amount-debet').value,
+                modeDebet: document.getElementById('mode-debet-debet').value,
+                modeKredit: document.getElementById('mode-kredit-debet').value,
+                pickDebet: debetData ? (debetData.mode === 'coa' ? debetData.code : debetData.rekeningNumber) : '',
+                pickKredit: kreditData ? (kreditData.mode === 'coa' ? kreditData.code : kreditData.rekeningNumber) : '',
+                savedAt: new Date().toISOString()
+            };
+
+            localStorage.setItem('slipDebetDraft', JSON.stringify(draftData));
+            showToast('Data berhasil disimpan! 💾 Data akan otomatis di-load saat refresh.');
+        }
+
+        // ✅ FUNGSI LOAD DRAFT - Restore data dari localStorage
+        function loadDraft() {
+            const saved = localStorage.getItem('slipDebetDraft');
+            if (!saved) return false;
+
+            try {
+                const data = JSON.parse(saved);
+
+                // Restore tanggal
+                if (data.date) {
+                    document.getElementById('date-debet-top').value = data.date;
+                    updateDateDisplay('debet');
+                }
+
+                // Restore deskripsi
+                if (data.desc) {
+                    document.getElementById('desc-debet').value = data.desc;
+                }
+
+                // Restore nominal
+                if (data.amount) {
+                    document.getElementById('amount-debet').value = data.amount;
+                    updateTerbilang('debet');
+                }
+
+                // Restore mode debet
+                if (data.modeDebet) {
+                    document.getElementById('mode-debet-debet').value = data.modeDebet;
+                    applyColumnMode('debet', 'debet');
+                    // Restore pick debet setelah mode diterapkan
+                    setTimeout(() => {
+                        if (data.pickDebet) {
+                            const pickEl = document.getElementById('pick-debet-debet');
+                            if (pickEl) {
+                                if (data.modeDebet === 'coa') {
+                                    pickEl.value = data.pickDebet;
+                                    handleHeaderPick('debet', 'debet');
+                                } else {
+                                    pickEl.value = data.pickDebet;
+                                    // Trigger input event untuk auto-fill
+                                    const event = new Event('input');
+                                    pickEl.dispatchEvent(event);
+                                }
+                            }
+                        }
+                    }, 50);
+                }
+
+                // Restore mode kredit
+                if (data.modeKredit) {
+                    document.getElementById('mode-kredit-debet').value = data.modeKredit;
+                    applyColumnMode('kredit', 'debet');
+                    setTimeout(() => {
+                        if (data.pickKredit) {
+                            const pickEl = document.getElementById('pick-kredit-debet');
+                            if (pickEl) {
+                                if (data.modeKredit === 'coa') {
+                                    pickEl.value = data.pickKredit;
+                                    handleHeaderPick('kredit', 'debet');
+                                } else {
+                                    pickEl.value = data.pickKredit;
+                                    const event = new Event('input');
+                                    pickEl.dispatchEvent(event);
+                                }
+                            }
+                        }
+                    }, 50);
+                }
+
+                return true;
+            } catch (e) {
+                console.error('Error loading draft:', e);
+                return false;
+            }
+        }
+
         function init() {
             const today = new Date().toISOString().split('T')[0];
             document.getElementById('date-debet-top').value = today;
@@ -899,6 +957,12 @@
             updateDashboardStats();
             setupAmountInputs();
             setupSidebarToggle();
+
+            // ✅ Load draft data saat init
+            const loaded = loadDraft();
+            if (loaded) {
+                console.log('Draft data loaded from localStorage');
+            }
         }
 
         function setupAmountInputs() {
@@ -921,7 +985,7 @@
             });
         }
 
-        document.querySelectorAll('.nav-item').forEach(item => {
+        document.querySelectorAll('.nav-item[data-view]').forEach(item => {
             item.addEventListener('click', () => {
                 document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
                 item.classList.add('active');
@@ -1084,6 +1148,8 @@
                 renderHeaderPick('debet', 'debet');
                 renderHeaderPick('kredit', 'debet');
                 ['debet-name-debet','debet-ledger-debet','kredit-name-debet','kredit-ledger-debet'].forEach(id => { const el = document.getElementById(id); if (el) { el.textContent = '-'; el.classList.add('empty'); } });
+                // Hapus draft saat reset
+                localStorage.removeItem('slipDebetDraft');
             } else {
                 document.getElementById(`debet-accounts-${type}`).innerHTML = '';
                 document.getElementById(`kredit-accounts-${type}`).innerHTML = '';
