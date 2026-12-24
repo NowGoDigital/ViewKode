@@ -755,7 +755,7 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
         </div>
         <div id="password-error" style="color: var(--danger); font-size: 0.82rem; margin-bottom: 10px; display: none;">❌ Password salah!</div>
         <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
-            <button class="btn btn-secondary" onclick="closePasswordModal()">Batal</button>
+            <button class="btn btn-secondary" onclick="cancelPasswordModal()">Batal</button>
             <button class="btn btn-primary" onclick="verifyPassword()">🔓 Verifikasi</button>
         </div>
     </div>
@@ -1548,7 +1548,7 @@ function triggerCoaUpload() {
 
 function handleCoaUpload(event) {
     const file = event.target.files[0];
-    if (!file) return;
+    if (!file) { pendingUploadAction = null; return; }
     pendingUploadFile = file;
     
     document.getElementById('file-info-name').textContent = file.name;
@@ -1705,7 +1705,7 @@ function triggerRekeningUpload() {
 
 function handleRekeningUpload(event) {
     const file = event.target.files[0];
-    if (!file) return;
+    if (!file) { pendingUploadAction = null; return; }
     pendingUploadFile = file;
     
     document.getElementById('file-info-name').textContent = file.name;
@@ -1717,7 +1717,7 @@ function handleRekeningUpload(event) {
     event.target.value = '';
 }
 
-// ===== UPLOAD EXCEL PROCESSING =====
+// ===== UPLOAD EXCEL PROCESSING (DIPERBAIKI) =====
 function openPasswordModal() {
     document.getElementById('upload-password').value = '';
     document.getElementById('password-error').style.display = 'none';
@@ -1725,18 +1725,39 @@ function openPasswordModal() {
     setTimeout(() => document.getElementById('upload-password').focus(), 100);
 }
 
+// ✅ closePasswordModal HANYA menutup modal, TIDAK reset data
 function closePasswordModal() {
     document.getElementById('password-modal').classList.remove('show');
+    document.getElementById('file-info-box').style.display = 'none';
+}
+
+// ✅ cancelPasswordModal untuk tombol Batal (reset data di sini)
+function cancelPasswordModal() {
+    closePasswordModal();
     pendingUploadAction = null;
     pendingUploadFile = null;
-    document.getElementById('file-info-box').style.display = 'none';
 }
 
 function verifyPassword() {
     const input = document.getElementById('upload-password').value;
     if (input === UPLOAD_PASSWORD) {
+        // ✅ Simpan data ke variable lokal SEBELUM menutup modal
+        const file = pendingUploadFile;
+        const action = pendingUploadAction;
+        
+        // Tutup modal (tanpa reset data)
         closePasswordModal();
-        processUploadedFile();
+        
+        // Reset global variable
+        pendingUploadAction = null;
+        pendingUploadFile = null;
+        
+        // ✅ Proses file dengan data lokal
+        if (!file) {
+            showToast('Tidak ada file yang dipilih!', 'error');
+            return;
+        }
+        processExcelFile(file, action);
     } else {
         document.getElementById('password-error').style.display = 'block';
         document.getElementById('upload-password').value = '';
@@ -1744,12 +1765,8 @@ function verifyPassword() {
     }
 }
 
-function processUploadedFile() {
-    if (!pendingUploadFile) {
-        showToast('Tidak ada file yang dipilih!', 'error');
-        return;
-    }
-    
+// ✅ Fungsi baru: proses file dengan parameter eksplisit (tidak bergantung global variable)
+function processExcelFile(file, action) {
     const reader = new FileReader();
     reader.onload = (e) => {
         try {
@@ -1763,18 +1780,18 @@ function processUploadedFile() {
                 return;
             }
             
-            if (pendingUploadAction === 'coa') {
+            if (action === 'coa') {
                 processCoaData(jsonData);
-            } else if (pendingUploadAction === 'rekening') {
+            } else if (action === 'rekening') {
                 processRekeningData(jsonData);
             }
         } catch (err) {
             console.error('Error:', err);
-            showToast('Gagal membaca file Excel! Pastikan format benar.', 'error');
+            showToast('Gagal membaca file Excel! Pastikan format benar (.xlsx/.xls/.csv).', 'error');
         }
     };
-    reader.readAsArrayBuffer(pendingUploadFile);
-    pendingUploadFile = null;
+    reader.onerror = () => showToast('Gagal membaca file!', 'error');
+    reader.readAsArrayBuffer(file);
 }
 
 function processCoaData(data) {
@@ -2008,10 +2025,11 @@ function closeManualPasswordModal() {
 function verifyManualPassword() {
     const input = document.getElementById('manual-password').value;
     if (input === UPLOAD_PASSWORD) {
+        const action = pendingManualAction;
         closeManualPasswordModal();
-        if (pendingManualAction === 'coa') {
+        if (action === 'coa') {
             openCoaModal();
-        } else if (pendingManualAction === 'rekening') {
+        } else if (action === 'rekening') {
             openRekeningModal();
         }
     } else {
