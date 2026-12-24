@@ -196,28 +196,30 @@
         .dash-guide .feat-item { display: flex; align-items: flex-start; gap: 8px; margin: 4px 0; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; }
         .dash-guide .feat-icon { flex-shrink: 0; margin-top: 2px; font-size: 0.7rem; }
 
-        /* ✅ VIDEO CARD - UKURAN 720px CENTER */
-        .video-card {
-            background: var(--glass-bg); backdrop-filter: blur(20px);
-            border: none;
-            border-radius: 16px;
-            padding: 10px 0;
-            box-shadow: 0 8px 28px rgba(0,0,0,0.25);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        .video-frame {
-            position: relative;
-            width: 100%;
-            max-width: 720px;
-            margin: 0 auto;
-            aspect-ratio: 16 / 9;
-            border-radius: 16px;
-            overflow: hidden;
-            background: #0a1a2f;
-            box-shadow: 0 12px 32px rgba(0,0,0,0.4);
-        }
+        /* ✅ BARU: Section = Ukuran Video (tanpa ruang kosong) */
+.video-card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    box-shadow: none;
+    border: none;
+    border-radius: 0;
+    backdrop-filter: none;
+}
+.video-frame {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #0a1a2f;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+}
         .video-frame iframe {
             position: absolute;
             inset: 0;
@@ -526,11 +528,14 @@
                 </div>
             </div>
 
-            <!-- Video Tutorial - ukuran 720px center -->
-            <div class="video-card">
-                <div class="video-frame">
-                    <iframe id="ytFrame" src="https://www.youtube.com/embed/3d69l9d4wZ0" title="Tutorial SmartVoucher" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                </div>
+            <!-- Video Tutorial - section pas dengan ukuran video -->
+            <div class="video-frame">
+                <iframe id="ytFrame" 
+                   src="https://www.youtube.com/embed/3d69l9d4wZ0" 
+                   title="Tutorial SmartVoucher" 
+                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; 
+                   gyroscope; picture-in-picture" 
+                   allowfullscreen></iframe>
             </div>
         </div>
 
