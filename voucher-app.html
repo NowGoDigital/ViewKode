@@ -46,11 +46,20 @@
         .sidebar { position: fixed; top: 16px; left: 16px; bottom: 16px; width: var(--sidebar-width); background: linear-gradient(180deg, rgba(58,90,127,0.65) 0%, rgba(42,74,111,0.7) 100%); backdrop-filter: blur(30px) saturate(180%); -webkit-backdrop-filter: blur(30px) saturate(180%); border: 1px solid rgba(244,212,124,0.35); border-radius: 20px; padding: 20px 14px; display: flex; flex-direction: column; z-index: 100; box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.1) inset, 0 1px 0 rgba(244,212,124,0.4) inset; transition: width 0.4s cubic-bezier(0.4,0,0.2,1); overflow: hidden; }
         .logo { display: flex; align-items: center; gap: 12px; padding: 0 8px 18px; margin-bottom: 16px; position: relative; }
         .logo::after { content: ''; position: absolute; bottom: 0; left: 8px; right: 8px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: 0.6; }
-        .logo-icon { width: 42px; height: 42px; background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--navy-1); font-size: 1.1rem; flex-shrink: 0; box-shadow: 0 0 25px rgba(244,212,124,0.6), 0 0 50px rgba(244,212,124,0.3), inset 0 1px 0 rgba(255,255,255,0.5); position: relative; }
-        .logo-icon::before { content: ''; position: absolute; inset: 0; border-radius: 12px; background: linear-gradient(135deg, rgba(255,255,255,0.5), transparent 50%); pointer-events: none; }
+        .logo-icon { width: 42px; height: 42px; background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--navy-1); font-size: 1.1rem; flex-shrink: 0; box-shadow: 0 0 25px rgba(244,212,124,0.6), 0 0 50px rgba(244,212,124,0.3), inset 0 1px 0 rgba(255,255,255,0.5); position: relative; cursor: pointer; overflow: hidden; transition: var(--transition); }
+        .logo-icon:hover { transform: scale(1.08); box-shadow: 0 0 30px rgba(244,212,124,0.8); }
+        .logo-icon img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+        .logo-icon::before { content: ''; position: absolute; inset: 0; border-radius: 12px; background: linear-gradient(135deg, rgba(255,255,255,0.5), transparent 50%); pointer-events: none; z-index: 2; }
+        .logo-edit-badge { position: absolute; bottom: 1px; right: 1px; width: 16px; height: 16px; background: var(--navy-1); border: 1px solid var(--gold-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 3; opacity: 0; transition: opacity 0.3s; }
+        .logo-icon:hover .logo-edit-badge { opacity: 1; }
+        .logo-edit-badge svg { width: 9px; height: 9px; stroke: var(--gold-light); fill: none; stroke-width: 2.5; }
         .logo-text { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.3px; white-space: nowrap; transition: opacity 0.3s; background: linear-gradient(90deg, #fff 0%, var(--gold-light) 50%, var(--gold) 100%); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shimmerText 4s linear infinite; }
         @keyframes shimmerText { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
         body.sidebar-collapsed .logo-text { opacity: 0; pointer-events: none; }
+
+        .logo-reset { position: absolute; top: 2px; right: 38px; width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(248,113,113,0.5); background: rgba(248,113,113,0.2); color: var(--danger); font-size: 0.6rem; cursor: pointer; display: none; align-items: center; justify-content: center; z-index: 6; transition: var(--transition); }
+        .logo-reset:hover { background: var(--danger); color: white; }
+        .logo-reset.show { display: flex; }
 
         .sidebar-toggle { position: absolute; top: 10px; right: 6px; width: 26px; height: 26px; border-radius: 8px; border: 1px solid rgba(244,212,124,0.5); background: rgba(30,58,95,0.7); color: var(--gold-light); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); z-index: 5; backdrop-filter: blur(10px); }
         .sidebar-toggle:hover { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--navy-1); transform: scale(1.1); box-shadow: 0 0 15px rgba(244,212,124,0.6); }
@@ -85,6 +94,7 @@
         body.sidebar-collapsed .logo::after { display: none; }
         body.sidebar-collapsed .sidebar-toggle { right: 50%; transform: translateX(50%); top: auto; bottom: 16px; }
         body.sidebar-collapsed .sidebar-toggle svg { transform: rotate(180deg); }
+        body.sidebar-collapsed .logo-reset { display: none !important; }
 
         .sidebar-footer { margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(244,212,124,0.3); }
         .sidebar-footer .nav-item a { padding: 11px 12px 11px 14px; }
@@ -95,6 +105,94 @@
         .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 12px; flex-wrap: wrap; }
         .page-title { font-size: 1.7rem; font-weight: 700; background: linear-gradient(90deg, #fff 30%, var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .page-subtitle { color: var(--text-secondary); font-size: 0.85rem; margin-top: 3px; }
+
+        /* ===== DASHBOARD BARU ===== */
+        .dash-hero {
+            display: flex; align-items: center; justify-content: space-between; gap: 20px;
+            background: linear-gradient(120deg, rgba(244,212,124,0.18) 0%, rgba(42,74,111,0.6) 45%, rgba(96,165,250,0.18) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            padding: 22px 26px;
+            margin-bottom: 18px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.12);
+            flex-wrap: wrap;
+        }
+        .dash-hero-left { display: flex; align-items: center; gap: 16px; }
+        .dash-hero-badge {
+            width: 52px; height: 52px; border-radius: 14px;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 25px rgba(244,212,124,0.5);
+            flex-shrink: 0;
+        }
+        .dash-hero-badge svg { width: 26px; height: 26px; stroke: var(--navy-1); fill: none; stroke-width: 2; }
+        .dash-hero-title { font-size: 1.35rem; font-weight: 700; background: linear-gradient(90deg, #fff, var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .dash-hero-sub { color: var(--text-secondary); font-size: 0.85rem; margin-top: 3px; }
+        .dash-stats { display: flex; gap: 14px; flex-wrap: wrap; }
+        .dash-stat {
+            background: rgba(30,58,95,0.5);
+            border: 1px solid var(--glass-border-soft);
+            border-radius: 14px;
+            padding: 14px 22px;
+            min-width: 130px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .dash-stat::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--gold-light), transparent); opacity: 0.7; }
+        .dash-stat:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+        .dash-stat .num { font-size: 1.9rem; font-weight: 800; line-height: 1.1; }
+        .dash-stat .lbl { font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; font-weight: 600; }
+        .dash-stat.coa .num { color: #c4b5fd; }
+        .dash-stat.rek .num { color: var(--rek-blue); }
+
+        .dash-grid { display: grid; grid-template-columns: 1fr 320px; gap: 18px; }
+        .video-card {
+            background: var(--glass-bg); backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border); border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3), inset 0 1px 0 rgba(244,212,124,0.15);
+        }
+        .video-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
+        .video-head h3 { font-size: 1rem; color: var(--gold-light); display: flex; align-items: center; gap: 8px; }
+        .video-frame {
+            position: relative; width: 100%; aspect-ratio: 16 / 9;
+            border-radius: 12px; overflow: hidden;
+            border: 1px solid var(--glass-border-soft);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+            background: #0a1a2f;
+        }
+        .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+        .video-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 10px; flex-wrap: wrap; }
+        .video-foot .hint { font-size: 0.75rem; color: var(--text-secondary); }
+
+        .actions-card {
+            background: var(--glass-bg); backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border); border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3), inset 0 1px 0 rgba(244,212,124,0.15);
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .actions-card h3 { font-size: 1rem; color: var(--gold-light); margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+        .quick-btn {
+            display: flex; align-items: center; gap: 12px;
+            padding: 13px 15px; border-radius: 12px;
+            background: rgba(30,58,95,0.45);
+            border: 1px solid var(--glass-border-soft);
+            color: var(--text-primary); font-size: 0.88rem; font-weight: 600;
+            cursor: pointer; transition: var(--transition); text-align: left; width: 100%;
+        }
+        .quick-btn:hover { background: rgba(244,212,124,0.12); border-color: var(--gold); color: var(--gold-light); transform: translateX(5px); box-shadow: 0 4px 15px rgba(0,0,0,0.25); }
+        .quick-btn .qi { width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1rem; }
+        .quick-btn .qi svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
+        .qi.gold { background: rgba(244,212,124,0.15); color: var(--gold-light); }
+        .qi.green { background: rgba(74,222,128,0.15); color: var(--success); }
+        .qi.red { background: rgba(248,113,113,0.15); color: var(--danger); }
+        .qi.purple { background: rgba(196,181,253,0.15); color: #c4b5fd; }
+        .qi.blue { background: rgba(96,165,250,0.15); color: var(--rek-blue); }
+        .quick-btn small { display: block; font-weight: 400; font-size: 0.72rem; color: var(--text-secondary); margin-top: 2px; }
 
         .voucher-card { background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 16px; padding: 18px; box-shadow: 0 8px 28px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.08) inset, inset 0 1px 0 rgba(244,212,124,0.15); margin-bottom: 16px; overflow: hidden; }
         .voucher-type { display: inline-block; padding: 5px 12px; border-radius: 18px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.5px; }
@@ -165,9 +263,6 @@
         .account-row .row-field.empty { background: rgba(30,58,95,0.35); border-color: var(--glass-border-soft); color: var(--text-secondary); font-style: normal; }
         .account-row .row-amount { flex: 0 0 105px; width: 105px; padding: 7px 9px; background: rgba(30,58,95,0.4); border: 1px solid var(--glass-border-soft); border-radius: 8px; color: var(--text-primary); font-size: 0.78rem; font-weight: 600; text-align: right; }
         .account-row .row-amount:focus { outline: none; border-color: var(--gold); }
-        .account-row .row-desc { flex: 1 1 100%; padding: 5px 9px; background: rgba(30,58,95,0.35); border: 1px solid var(--glass-border-soft); border-radius: 6px; color: var(--text-secondary); font-size: 0.73rem; margin-top: 4px; }
-        .account-row .row-desc::placeholder { color: rgba(240,245,255,0.4); }
-        .account-row .row-desc:focus { outline: none; border-color: var(--gold); color: var(--text-primary); }
 
         .btn-remove { width: 28px; height: 28px; border-radius: 7px; border: none; background: rgba(248,113,113,0.2); color: var(--danger); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); flex-shrink: 0; }
         .btn-remove:hover { background: rgba(248,113,113,0.35); }
@@ -193,8 +288,6 @@
         .btn-secondary:hover { background: rgba(244,212,124,0.15); border-color: var(--gold); color: var(--gold-light); }
         .btn-success { background: linear-gradient(135deg, #4ade80, #16a34a); color: white; }
         .btn-success:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(74,222,128,0.4); }
-        .btn-warning { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--navy-1); }
-        .btn-warning:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(244,212,124,0.5); }
         .btn-print { background: linear-gradient(135deg, #60a5fa, #2563eb); color: white; border: 1px solid var(--glass-border); }
         .btn-print:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(96,165,250,0.5); }
 
@@ -238,16 +331,6 @@
         .view { display: none; }
         .view.active { display: block; animation: fadeIn 0.3s; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-        .voucher-list-item { background: rgba(30,58,95,0.35); border: 1px solid var(--glass-border-soft); border-radius: 11px; padding: 13px 17px; margin-bottom: 9px; display: grid; grid-template-columns: auto 1fr auto auto auto; gap: 18px; align-items: center; transition: var(--transition); }
-        .voucher-list-item:hover { background: rgba(244,212,124,0.08); border-color: var(--glass-border); transform: translateX(4px); }
-        .vl-number { font-weight: 600; color: var(--gold-light); }
-        .vl-desc { font-size: 0.88rem; }
-        .vl-amount { font-weight: 700; color: var(--gold-light); }
-        .vl-date { color: var(--text-secondary); font-size: 0.83rem; }
-        .vl-status { padding: 4px 10px; border-radius: 11px; font-size: 0.68rem; font-weight: 600; white-space: nowrap; }
-        .vl-status.draft { background: rgba(251,191,36,0.2); color: var(--warning); }
-        .vl-status.posted { background: rgba(74,222,128,0.2); color: var(--success); }
 
         .import-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 15px 0; }
         .import-option { padding: 14px; background: rgba(30,58,95,0.35); border: 2px solid var(--glass-border-soft); border-radius: 11px; cursor: pointer; transition: var(--transition); }
@@ -305,7 +388,7 @@
             .view { display: none !important; }
         }
 
-        @media (max-width: 1200px) { .main-content { padding: 16px 20px; max-width: calc(100vw - var(--sidebar-width) - 30px); } .journal-grid { gap: 9px; } .journal-column { padding: 10px; } }
+        @media (max-width: 1200px) { .main-content { padding: 16px 20px; max-width: calc(100vw - var(--sidebar-width) - 30px); } .journal-grid { gap: 9px; } .journal-column { padding: 10px; } .dash-grid { grid-template-columns: 1fr; } }
         @media (max-width: 900px) {
             .hamburger { display: block; }
             .sidebar { left: -100%; top: 0; bottom: 0; border-radius: 0 18px 18px 0; }
@@ -313,7 +396,6 @@
             .main-content { margin-left: 0; padding: 70px 18px 18px; max-width: 100vw; }
             .voucher-info-grid { grid-template-columns: 1fr; }
             .journal-grid { grid-template-columns: 1fr; }
-            .voucher-list-item { grid-template-columns: 1fr 1fr; gap: 10px; }
             .coa-toolbar { flex-direction: column; align-items: stretch; }
             .coa-toolbar-left, .coa-toolbar-right { width: 100%; }
             .import-options { grid-template-columns: 1fr; }
@@ -326,6 +408,8 @@
             .single-row { flex-direction: column; }
             .single-row .field-group-main, .single-row .field-group-ledger { flex: 1 1 100%; }
             .single-row .field-group-ledger .field-box { width: 100%; white-space: normal; }
+            .dash-hero { flex-direction: column; align-items: flex-start; }
+            .dash-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -337,8 +421,14 @@
 
     <aside class="sidebar" id="sidebar">
         <div class="logo">
-            <div class="logo-icon">SV</div>
+            <label class="logo-icon" id="logoBox" title="Klik untuk ganti logo">
+                <span id="logoText">SV</span>
+                <img id="logoImg" alt="Logo" style="display:none;">
+                <input type="file" id="logoUpload" accept="image/*" style="display:none;">
+                <span class="logo-edit-badge"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></span>
+            </label>
             <span class="logo-text">SmartVoucher</span>
+            <button class="logo-reset" id="logoReset" title="Reset logo ke default">✕</button>
             <button class="sidebar-toggle" id="sidebarToggle" title="Minimize / Restore">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
             </button>
@@ -349,7 +439,6 @@
             <li class="nav-item" data-view="slip-umum"><a title="Slip Umum"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H5l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg><span>Slip Umum</span></a></li>
             <li class="nav-item" data-view="coa"><a title="Chart of Accounts"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg><span>Chart of Accounts</span></a></li>
             <li class="nav-item" data-view="rekening"><a title="Rekening Tabungan"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg><span>Rekening Tabungan</span></a></li>
-            <li class="nav-item" data-view="history"><a title="Riwayat Transaksi"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span>Riwayat Transaksi</span></a></li>
         </ul>
         <div class="sidebar-footer">
             <ul class="nav-menu" style="flex: none;">
@@ -364,24 +453,67 @@
     </aside>
 
     <main class="main-content">
-        <!-- DASHBOARD -->
+        <!-- ✅ DASHBOARD BARU -->
         <div class="view active" id="view-dashboard">
-            <div class="page-header"><div><h1 class="page-title">Dashboard</h1><p class="page-subtitle">Ringkasan aktivitas pembukuan Anda</p></div></div>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 20px;">
-                <div class="voucher-card" style="padding: 16px; margin-bottom:0;"><p style="color: var(--text-secondary); font-size: 0.78rem; margin-bottom: 6px;">Total Transaksi</p><h2 id="stat-total" style="font-size: 1.8rem; font-weight: 700; color: var(--gold-light);">0</h2></div>
-                <div class="voucher-card" style="padding: 16px; margin-bottom:0;"><p style="color: var(--text-secondary); font-size: 0.78rem; margin-bottom: 6px;">Slip Debet</p><h2 id="stat-debet" style="font-size: 1.8rem; font-weight: 700; color: var(--success);">0</h2></div>
-                <div class="voucher-card" style="padding: 16px; margin-bottom:0;"><p style="color: var(--text-secondary); font-size: 0.78rem; margin-bottom: 6px;">Slip Umum</p><h2 id="stat-umum" style="font-size: 1.8rem; font-weight: 700; color: var(--warning);">0</h2></div>
-                <div class="voucher-card" style="padding: 16px; margin-bottom:0;"><p style="color: var(--text-secondary); font-size: 0.78rem; margin-bottom: 6px;">Total Akun COA</p><h2 id="stat-coa" style="font-size: 1.8rem; font-weight: 700; color: #c4b5fd;">0</h2></div>
-                <div class="voucher-card" style="padding: 16px; margin-bottom:0;"><p style="color: var(--text-secondary); font-size: 0.78rem; margin-bottom: 6px;">Total Rekening</p><h2 id="stat-rekening" style="font-size: 1.8rem; font-weight: 700; color: var(--rek-blue);">0</h2></div>
+            <div class="dash-hero">
+                <div class="dash-hero-left">
+                    <div class="dash-hero-badge">
+                        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    </div>
+                    <div>
+                        <div class="dash-hero-title">Selamat Datang di SmartVoucher</div>
+                        <div class="dash-hero-sub">Sistem pembukuan modern — buat, simpan, dan cetak voucher dengan mudah</div>
+                    </div>
+                </div>
+                <div class="dash-stats">
+                    <div class="dash-stat coa">
+                        <div class="num" id="stat-coa">0</div>
+                        <div class="lbl">Total Akun COA</div>
+                    </div>
+                    <div class="dash-stat rek">
+                        <div class="num" id="stat-rekening">0</div>
+                        <div class="lbl">Total Rekening</div>
+                    </div>
+                </div>
             </div>
-            <div class="voucher-card">
-                <h3 style="margin-bottom: 12px;">📌 Panduan Cepat</h3>
-                <p style="color: var(--text-secondary); line-height: 1.7; font-size: 0.88rem;">
-                    Selamat datang di <strong style="color: var(--gold-light);">SmartVoucher</strong>!<br>
-                    • <strong style="color: var(--success);">Slip Debet</strong> — transaksi sederhana (1 akun debet vs 1 akun kredit)<br>
-                    • <strong style="color: var(--warning);">Slip Umum</strong> — transaksi kompleks (multi akun debet/kredit)<br><br>
-                    💡 Klik <strong style="color: var(--gold-light);">💾 Save</strong> untuk simpan data input. Data akan otomatis di-load saat refresh.
-                </p>
+
+            <div class="dash-grid">
+                <div class="video-card">
+                    <div class="video-head">
+                        <h3>🎬 Video Tutorial</h3>
+                        <button class="btn btn-secondary" style="padding: 8px 14px; font-size: 0.8rem;" onclick="changeVideo()">🔄 Ganti Video</button>
+                    </div>
+                    <div class="video-frame">
+                        <iframe id="ytFrame" src="https://www.youtube.com/embed/3d69l9d4wZ0" title="Tutorial SmartVoucher" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-foot">
+                        <span class="hint">💡 Klik <strong>Ganti Video</strong> untuk mengubah video tutorial sesuai kebutuhan Anda</span>
+                    </div>
+                </div>
+
+                <div class="actions-card">
+                    <h3>⚡ Aksi Cepat</h3>
+                    <button class="quick-btn" onclick="goView('slip-debet')">
+                        <span class="qi green"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></span>
+                        <span>Buat Slip Debet<small>Transaksi 1 Debet ↔ 1 Kredit</small></span>
+                    </button>
+                    <button class="quick-btn" onclick="goView('slip-umum')">
+                        <span class="qi gold"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H5l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span>
+                        <span>Buat Slip Umum<small>Transaksi multi akun</small></span>
+                    </button>
+                    <button class="quick-btn" onclick="goView('coa')">
+                        <span class="qi purple"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span>
+                        <span>Kelola COA<small>Chart of Accounts</small></span>
+                    </button>
+                    <button class="quick-btn" onclick="goView('rekening')">
+                        <span class="qi blue"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg></span>
+                        <span>Kelola Rekening<small>Database rekening tabungan</small></span>
+                    </button>
+                    <button class="quick-btn" onclick="openLayoutEditor()">
+                        <span class="qi red"><svg viewBox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></span>
+                        <span>Edit Layout Cetak<small>Atur posisi elemen A4</small></span>
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -475,7 +607,7 @@
             </div>
         </div>
 
-        <!-- ✅ SLIP UMUM - SAMA PERSIS DENGAN SLIP DEBET -->
+        <!-- SLIP UMUM -->
         <div class="view" id="view-slip-umum">
             <div class="page-header">
                 <div><h1 class="page-title">Slip Umum</h1><p class="page-subtitle">Voucher untuk transaksi kompleks (multi akun)</p></div>
@@ -497,7 +629,6 @@
                 <div class="voucher-info-grid">
                     <div class="info-block">
                         <div class="info-block-title">📝 Informasi Transaksi</div>
-                        <div class="voucher-no" style="margin-bottom: 10px;">No. Voucher: <strong id="voucher-no-umum">SU/1226/0001</strong></div>
                         <div class="description-field" style="margin-top: 0;">
                             <label>Deskripsi Transaksi *</label>
                             <textarea id="desc-umum" placeholder="Contoh: Pembelian aset tetap secara kredit dan tunai..."></textarea>
@@ -599,12 +730,6 @@
                     <tbody id="rek-tbody"></tbody>
                 </table>
             </div>
-        </div>
-
-        <!-- HISTORY -->
-        <div class="view" id="view-history">
-            <div class="page-header"><div><h1 class="page-title">Riwayat Transaksi</h1><p class="page-subtitle">Daftar voucher yang telah disimpan</p></div></div>
-            <div id="history-list"></div>
         </div>
     </main>
 
@@ -854,6 +979,82 @@
             if (ledgerField) { ledgerField.textContent = '-'; ledgerField.classList.add('empty'); }
         }
 
+        // ===== NAVIGASI =====
+        function goView(view) {
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            const navItem = document.querySelector(`.nav-item[data-view="${view}"]`);
+            if (navItem) navItem.classList.add('active');
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById('view-' + view).classList.add('active');
+            if (view === 'dashboard') updateDashboardStats();
+            if (window.innerWidth <= 900) document.getElementById('sidebar').classList.remove('open');
+        }
+
+        document.querySelectorAll('.nav-item[data-view]').forEach(item => {
+            item.addEventListener('click', () => goView(item.dataset.view));
+        });
+
+        document.getElementById('hamburger').addEventListener('click', (e) => { e.stopPropagation(); document.getElementById('sidebar').classList.toggle('open'); });
+        document.addEventListener('click', (e) => { const sb = document.getElementById('sidebar'); if (window.innerWidth <= 900 && !sb.contains(e.target) && !document.getElementById('hamburger').contains(e.target)) { sb.classList.remove('open'); } });
+
+        // ===== LOGO UPLOAD =====
+        function applyLogo(dataUrl) {
+            document.getElementById('logoImg').src = dataUrl;
+            document.getElementById('logoImg').style.display = 'block';
+            document.getElementById('logoText').style.display = 'none';
+            document.getElementById('logoReset').classList.add('show');
+        }
+        function resetLogo() {
+            document.getElementById('logoImg').src = '';
+            document.getElementById('logoImg').style.display = 'none';
+            document.getElementById('logoText').style.display = '';
+            document.getElementById('logoReset').classList.remove('show');
+        }
+        function setupLogo() {
+            const saved = localStorage.getItem('appLogo');
+            if (saved) applyLogo(saved);
+            document.getElementById('logoUpload').addEventListener('change', (e) => {
+                const f = e.target.files[0];
+                if (!f) return;
+                if (!f.type.startsWith('image/')) return showToast('File harus berupa gambar!', 'error');
+                if (f.size > 500 * 1024) return showToast('Ukuran gambar maksimal 500 KB!', 'error');
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    localStorage.setItem('appLogo', ev.target.result);
+                    applyLogo(ev.target.result);
+                    showToast('Logo berhasil diganti! 🎨');
+                };
+                reader.readAsDataURL(f);
+                e.target.value = '';
+            });
+            document.getElementById('logoReset').addEventListener('click', (e) => {
+                e.stopPropagation();
+                localStorage.removeItem('appLogo');
+                resetLogo();
+                showToast('Logo dikembalikan ke default 🔄');
+            });
+        }
+
+        // ===== VIDEO YOUTUBE =====
+        function extractVideoId(url) {
+            const m = url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+            return m ? m[1] : (url.trim().length === 11 ? url.trim() : null);
+        }
+        function changeVideo() {
+            const current = document.getElementById('ytFrame').src;
+            const url = prompt('Tempel URL / ID video YouTube:\n(Contoh: https://www.youtube.com/watch?v=xxxxxxx)', current);
+            if (!url) return;
+            const id = extractVideoId(url);
+            if (!id) return showToast('URL video tidak valid!', 'error');
+            document.getElementById('ytFrame').src = 'https://www.youtube.com/embed/' + id;
+            localStorage.setItem('ytVideoId', id);
+            showToast('Video berhasil diganti! 🎬');
+        }
+        function setupVideo() {
+            const saved = localStorage.getItem('ytVideoId');
+            if (saved) document.getElementById('ytFrame').src = 'https://www.youtube.com/embed/' + saved;
+        }
+
         function init() {
             const today = new Date().toISOString().split('T')[0];
             document.getElementById('date-debet-top').value = today;
@@ -866,10 +1067,11 @@
             addAccountRow('kredit-accounts-umum', 'umum', true);
             renderCoaTable();
             renderRekeningTable();
-            renderHistory();
             updateDashboardStats();
             setupAmountInputs();
             setupSidebarToggle();
+            setupLogo();
+            setupVideo();
             loadDraft();
         }
 
@@ -879,8 +1081,7 @@
                     let val = e.target.value.replace(/\D/g, '');
                     e.target.value = val ? parseInt(val).toLocaleString('id-ID') : '';
                     if (type === 'umum') updateTotals(type);
-                    if (type === 'debet') updateTerbilang('debet');
-                    if (type === 'umum') updateTerbilang('umum');
+                    updateTerbilang(type);
                 });
             });
         }
@@ -894,22 +1095,7 @@
             });
         }
 
-        document.querySelectorAll('.nav-item[data-view]').forEach(item => {
-            item.addEventListener('click', () => {
-                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
-                item.classList.add('active');
-                const view = item.dataset.view;
-                document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-                document.getElementById('view-' + view).classList.add('active');
-                if (view === 'history') renderHistory();
-                if (view === 'dashboard') updateDashboardStats();
-                if (window.innerWidth <= 900) document.getElementById('sidebar').classList.remove('open');
-            });
-        });
-
-        document.getElementById('hamburger').addEventListener('click', (e) => { e.stopPropagation(); document.getElementById('sidebar').classList.toggle('open'); });
-        document.addEventListener('click', (e) => { const sb = document.getElementById('sidebar'); if (window.innerWidth <= 900 && !sb.contains(e.target) && !document.getElementById('hamburger').contains(e.target)) { sb.classList.remove('open'); } });
-
+        // ✅ addAccountRow TANPA field keterangan baris
         function addAccountRow(containerId, type, showDesc = true) {
             const container = document.getElementById(containerId);
             const row = document.createElement('div');
@@ -919,7 +1105,7 @@
             let options = '<option value="">-- Pilih --</option>';
             if (mode === 'coa') { coaDatabase.forEach(a => { options += `<option value="${a.code}">${a.code} - ${a.name}</option>`; }); }
             else { rekeningDatabase.forEach(r => { options += `<option value="${r.number}">${r.number} - ${r.name}</option>`; }); }
-            row.innerHTML = `<select class="row-select" onchange="handleRowChange(this, '${type}')">${options}</select><div class="row-field empty" style="flex: 1; min-width: 0;">-</div><div class="row-field empty" style="flex: 1; min-width: 0;">-</div>${showDesc ? `<input type="text" class="row-amount" placeholder="Nominal" inputmode="numeric">` : ''}${showDesc ? `<button class="btn-remove" onclick="this.parentElement.remove(); updateTotals('${type}')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button><input type="text" class="row-desc" placeholder="Keterangan baris ini (opsional)...">` : ''}`;
+            row.innerHTML = `<select class="row-select" onchange="handleRowChange(this, '${type}')">${options}</select><div class="row-field empty" style="flex: 1; min-width: 0;">-</div><div class="row-field empty" style="flex: 1; min-width: 0;">-</div>${showDesc ? `<input type="text" class="row-amount" placeholder="Nominal" inputmode="numeric">` : ''}${showDesc ? `<button class="btn-remove" onclick="this.parentElement.remove(); updateTotals('${type}')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>` : ''}`;
             container.appendChild(row);
             const nameField = row.querySelector('.row-field:nth-child(2)');
             const ledgerField = row.querySelector('.row-field:nth-child(3)');
@@ -982,8 +1168,6 @@
             return convert(num);
         }
 
-        function generateVoucherNumber(type) { const now = new Date(); const month = String(now.getMonth() + 1).padStart(2, '0'); const year = String(now.getFullYear()).slice(-2); const prefix = type === 'debet' ? 'SD' : 'SU'; const count = vouchers.filter(v => v.type === (type === 'debet' ? 'Slip Debet' : 'Slip Umum')).length + 1; return `${prefix}/${month}${year}/${String(count).padStart(4, '0')}`; }
-
         function readDebetRow(column, type) {
             const modeSelect = document.getElementById(`mode-${column}-${type}`);
             const mode = modeSelect.value;
@@ -1005,6 +1189,7 @@
             }
         }
 
+        // ✅ readUmumRow TANPA description
         function readUmumRow(r) {
             const container = r.parentElement;
             const columnId = container.id;
@@ -1013,20 +1198,16 @@
             const modeSelect = document.getElementById(`mode-${column}-${type}`);
             const mode = modeSelect ? modeSelect.value : 'coa';
             const selectEl = r.querySelector('.row-select');
-            const nameField = r.querySelector('[data-role="name"]');
             const ledgerField = r.querySelector('[data-role="ledger"]');
             const amountEl = r.querySelector('.row-amount');
-            const descEl = r.querySelector('.row-desc');
             const value = selectEl.value;
             if (!value) return null;
             const amt = amountEl ? parseAmount(amountEl.value) : 0;
-            const rowDesc = descEl ? descEl.value.trim() : '';
             const ledgerText = ledgerField && !ledgerField.classList.contains('empty') ? ledgerField.textContent : '';
-            if (mode === 'coa') { const acc = coaDatabase.find(a => a.code === value); return { mode: 'coa', code: value, accountName: acc ? acc.name : value, ledgerName: ledgerText || (acc ? (acc.ledgerName || acc.name) : ''), amount: amt, description: rowDesc }; }
-            else { const rek = rekeningDatabase.find(x => x.number === value); return { mode: 'rekening', rekeningNumber: value, rekeningName: rek ? rek.name : '', ledgerName: ledgerText || (rek ? `Rekening a.n. ${rek.name}` : ''), amount: amt, description: rowDesc }; }
+            if (mode === 'coa') { const acc = coaDatabase.find(a => a.code === value); return { mode: 'coa', code: value, accountName: acc ? acc.name : value, ledgerName: ledgerText || (acc ? (acc.ledgerName || acc.name) : ''), amount: amt }; }
+            else { const rek = rekeningDatabase.find(x => x.number === value); return { mode: 'rekening', rekeningNumber: value, rekeningName: rek ? rek.name : '', ledgerName: ledgerText || (rek ? `Rekening a.n. ${rek.name}` : ''), amount: amt }; }
         }
 
-        // ✅ SAVE DRAFT untuk SLIP DEBET
         function saveDraft() {
             const debetData = readDebetRow('debet', 'debet');
             const kreditData = readDebetRow('kredit', 'debet');
@@ -1044,19 +1225,11 @@
             showToast('Data Slip Debet berhasil disimpan! 💾');
         }
 
-        // ✅ SAVE DRAFT untuk SLIP UMUM
         function saveDraftUmum() {
             const debetRows = [];
             const kreditRows = [];
-            document.getElementById('debet-accounts-umum').querySelectorAll('.account-row').forEach(r => {
-                const data = readUmumRow(r);
-                if (data) debetRows.push(data);
-            });
-            document.getElementById('kredit-accounts-umum').querySelectorAll('.account-row').forEach(r => {
-                const data = readUmumRow(r);
-                if (data) kreditRows.push(data);
-            });
-
+            document.getElementById('debet-accounts-umum').querySelectorAll('.account-row').forEach(r => { const data = readUmumRow(r); if (data) debetRows.push(data); });
+            document.getElementById('kredit-accounts-umum').querySelectorAll('.account-row').forEach(r => { const data = readUmumRow(r); if (data) kreditRows.push(data); });
             const draftData = {
                 date: document.getElementById('date-umum-top').value,
                 desc: document.getElementById('desc-umum').value,
@@ -1071,7 +1244,6 @@
             showToast('Data Slip Umum berhasil disimpan! 💾');
         }
 
-        // ✅ LOAD DRAFT untuk SLIP DEBET
         function loadDraft() {
             const saved = localStorage.getItem('slipDebetDraft');
             if (!saved) return false;
@@ -1110,7 +1282,6 @@
             } catch (e) { console.error('Error loading draft:', e); return false; }
         }
 
-        // ✅ LOAD DRAFT untuk SLIP UMUM
         function loadDraftUmum() {
             const saved = localStorage.getItem('slipUmumDraft');
             if (!saved) return false;
@@ -1119,15 +1290,8 @@
                 if (data.date) { document.getElementById('date-umum-top').value = data.date; updateDateDisplay('umum'); }
                 if (data.desc) document.getElementById('desc-umum').value = data.desc;
                 if (data.amount) { document.getElementById('amount-umum').value = data.amount; updateTerbilang('umum'); }
-                if (data.modeDebet) {
-                    document.getElementById('mode-debet-umum').value = data.modeDebet;
-                    applyColumnMode('debet', 'umum');
-                }
-                if (data.modeKredit) {
-                    document.getElementById('mode-kredit-umum').value = data.modeKredit;
-                    applyColumnMode('kredit', 'umum');
-                }
-                // Restore rows
+                if (data.modeDebet) { document.getElementById('mode-debet-umum').value = data.modeDebet; applyColumnMode('debet', 'umum'); }
+                if (data.modeKredit) { document.getElementById('mode-kredit-umum').value = data.modeKredit; applyColumnMode('kredit', 'umum'); }
                 if (data.debetRows && data.debetRows.length > 0) {
                     document.getElementById('debet-accounts-umum').innerHTML = '';
                     data.debetRows.forEach(row => {
@@ -1136,14 +1300,7 @@
                         const select = lastRow.querySelector('.row-select');
                         select.value = row.mode === 'coa' ? row.code : row.rekeningNumber;
                         handleRowChange(select, 'umum');
-                        if (row.amount) {
-                            const amountInput = lastRow.querySelector('.row-amount');
-                            if (amountInput) amountInput.value = row.amount.toLocaleString('id-ID');
-                        }
-                        if (row.description) {
-                            const descInput = lastRow.querySelector('.row-desc');
-                            if (descInput) descInput.value = row.description;
-                        }
+                        if (row.amount) { const amountInput = lastRow.querySelector('.row-amount'); if (amountInput) amountInput.value = row.amount.toLocaleString('id-ID'); }
                     });
                 }
                 if (data.kreditRows && data.kreditRows.length > 0) {
@@ -1154,39 +1311,12 @@
                         const select = lastRow.querySelector('.row-select');
                         select.value = row.mode === 'coa' ? row.code : row.rekeningNumber;
                         handleRowChange(select, 'umum');
-                        if (row.amount) {
-                            const amountInput = lastRow.querySelector('.row-amount');
-                            if (amountInput) amountInput.value = row.amount.toLocaleString('id-ID');
-                        }
-                        if (row.description) {
-                            const descInput = lastRow.querySelector('.row-desc');
-                            if (descInput) descInput.value = row.description;
-                        }
+                        if (row.amount) { const amountInput = lastRow.querySelector('.row-amount'); if (amountInput) amountInput.value = row.amount.toLocaleString('id-ID'); }
                     });
                 }
                 updateTotals('umum');
                 return true;
             } catch (e) { console.error('Error loading draft:', e); return false; }
-        }
-
-        function saveVoucher(type, status = 'posted') {
-            const date = document.getElementById(`date-${type}-top`).value;
-            const desc = document.getElementById(`desc-${type}`).value.trim();
-            if (!desc) return showToast('Deskripsi transaksi wajib diisi!', 'error');
-            if (!date) return showToast('Tanggal transaksi wajib diisi!', 'error');
-            const debetRows = [], kreditRows = [];
-            document.getElementById(`debet-accounts-${type}`).querySelectorAll('.account-row').forEach(r => { const data = readUmumRow(r); if (data) debetRows.push(data); });
-            document.getElementById(`kredit-accounts-${type}`).querySelectorAll('.account-row').forEach(r => { const data = readUmumRow(r); if (data) kreditRows.push(data); });
-            if (debetRows.length === 0 || kreditRows.length === 0) return showToast('Isi minimal 1 akun Debet dan 1 akun Kredit!', 'error');
-            const totalD = debetRows.reduce((s, r) => s + r.amount, 0);
-            const totalK = kreditRows.reduce((s, r) => s + r.amount, 0);
-            if (status === 'posted' && totalD !== totalK) return showToast('Total debet dan kredit harus balance untuk Posting!', 'error');
-            const voucher = { id: Date.now(), type: 'Slip Umum', number: generateVoucherNumber(type), description: desc, date, amount: totalD, debet: debetRows, kredit: kreditRows, status, createdAt: new Date().toISOString() };
-            vouchers.push(voucher);
-            localStorage.setItem('vouchers', JSON.stringify(vouchers));
-            showToast('Voucher berhasil disimpan! ✅', 'success');
-            resetForm(type);
-            updateDashboardStats();
         }
 
         function resetForm(type) {
@@ -1346,9 +1476,7 @@
         function confirmRekImport() { const { parsed, errors } = pendingRekImportData; let added = 0, skipped = 0; if (selectedRekImportMode === 'replace') { rekeningDatabase = parsed.map(p => ({ ...p })); added = parsed.length; } else { parsed.forEach(p => { const idx = rekeningDatabase.findIndex(r => r.number === p.number); if (idx >= 0) skipped++; else { rekeningDatabase.push({ ...p }); added++; } }); } localStorage.setItem('rekeningDatabase', JSON.stringify(rekeningDatabase)); closeRekImportModal(); renderRekeningTable(); updateDashboardStats(); renderHeaderPick('debet', 'debet'); renderHeaderPick('kredit', 'debet'); let msg = `Import selesai! ✅ ${added} rekening ditambah.`; if (skipped > 0) msg += ` ⚠️ ${skipped} di-skip.`; if (errors.length > 0) msg += ` ❌ ${errors.length} error.`; showToast(msg, errors.length > 0 ? 'warning' : 'success'); }
         function closeRekImportModal() { document.getElementById('rek-import-modal').classList.remove('show'); pendingRekImportData = []; selectedRekImportMode = 'merge'; document.querySelectorAll('#rek-import-modal .import-option').forEach(o => o.classList.remove('selected')); document.querySelector('#rek-import-modal .import-option[data-mode="merge"]').classList.add('selected'); }
 
-        function renderHistory() { const list = document.getElementById('history-list'); if (vouchers.length === 0) { list.innerHTML = `<div class="voucher-card" style="text-align:center;padding:40px;"><p style="color:var(--text-secondary);">Belum ada transaksi tersimpan</p></div>`; return; } list.innerHTML = vouchers.slice().reverse().map(v => `<div class="voucher-list-item"><span class="coa-type-badge type-${v.type === 'Slip Debet' ? 'Aset' : 'Pendapatan'}">${v.type}</span><div><div class="vl-number">${v.number}</div><div class="vl-desc">${v.description}</div></div><div class="vl-amount">Rp ${v.amount.toLocaleString('id-ID')}</div><div class="vl-date">${v.date ? formatDateIndo(v.date) : '-'}</div><span class="vl-status ${v.status || 'posted'}">${(v.status || 'posted').toUpperCase()}</span></div>`).join(''); }
-
-        function updateDashboardStats() { document.getElementById('stat-total').textContent = vouchers.length; document.getElementById('stat-debet').textContent = vouchers.filter(v => v.type === 'Slip Debet').length; document.getElementById('stat-umum').textContent = vouchers.filter(v => v.type === 'Slip Umum').length; document.getElementById('stat-coa').textContent = coaDatabase.length; document.getElementById('stat-rekening').textContent = rekeningDatabase.length; }
+        function updateDashboardStats() { document.getElementById('stat-coa').textContent = coaDatabase.length; document.getElementById('stat-rekening').textContent = rekeningDatabase.length; }
 
         function showToast(msg, type = 'success') { const toast = document.getElementById('toast'); toast.textContent = msg; toast.className = 'toast show' + (type === 'error' ? ' error' : type === 'warning' ? ' warning' : ''); setTimeout(() => toast.classList.remove('show'), 4000); }
 
