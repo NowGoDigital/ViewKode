@@ -207,11 +207,18 @@
             box-shadow: 0 8px 28px rgba(0,0,0,0.25);
             overflow: hidden;
         }
+        
         .video-frame {
-            position: relative; width: 80%; aspect-ratio: 21 / 9;
-            border-radius: 16px; overflow: hidden;
-            background: #0a1a2f;
-        }
+        position: relative;
+        width: 100%;
+        max-width: 560px;
+        margin: 0 auto;
+        aspect-ratio: 16 / 9;
+        border-radius: 16px;
+        overflow: hidden;
+        background: #0a1a2f;
+        }        
+        
         .video-frame iframe { position: absolute; inset: 0; width: 80%; height: 100%; border: none; }
 
         .voucher-card { background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 16px; padding: 18px; box-shadow: 0 8px 28px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.08) inset, inset 0 1px 0 rgba(244,212,124,0.15); margin-bottom: 16px; overflow: hidden; }
