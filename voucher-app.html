@@ -153,6 +153,7 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
     flex: 1;
     min-height: 0;
     align-items: stretch;
+    height: 100%;
 }
 
 .greeting-text-card {
@@ -273,6 +274,7 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
     grid-column: 1 / 2;
     grid-row: 2 / 3;
     align-self: stretch;
+    display: flex;
 }
 .video-frame iframe {
     position: absolute;
@@ -309,6 +311,7 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
     box-shadow: 0 12px 32px rgba(0,0,0,0.4);
     transition: transform 0.4s ease;
     display: block;
+    flex: 1;
 }
 .greeting-image-card img:hover {
     transform: scale(1.02);
@@ -465,7 +468,14 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
 .toast.warning { background: linear-gradient(135deg, var(--gold-light), var(--warning)); color: var(--navy-1); }
 
 .view { display: none; }
-.view.active { display: flex; flex-direction: column; animation: fadeIn 0.3s; overflow-y: auto; height: 100%; }
+.view.active { 
+    display: flex; 
+    flex-direction: column; 
+    animation: fadeIn 0.3s; 
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
 @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
 .import-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 15px 0; }
