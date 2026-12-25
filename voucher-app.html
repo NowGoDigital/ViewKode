@@ -116,22 +116,41 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
 .dash-guide .feat-icon { flex-shrink: 0; margin-top: 2px; font-size: 0.7rem; }
 
 /* ✅ DASHBOARD CONTENT - VIDEO + GREETING */
-.dash-content { display: grid; grid-template-columns: 1fr 380px; gap: 18px; align-items: start; }
+.dash-content { 
+    display: grid; 
+    grid-template-columns: 1fr 380px; 
+    gap: 18px; 
+    align-items: start;
+    max-height: calc(100vh - 276px);  /* ← BATAS TINGGI = SIDEBAR */
+}
 
-.video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #0a1a2f; box-shadow: 0 12px 32px rgba(0,0,0,0.4); }
+.video-frame { 
+    position: relative; 
+    aspect-ratio: 16 / 9; 
+    max-height: calc(100vh - 276px);  /* ← SAMA DENGAN DASH-CONTENT */
+    width: auto;
+    max-width: 100%;
+    margin: 0;
+    border-radius: 16px; 
+    overflow: hidden; 
+    background: #0a1a2f; 
+    box-shadow: 0 12px 32px rgba(0,0,0,0.4); 
+}
 .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
 
 /* ✅ GREETING CARD */
-.greeting-card {
-    background: linear-gradient(135deg, rgba(244,212,124,0.12) 0%, rgba(42,74,111,0.55) 100%);
-    backdrop-filter: blur(20px);
-    border: 1px solid var(--glass-border);
-    border-radius: 16px;
-    padding: 20px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1);
-    position: relative;
-    overflow: hidden;
+.greeting-card { 
+    background: linear-gradient(135deg, rgba(244,212,124,0.12) 0%, rgba(42,74,111,0.55) 100%); 
+    backdrop-filter: blur(20px); 
+    border: 1px solid var(--glass-border); 
+    border-radius: 16px; 
+    padding: 20px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3), inset 0 1px 0 rgba(244,212,124,0.15); 
+    position: relative; 
+    overflow: hidden; 
     animation: greetingSlideIn 0.6s ease-out;
+    max-height: calc(100vh - 276px);  /* ← SAMA DENGAN VIDEO */
+    overflow-y: auto;                 /* ← SCROLL KALAU KONTEN PANJANG */
 }
 @keyframes greetingSlideIn {
     from { opacity: 0; transform: translateY(20px); }
