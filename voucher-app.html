@@ -115,64 +115,124 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
 .dash-guide .feat-item { display: flex; align-items: flex-start; gap: 8px; margin: 4px 0; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; }
 .dash-guide .feat-icon { flex-shrink: 0; margin-top: 2px; font-size: 0.7rem; }
 
-/* ✅ LAYOUT BARU: TEKS DI ATAS VIDEO + GAMBAR DI KANAN */
+/* ✅ DASHBOARD CONTENT - LAYOUT BARU */
 .dash-content {
     display: grid;
     grid-template-columns: 1fr 320px;
+    grid-template-rows: 120px 1fr;
     gap: 18px;
     align-items: start;
 }
 
-/* Greeting text di atas video */
+/* ✅ GREETING TEXT CARD - COMPACT DENGAN MARQUEE */
 .greeting-text-card {
     background: linear-gradient(135deg, rgba(244,212,124,0.12) 0%, rgba(42,74,111,0.55) 100%);
     backdrop-filter: blur(20px);
     border: 1px solid var(--glass-border);
     border-radius: 16px;
-    padding: 18px 22px;
+    padding: 14px 20px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.3), inset 0 1px 0 rgba(244,212,124,0.15);
-    text-align: center;
+    position: relative;
+    overflow: hidden;
     animation: greetingSlideIn 0.6s ease-out;
     grid-column: 1 / 2;
+    grid-row: 1 / 2;
+    height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 @keyframes greetingSlideIn {
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
 }
+.greeting-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.greeting-emoji-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
 .greeting-emoji {
-    font-size: 2.8rem;
-    display: block;
-    margin-bottom: 10px;
+    font-size: 2rem;
     animation: emojiBounce 2s ease-in-out infinite;
+    flex-shrink: 0;
 }
 @keyframes emojiBounce {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
+    50% { transform: translateY(-4px); }
 }
 .greeting-title {
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     font-weight: 700;
     color: var(--gold-light);
-    margin-bottom: 8px;
-    line-height: 1.3;
-}
-.greeting-message {
-    font-size: 0.88rem;
-    color: var(--text-primary);
-    line-height: 1.6;
-    margin-bottom: 10px;
-}
-.greeting-message strong {
-    color: var(--gold-light);
-    font-weight: 700;
+    margin: 0;
 }
 .greeting-time {
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     color: var(--text-secondary);
     font-style: italic;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
-/* Video YouTube */
+/* ✅ MARQUEE */
+.greeting-marquee-wrapper {
+    overflow: hidden;
+    position: relative;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+.greeting-marquee-wrapper::before,
+.greeting-marquee-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 40px;
+    z-index: 2;
+    pointer-events: none;
+}
+.greeting-marquee-wrapper::before {
+    left: 0;
+    background: linear-gradient(90deg, rgba(42,74,111,0.95) 0%, transparent 100%);
+}
+.greeting-marquee-wrapper::after {
+    right: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(42,74,111,0.95) 100%);
+}
+.greeting-marquee {
+    display: flex;
+    animation: marqueeScroll 20s linear infinite;
+    white-space: nowrap;
+}
+.greeting-marquee-wrapper:hover .greeting-marquee {
+    animation-play-state: paused;
+}
+@keyframes marqueeScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+.greeting-marquee-content {
+    font-size: 0.88rem;
+    color: var(--text-primary);
+    line-height: 1.5;
+    padding-right: 60px;
+    flex-shrink: 0;
+}
+.greeting-marquee-content strong {
+    color: var(--gold-light);
+    font-weight: 700;
+}
+
+/* ✅ VIDEO YOUTUBE */
 .video-frame {
     position: relative;
     width: 100%;
@@ -182,6 +242,7 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
     background: #0a1a2f;
     box-shadow: 0 12px 32px rgba(0,0,0,0.4);
     grid-column: 1 / 2;
+    grid-row: 2 / 3;
 }
 .video-frame iframe {
     position: absolute;
@@ -191,7 +252,7 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
     border: none;
 }
 
-/* Gambar di kanan */
+/* ✅ GAMBAR DI KANAN */
 .greeting-image-card {
     background: linear-gradient(135deg, rgba(244,212,124,0.12) 0%, rgba(42,74,111,0.55) 100%);
     backdrop-filter: blur(20px);
@@ -208,6 +269,7 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    height: 100%;
 }
 .greeting-image-card::before {
     content: '';
@@ -226,7 +288,7 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
 }
 .greeting-image-card img {
     width: 100%;
-    max-height: 280px;
+    max-height: 100%;
     object-fit: cover;
     border-radius: 12px;
     box-shadow: 0 8px 20px rgba(0,0,0,0.3);
@@ -237,10 +299,10 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
 }
 .greeting-image-label {
     margin-top: 12px;
-    font-size: 0.78rem;
-    color: var(--text-secondary);
+    font-size: 0.82rem;
+    color: var(--gold-light);
     text-align: center;
-    font-style: italic;
+    font-weight: 600;
 }
 
 .voucher-card { background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 16px; padding: 18px; box-shadow: 0 8px 28px rgba(0,0,0,0.25); margin-bottom: 16px; overflow: hidden; }
@@ -470,8 +532,9 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
     .main-content { padding: 16px 20px; max-width: calc(100vw - var(--sidebar-width) - 30px); } 
     .journal-grid { gap: 9px; } 
     .journal-column { padding: 10px; }
-    .dash-content { grid-template-columns: 1fr; }
-    .greeting-image-card { grid-column: 1 / 2; grid-row: auto; }
+    .dash-content { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .greeting-image-card { grid-column: 1 / 2; grid-row: auto; height: auto; }
+    .greeting-image-card img { max-height: 200px; }
 }
 @media (max-width: 900px) {
     .hamburger { display: block; }
@@ -495,8 +558,9 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
     .dash-hero-top { flex-direction: column; align-items: flex-start; }
     .dash-stats { width: 100%; }
     .dash-stat { flex: 1; }
-    .dash-content { grid-template-columns: 1fr; }
-    .greeting-image-card { grid-column: 1 / 2; grid-row: auto; }
+    .dash-content { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .greeting-image-card { grid-column: 1 / 2; grid-row: auto; height: auto; }
+    .greeting-image-card img { max-height: 200px; }
 }
 </style>
 </head>
@@ -563,17 +627,13 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
             </div>
         </div>
 
-        <!-- ✅ LAYOUT BARU: TEKS DI ATAS, VIDEO DI BAWAH, GAMBAR DI KANAN -->
+        <!-- ✅ LAYOUT BARU: TEKS BERJALAN DI ATAS VIDEO + GAMBAR DI KANAN -->
         <div class="dash-content">
-            <div class="greeting-text-card" id="greetingTextCard">
-                <!-- Teks sapaan di-generate oleh JavaScript -->
-            </div>
+            <div class="greeting-text-card" id="greetingTextCard"></div>
             <div class="video-frame">
                 <iframe id="ytFrame" src="https://www.youtube.com/embed/3d69l9d4wZ0" title="Tutorial SmartVoucher" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
-            <div class="greeting-image-card" id="greetingImageCard">
-                <!-- Gambar di-generate oleh JavaScript -->
-            </div>
+            <div class="greeting-image-card" id="greetingImageCard"></div>
         </div>
     </div>
 
@@ -1170,7 +1230,7 @@ function changeVideoFromMenu() {
     showToast('Video berhasil diganti! 🎬');
 }
 
-// ===== GREETING - LAYOUT BARU =====
+// ===== GREETING - TEKS BERJALAN =====
 function updateGreeting() {
     const now = new Date();
     const hour = now.getHours();
@@ -1182,35 +1242,44 @@ function updateGreeting() {
     if (hour >= 5 && hour < 12) {
         emoji = '☀️';
         title = 'Selamat Pagi!';
-        message = `Halo bestie! 👋 Jam <strong>${timeStr}</strong> nih, waktunya <strong>ngopi dulu</strong> biar semangat ngisi voucher hari ini! ☕✨<br><br>Yuk, gas ngopi sebelum kerja! 💪`;
+        message = `Halo bestie! 👋 Jam <strong>${timeStr}</strong> nih, waktunya <strong>ngopi dulu</strong> biar semangat ngisi voucher hari ini! ☕✨ Yuk, gas ngopi sebelum kerja! 💪`;
         imageFile = 'minum.webp';
         timeLabel = 'Waktu Ngopi ☕';
     } else if (hour >= 12 && hour < 15) {
         emoji = '🌞';
         title = 'Selamat Siang!';
-        message = `Hii bestie! 🍽️ Jam <strong>${timeStr}</strong> nih, perut udah bunyi belum? Yuk <strong>makan siang dulu</strong> biar nggak lemes! 🍚🥗<br><br>Isi bensin dulu ya, baru lanjut kerja! 🔋`;
+        message = `Hii bestie! 🍽️ Jam <strong>${timeStr}</strong> nih, perut udah bunyi belum? Yuk <strong>makan siang dulu</strong> biar nggak lemes! 🍚🥗 Isi bensin dulu ya, baru lanjut kerja! 🔋`;
         imageFile = 'makan.webp';
         timeLabel = 'Waktu Makan Siang 🍽️';
     } else if (hour >= 15 && hour < 18) {
         emoji = '🌤️';
         title = 'Selamat Sore!';
-        message = `Hey bestie! ☕ Jam <strong>${timeStr}</strong> nih, waktunya <strong>ngopi sore</strong> biar fresh lagi! 🌅✨<br><br>Ngopi dulu yuk, biar makin produktif! 💼🔥`;
+        message = `Hey bestie! ☕ Jam <strong>${timeStr}</strong> nih, waktunya <strong>ngopi sore</strong> biar fresh lagi! 🌅✨ Ngopi dulu yuk, biar makin produktif! 💼🔥`;
         imageFile = 'minum.webp';
         timeLabel = 'Waktu Ngopi Sore ☕';
     } else {
         emoji = '🌙';
         title = 'Selamat Malam!';
-        message = `Halo bestie! 🌙 Jam <strong>${timeStr}</strong> nih, waktunya <strong>ngopi malam</strong> sambil kerja santai~ ☕🌟<br><br>Tapi jangan lupa istirahat ya! 😴`;
+        message = `Halo bestie! 🌙 Jam <strong>${timeStr}</strong> nih, waktunya <strong>ngopi malam</strong> sambil kerja santai~ ☕🌟 Tapi jangan lupa istirahat ya! 😴`;
         imageFile = 'minum.webp';
         timeLabel = 'Waktu Ngopi Malam ☕';
     }
     
-    // Teks di atas video
+    // Teks dengan marquee
     document.getElementById('greetingTextCard').innerHTML = `
-        <span class="greeting-emoji">${emoji}</span>
-        <div class="greeting-title">${title}</div>
-        <div class="greeting-message">${message}</div>
-        <div class="greeting-time">🕐 ${timeLabel} • ${formatDateIndo(now.toISOString().split('T')[0])}</div>
+        <div class="greeting-header">
+            <div class="greeting-emoji-title">
+                <span class="greeting-emoji">${emoji}</span>
+                <div class="greeting-title">${title}</div>
+            </div>
+            <div class="greeting-time">🕐 ${timeLabel} • ${formatDateIndo(now.toISOString().split('T')[0])}</div>
+        </div>
+        <div class="greeting-marquee-wrapper">
+            <div class="greeting-marquee">
+                <div class="greeting-marquee-content">${message}</div>
+                <div class="greeting-marquee-content">${message}</div>
+            </div>
+        </div>
     `;
     
     // Gambar di kanan
