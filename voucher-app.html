@@ -21,7 +21,14 @@
 }
 body.sidebar-collapsed { --sidebar-width: 78px; }
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-body { min-height: 100vh; background: radial-gradient(circle at 15% 20%, rgba(244,212,124,0.15) 0%, transparent 45%), radial-gradient(circle at 85% 80%, rgba(96,165,250,0.12) 0%, transparent 45%), linear-gradient(135deg, #1e3a5f 0%, #2a4a6f 50%, #3a5a7f 100%); overflow-x: hidden; color: var(--text-primary); }
+body { 
+    min-height: 100vh; 
+    background: radial-gradient(circle at 15% 20%, rgba(244,212,124,0.15) 0%, transparent 45%), 
+                radial-gradient(circle at 85% 80%, rgba(96,165,250,0.12) 0%, transparent 45%), 
+                linear-gradient(135deg, #1e3a5f 0%, #2a4a6f 50%, #3a5a7f 100%); 
+    overflow: hidden;  /* ✅ NO SCROLL */
+    color: var(--text-primary); 
+}
 ::-webkit-scrollbar { width: 9px; }
 ::-webkit-scrollbar-thumb { background: linear-gradient(var(--gold), var(--gold-dark)); border-radius: 6px; }
 
@@ -87,57 +94,83 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
 
 .hamburger { display: none; position: fixed; top: 16px; left: 16px; z-index: 200; background: var(--glass-bg); backdrop-filter: blur(10px); border: 1px solid var(--glass-border); padding: 11px; border-radius: 11px; cursor: pointer; color: var(--gold-light); }
 
-.main-content { margin-left: calc(var(--sidebar-width) + 32px); padding: 22px 30px; z-index: 10; position: relative; max-width: calc(100vw - var(--sidebar-width) - 48px); overflow-x: hidden; transition: margin-left 0.4s cubic-bezier(0.4,0,0.2,1), max-width 0.4s; }
+/* ✅ MAIN CONTENT - FIT ONE SCREEN */
+.main-content { 
+    margin-left: calc(var(--sidebar-width) + 32px); 
+    padding: 14px 22px;
+    z-index: 10; 
+    position: relative; 
+    max-width: calc(100vw - var(--sidebar-width) - 48px); 
+    height: calc(100vh - 32px);  /* ✅ FIT SCREEN */
+    overflow: hidden;  /* ✅ NO SCROLL */
+    transition: margin-left 0.4s cubic-bezier(0.4,0,0.2,1), max-width 0.4s;
+    display: flex;
+    flex-direction: column;
+}
 .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 12px; flex-wrap: wrap; }
 .page-title { font-size: 1.7rem; font-weight: 700; background: linear-gradient(90deg, #fff 30%, var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 .page-subtitle { color: var(--text-secondary); font-size: 0.85rem; margin-top: 3px; }
 
-.dash-hero { display: flex; flex-direction: column; gap: 12px; background: linear-gradient(120deg, rgba(244,212,124,0.18) 0%, rgba(42,74,111,0.6) 45%, rgba(96,165,250,0.18) 100%); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 16px; padding: 14px 18px; margin-bottom: 14px; box-shadow: 0 8px 28px rgba(0,0,0,0.3); }
-.dash-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.dash-hero-left { display: flex; align-items: center; gap: 14px; }
-.dash-hero-badge { width: 46px; height: 46px; border-radius: 13px; background: linear-gradient(135deg, var(--gold-light), var(--gold)); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 22px rgba(244,212,124,0.5); flex-shrink: 0; }
-.dash-hero-badge svg { width: 24px; height: 24px; stroke: var(--navy-1); fill: none; stroke-width: 2; }
-.dash-hero-title { font-size: 1.25rem; font-weight: 700; background: linear-gradient(90deg, #fff, var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-.dash-hero-sub { color: var(--text-secondary); font-size: 0.82rem; margin-top: 2px; }
-.dash-stats { display: flex; gap: 12px; flex-wrap: wrap; }
-.dash-stat { background: rgba(30,58,95,0.5); border: 1px solid var(--glass-border-soft); border-radius: 12px; padding: 10px 20px; min-width: 120px; text-align: center; transition: var(--transition); position: relative; overflow: hidden; }
+/* ✅ DASH HERO - COMPACT */
+.dash-hero { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 6px;
+    background: linear-gradient(120deg, rgba(244,212,124,0.18) 0%, rgba(42,74,111,0.6) 45%, rgba(96,165,250,0.18) 100%);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    padding: 10px 14px;  /* ✅ MINIMIZED */
+    margin-bottom: 10px;  /* ✅ MINIMIZED */
+    box-shadow: 0 8px 28px rgba(0,0,0,0.3);
+    flex-shrink: 0;  /* ✅ DON'T SHRINK */
+}
+.dash-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.dash-hero-left { display: flex; align-items: center; gap: 10px; }
+.dash-hero-badge { width: 38px; height: 38px; border-radius: 11px; background: linear-gradient(135deg, var(--gold-light), var(--gold)); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px rgba(244,212,124,0.5); flex-shrink: 0; }
+.dash-hero-badge svg { width: 20px; height: 20px; stroke: var(--navy-1); fill: none; stroke-width: 2; }
+.dash-hero-title { font-size: 1.05rem; font-weight: 700; background: linear-gradient(90deg, #fff, var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.dash-hero-sub { color: var(--text-secondary); font-size: 0.75rem; margin-top: 1px; }
+.dash-stats { display: flex; gap: 10px; flex-wrap: wrap; }
+.dash-stat { background: rgba(30,58,95,0.5); border: 1px solid var(--glass-border-soft); border-radius: 10px; padding: 8px 16px; min-width: 100px; text-align: center; transition: var(--transition); position: relative; overflow: hidden; }
 .dash-stat::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--gold-light), transparent); opacity: 0.7; }
-.dash-stat:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: 0 8px 22px rgba(0,0,0,0.3); }
-.dash-stat .num { font-size: 1.7rem; font-weight: 800; line-height: 1.1; }
-.dash-stat .lbl { font-size: 0.66rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; font-weight: 600; }
+.dash-stat:hover { transform: translateY(-2px); border-color: var(--gold); }
+.dash-stat .num { font-size: 1.4rem; font-weight: 800; line-height: 1.1; }
+.dash-stat .lbl { font-size: 0.6rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; margin-top: 1px; font-weight: 600; }
 .dash-stat.coa .num { color: #c4b5fd; }
 .dash-stat.rek .num { color: var(--rek-blue); }
-.dash-guide { border-top: 1px dashed rgba(244,212,124,0.3); padding-top: 10px; }
-.dash-guide h4 { font-size: 0.7rem; color: var(--gold-light); text-transform: uppercase; letter-spacing: 1.2px; font-weight: 700; display: inline; }
-.dash-guide .guide-text { color: var(--text-secondary); font-size: 0.8rem; line-height: 1.6; display: inline; }
+.dash-guide { border-top: 1px dashed rgba(244,212,124,0.3); padding-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; align-items: baseline; }
+.dash-guide h4 { font-size: 0.65rem; color: var(--gold-light); text-transform: uppercase; letter-spacing: 1.2px; font-weight: 700; }
+.dash-guide .guide-text { color: var(--text-secondary); font-size: 0.75rem; }
 .dash-guide strong { color: var(--gold-light); font-weight: 600; }
-.dash-guide .feat { margin-top: 8px; }
-.dash-guide .feat-item { display: flex; align-items: flex-start; gap: 8px; margin: 4px 0; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; }
-.dash-guide .feat-icon { flex-shrink: 0; margin-top: 2px; font-size: 0.7rem; }
+.dash-guide .feat { display: flex; gap: 16px; width: 100%; margin-top: 2px; }
+.dash-guide .feat-item { display: flex; align-items: flex-start; gap: 6px; font-size: 0.72rem; color: var(--text-secondary); line-height: 1.4; }
+.dash-guide .feat-icon { flex-shrink: 0; margin-top: 1px; font-size: 0.6rem; }
 
-/* ✅ DASHBOARD CONTENT */
+/* ✅ DASHBOARD CONTENT - NEW LAYOUT */
 .dash-content {
     display: grid;
-    grid-template-columns: 1fr 320px;
-    grid-template-rows: 100px 1fr;
-    gap: 18px;
-    align-items: start;
+    grid-template-columns: 1fr 280px;
+    grid-template-rows: 80px 1fr;  /* ✅ greeting row + video row */
+    gap: 12px;
+    flex: 1;  /* ✅ FILL REMAINING SPACE */
+    min-height: 0;  /* ✅ ALLOW SHRINKING */
 }
 
-/* ✅ GREETING TEXT CARD - COMPACT */
+/* ✅ GREETING TEXT - FULL WIDTH, COMPACT */
 .greeting-text-card {
     background: linear-gradient(135deg, rgba(244,212,124,0.12) 0%, rgba(42,74,111,0.55) 100%);
     backdrop-filter: blur(20px);
     border: 1px solid var(--glass-border);
-    border-radius: 16px;
-    padding: 10px 14px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3), inset 0 1px 0 rgba(244,212,124,0.15);
+    border-radius: 14px;
+    padding: 8px 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3), inset 0 1px 0 rgba(244,212,124,0.15);
     position: relative;
     overflow: hidden;
     animation: greetingSlideIn 0.6s ease-out;
-    grid-column: 1 / 2;
+    grid-column: 1 / 3;  /* ✅ SPAN FULL WIDTH */
     grid-row: 1 / 2;
-    height: 100px;
+    height: 80px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -150,8 +183,8 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 6px;
+    gap: 8px;
+    margin-bottom: 4px;
 }
 .greeting-emoji-title {
     display: flex;
@@ -160,7 +193,7 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
     min-width: 0;
 }
 .greeting-emoji {
-    font-size: 1.6rem;
+    font-size: 1.5rem;
     animation: emojiBounce 2s ease-in-out infinite;
     flex-shrink: 0;
 }
@@ -175,18 +208,18 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
     margin: 0;
 }
 .greeting-time {
-    font-size: 0.68rem;
+    font-size: 0.65rem;
     color: var(--text-secondary);
     font-style: italic;
     white-space: nowrap;
     flex-shrink: 0;
 }
 
-/* ✅ MARQUEE COMPACT */
+/* ✅ MARQUEE */
 .greeting-marquee-wrapper {
     overflow: hidden;
     position: relative;
-    height: 32px;
+    height: 28px;
     display: flex;
     align-items: center;
     width: 100%;
@@ -197,7 +230,7 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
     position: absolute;
     top: 0;
     bottom: 0;
-    width: 30px;
+    width: 25px;
     z-index: 2;
     pointer-events: none;
 }
@@ -222,10 +255,10 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
     100% { transform: translateX(-50%); }
 }
 .greeting-marquee-content {
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     color: var(--text-primary);
-    line-height: 1.4;
-    padding-right: 40px;
+    line-height: 1.3;
+    padding-right: 30px;
     flex-shrink: 0;
 }
 .greeting-marquee-content strong {
@@ -237,8 +270,8 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
 .video-frame {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 9;
-    border-radius: 16px;
+    height: 100%;  /* ✅ FILL CELL */
+    border-radius: 14px;
     overflow: hidden;
     background: #0a1a2f;
     box-shadow: 0 12px 32px rgba(0,0,0,0.4);
@@ -253,19 +286,19 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
     border: none;
 }
 
-/* ✅ GAMBAR FULL SIZE - TANPA BORDER SECTION */
+/* ✅ GAMBAR - SAMA TINGGI DG VIDEO */
 .greeting-image-card {
     background: transparent;
     backdrop-filter: none;
     border: none;
-    border-radius: 16px;
+    border-radius: 14px;
     padding: 0;
     box-shadow: none;
     position: relative;
     overflow: hidden;
     animation: greetingSlideIn 0.6s ease-out;
     grid-column: 2 / 3;
-    grid-row: 1 / 3;
+    grid-row: 2 / 3;  /* ✅ ONLY ROW 2, SAME HEIGHT AS VIDEO */
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -276,7 +309,7 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 16px;
+    border-radius: 14px;
     box-shadow: 0 12px 32px rgba(0,0,0,0.4);
     transition: transform 0.4s ease;
     display: block;
@@ -286,18 +319,18 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
 }
 .greeting-image-label {
     position: absolute;
-    bottom: 16px;
-    left: 16px;
-    right: 16px;
-    font-size: 0.82rem;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    font-size: 0.78rem;
     color: var(--navy-1);
     text-align: center;
     font-weight: 700;
     background: linear-gradient(90deg, rgba(244,212,124,0.95), rgba(212,175,55,0.95));
-    padding: 8px 14px;
-    border-radius: 10px;
+    padding: 6px 12px;
+    border-radius: 8px;
     backdrop-filter: blur(10px);
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
     z-index: 3;
 }
 
@@ -435,8 +468,8 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
 .toast.error { background: linear-gradient(135deg, #ff8a87, var(--danger)); color: white; }
 .toast.warning { background: linear-gradient(135deg, var(--gold-light), var(--warning)); color: var(--navy-1); }
 
-.view { display: none; }
-.view.active { display: block; animation: fadeIn 0.3s; }
+.view { display: none; overflow-y: auto; height: 100%; }
+.view.active { display: flex; flex-direction: column; animation: fadeIn 0.3s; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
 .import-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 15px 0; }
@@ -529,7 +562,8 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
     .journal-grid { gap: 9px; } 
     .journal-column { padding: 10px; }
     .dash-content { grid-template-columns: 1fr; grid-template-rows: auto; }
-    .greeting-image-card { grid-column: 1 / 2; grid-row: auto; height: 280px; }
+    .greeting-text-card { grid-column: 1 / 2; }
+    .greeting-image-card { grid-column: 1 / 2; grid-row: auto; height: 220px; }
 }
 @media (max-width: 900px) {
     .hamburger { display: block; }
@@ -554,7 +588,8 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
     .dash-stats { width: 100%; }
     .dash-stat { flex: 1; }
     .dash-content { grid-template-columns: 1fr; grid-template-rows: auto; }
-    .greeting-image-card { grid-column: 1 / 2; grid-row: auto; height: 280px; }
+    .greeting-text-card { grid-column: 1 / 2; }
+    .greeting-image-card { grid-column: 1 / 2; grid-row: auto; height: 220px; }
 }
 </style>
 </head>
@@ -621,7 +656,7 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
             </div>
         </div>
 
-        <!-- ✅ LAYOUT BARU: TEKS BERJALAN + VIDEO + GAMBAR FULL -->
+        <!-- ✅ LAYOUT BARU: GREETING FULL WIDTH + VIDEO + GAMBAR SEJAJAR -->
         <div class="dash-content">
             <div class="greeting-text-card" id="greetingTextCard"></div>
             <div class="video-frame">
@@ -1224,7 +1259,7 @@ function changeVideoFromMenu() {
     showToast('Video berhasil diganti! 🎬');
 }
 
-// ===== GREETING - TEKS BERJALAN COMPACT =====
+// ===== GREETING - TEKS BERJALAN =====
 function updateGreeting() {
     const now = new Date();
     const hour = now.getHours();
@@ -1259,7 +1294,6 @@ function updateGreeting() {
         timeLabel = 'Waktu Ngopi Malam ☕';
     }
     
-    // Teks dengan marquee
     document.getElementById('greetingTextCard').innerHTML = `
         <div class="greeting-header">
             <div class="greeting-emoji-title">
@@ -1276,7 +1310,6 @@ function updateGreeting() {
         </div>
     `;
     
-    // Gambar di kanan - full size
     document.getElementById('greetingImageCard').innerHTML = `
         <img src="${imageFile}" alt="${timeLabel}" onerror="this.style.display='none'">
         <div class="greeting-image-label">${timeLabel}</div>
@@ -1331,7 +1364,6 @@ function setupVideo() {
     if (saved) document.getElementById('ytFrame').src = 'https://www.youtube.com/embed/' + saved;
 }
 
-// ===== ACCOUNT ROWS =====
 function addAccountRow(containerId, type, showDesc = true) {
     const container = document.getElementById(containerId);
     const row = document.createElement('div');
@@ -1542,7 +1574,6 @@ function resetForm(type) {
     updateTerbilang(type);
 }
 
-// ===== LAYOUT EDITOR =====
 function openLayoutEditor() {
     const content = document.getElementById('layout-editor-content');
     const elementLabels = {
@@ -1647,7 +1678,6 @@ function printVoucher(type) {
     }
 }
 
-// ===== COA CRUD =====
 function renderCoaTable() {
     const search = document.getElementById('coa-search').value.toLowerCase();
     const filter = document.getElementById('coa-filter').value;
@@ -1691,10 +1721,7 @@ function openCoaModal(code = null) {
 
 function closeCoaModal() { document.getElementById('coa-modal').classList.remove('show'); editingCoaCode = null; }
 
-function triggerAddCoa() {
-    pendingManualAction = 'coa';
-    openManualPasswordModal();
-}
+function triggerAddCoa() { pendingManualAction = 'coa'; openManualPasswordModal(); }
 
 function confirmSaveCoa() {
     const code = document.getElementById('coa-code').value.trim();
@@ -1702,10 +1729,8 @@ function confirmSaveCoa() {
     const ledgerName = document.getElementById('coa-ledger').value.trim();
     const type = document.getElementById('coa-type').value;
     const normal = document.getElementById('coa-normal').value;
-
     if (!code || !name) return showToast('Kode dan nama akun wajib diisi!', 'error');
     if (!editingCoaCode && coaDatabase.find(a => a.code === code)) return showToast('Kode akun sudah ada!', 'error');
-
     const details = `
         <div class="detail-row"><span class="detail-label">Kode:</span><span class="detail-value">${code}</span></div>
         <div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${name}</span></div>
@@ -1713,7 +1738,6 @@ function confirmSaveCoa() {
         <div class="detail-row"><span class="detail-label">Tipe:</span><span class="detail-value">${type}</span></div>
         <div class="detail-row"><span class="detail-label">Normal:</span><span class="detail-value">${normal}</span></div>
     `;
-
     showConfirmModal({
         icon: 'success', iconText: '💾',
         title: editingCoaCode ? 'Konfirmasi Update Akun' : 'Konfirmasi Tambah Akun',
@@ -1745,12 +1769,7 @@ function confirmEditCoa(code) {
         icon: 'info', iconText: '✏️',
         title: 'Edit Akun',
         message: `Edit akun <strong>${acc.code} - ${acc.name}</strong>?`,
-        details: `
-            <div class="detail-row"><span class="detail-label">Kode:</span><span class="detail-value">${acc.code}</span></div>
-            <div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${acc.name}</span></div>
-            <div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${acc.ledgerName || '-'}</span></div>
-            <div class="detail-row"><span class="detail-label">Tipe:</span><span class="detail-value">${acc.type}</span></div>
-        `,
+        details: `<div class="detail-row"><span class="detail-label">Kode:</span><span class="detail-value">${acc.code}</span></div><div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${acc.name}</span></div><div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${acc.ledgerName || '-'}</span></div><div class="detail-row"><span class="detail-label">Tipe:</span><span class="detail-value">${acc.type}</span></div>`,
         requirePassword: true,
         onConfirm: () => openCoaModal(code)
     });
@@ -1763,12 +1782,7 @@ function confirmDeleteCoa(code) {
         icon: 'danger', iconText: '🗑️',
         title: 'Hapus Akun',
         message: `Hapus akun <strong>${acc.code} - ${acc.name}</strong> dari database?`,
-        details: `
-            <div class="detail-row"><span class="detail-label">Kode:</span><span class="detail-value">${acc.code}</span></div>
-            <div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${acc.name}</span></div>
-            <div class="detail-row"><span class="detail-label">Tipe:</span><span class="detail-value">${acc.type}</span></div>
-            <div class="detail-row"><span class="detail-label">Normal:</span><span class="detail-value">${acc.normal}</span></div>
-        `,
+        details: `<div class="detail-row"><span class="detail-label">Kode:</span><span class="detail-value">${acc.code}</span></div><div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${acc.name}</span></div><div class="detail-row"><span class="detail-label">Tipe:</span><span class="detail-value">${acc.type}</span></div><div class="detail-row"><span class="detail-label">Normal:</span><span class="detail-value">${acc.normal}</span></div>`,
         requirePassword: true,
         onConfirm: () => {
             coaDatabase = coaDatabase.filter(a => a.code !== code);
@@ -1783,41 +1797,27 @@ function confirmDeleteCoa(code) {
 }
 
 function downloadCoaTemplate() {
-    const template = coaDatabase.map(a => ({
-        'Kode': a.code,
-        'Nama Akun': a.name,
-        'Nama Buku Besar': a.ledgerName || a.name,
-        'Tipe': a.type,
-        'Normal': a.normal
-    }));
+    const template = coaDatabase.map(a => ({ 'Kode': a.code, 'Nama Akun': a.name, 'Nama Buku Besar': a.ledgerName || a.name, 'Tipe': a.type, 'Normal': a.normal }));
     const ws = XLSX.utils.json_to_sheet(template);
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'COA Data');
-    const filename = `COA_Template_${new Date().toISOString().split('T')[0]}.xlsx`;
-    XLSX.writeFile(wb, filename);
+    XLSX.writeFile(wb, `COA_Template_${new Date().toISOString().split('T')[0]}.xlsx`);
     showToast(`Template COA berhasil didownload! (${template.length} akun) 📥`);
 }
 
-function triggerCoaUpload() {
-    pendingUploadAction = 'coa';
-    document.getElementById('excel-upload').click();
-}
-
+function triggerCoaUpload() { pendingUploadAction = 'coa'; document.getElementById('excel-upload').click(); }
 function handleCoaUpload(event) {
     const file = event.target.files[0];
     if (!file) { pendingUploadAction = null; return; }
     pendingUploadFile = file;
-    
     document.getElementById('file-info-name').textContent = file.name;
     document.getElementById('file-info-size').textContent = formatFileSize(file.size);
     document.getElementById('file-info-source').textContent = 'Local Disk';
     document.getElementById('file-info-box').style.display = 'block';
-    
     openPasswordModal();
     event.target.value = '';
 }
 
-// ===== REKENING CRUD =====
 function renderRekeningTable() {
     const search = document.getElementById('rek-search').value.toLowerCase();
     const filtered = rekeningDatabase.filter(r => r.number.toLowerCase().includes(search) || r.name.toLowerCase().includes(search) || (r.ledgerName || '').toLowerCase().includes(search));
@@ -1856,10 +1856,7 @@ function openRekeningModal(number = null) {
 
 function closeRekeningModal() { document.getElementById('rek-modal').classList.remove('show'); editingRekNumber = null; }
 
-function triggerAddRekening() {
-    pendingManualAction = 'rekening';
-    openManualPasswordModal();
-}
+function triggerAddRekening() { pendingManualAction = 'rekening'; openManualPasswordModal(); }
 
 function confirmSaveRekening() {
     const number = document.getElementById('rek-number').value.trim();
@@ -1868,13 +1865,7 @@ function confirmSaveRekening() {
     if (!number || !name) return showToast('No. Rekening dan Nama Pemilik wajib diisi!', 'error');
     const autoLedger = ledgerName || `Rekening a.n. ${name}`;
     if (!editingRekNumber && rekeningDatabase.find(r => r.number === number)) return showToast('Nomor rekening sudah ada!', 'error');
-
-    const details = `
-        <div class="detail-row"><span class="detail-label">No. Rekening:</span><span class="detail-value">${number}</span></div>
-        <div class="detail-row"><span class="detail-label">Nama Pemilik:</span><span class="detail-value">${name}</span></div>
-        <div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${autoLedger}</span></div>
-    `;
-
+    const details = `<div class="detail-row"><span class="detail-label">No. Rekening:</span><span class="detail-value">${number}</span></div><div class="detail-row"><span class="detail-label">Nama Pemilik:</span><span class="detail-value">${name}</span></div><div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${autoLedger}</span></div>`;
     showConfirmModal({
         icon: 'success', iconText: '💾',
         title: editingRekNumber ? 'Konfirmasi Update Rekening' : 'Konfirmasi Tambah Rekening',
@@ -1906,11 +1897,7 @@ function confirmEditRekening(number) {
         icon: 'info', iconText: '✏️',
         title: 'Edit Rekening',
         message: `Edit rekening <strong>${r.number}</strong> a.n. ${r.name}?`,
-        details: `
-            <div class="detail-row"><span class="detail-label">No. Rekening:</span><span class="detail-value">${r.number}</span></div>
-            <div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${r.name}</span></div>
-            <div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${r.ledgerName || '-'}</span></div>
-        `,
+        details: `<div class="detail-row"><span class="detail-label">No. Rekening:</span><span class="detail-value">${r.number}</span></div><div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${r.name}</span></div><div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${r.ledgerName || '-'}</span></div>`,
         requirePassword: true,
         onConfirm: () => openRekeningModal(number)
     });
@@ -1923,11 +1910,7 @@ function confirmDeleteRekening(number) {
         icon: 'danger', iconText: '🗑️',
         title: 'Hapus Rekening',
         message: `Hapus rekening <strong>${r.number}</strong> a.n. ${r.name} dari database?`,
-        details: `
-            <div class="detail-row"><span class="detail-label">No. Rekening:</span><span class="detail-value">${r.number}</span></div>
-            <div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${r.name}</span></div>
-            <div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${r.ledgerName || '-'}</span></div>
-        `,
+        details: `<div class="detail-row"><span class="detail-label">No. Rekening:</span><span class="detail-value">${r.number}</span></div><div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${r.name}</span></div><div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${r.ledgerName || '-'}</span></div>`,
         requirePassword: true,
         onConfirm: () => {
             rekeningDatabase = rekeningDatabase.filter(x => x.number !== number);
@@ -1942,34 +1925,23 @@ function confirmDeleteRekening(number) {
 }
 
 function downloadRekeningTemplate() {
-    const template = rekeningDatabase.map(r => ({
-        'No Rekening': r.number,
-        'Nama Pemilik Rekening': r.name,
-        'Nama Buku Besar': r.ledgerName || `Rekening a.n. ${r.name}`
-    }));
+    const template = rekeningDatabase.map(r => ({ 'No Rekening': r.number, 'Nama Pemilik Rekening': r.name, 'Nama Buku Besar': r.ledgerName || `Rekening a.n. ${r.name}` }));
     const ws = XLSX.utils.json_to_sheet(template);
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'Rekening Data');
-    const filename = `Rekening_Template_${new Date().toISOString().split('T')[0]}.xlsx`;
-    XLSX.writeFile(wb, filename);
+    XLSX.writeFile(wb, `Rekening_Template_${new Date().toISOString().split('T')[0]}.xlsx`);
     showToast(`Template Rekening berhasil didownload! (${template.length} rekening) 📥`);
 }
 
-function triggerRekeningUpload() {
-    pendingUploadAction = 'rekening';
-    document.getElementById('rek-excel-upload').click();
-}
-
+function triggerRekeningUpload() { pendingUploadAction = 'rekening'; document.getElementById('rek-excel-upload').click(); }
 function handleRekeningUpload(event) {
     const file = event.target.files[0];
     if (!file) { pendingUploadAction = null; return; }
     pendingUploadFile = file;
-    
     document.getElementById('file-info-name').textContent = file.name;
     document.getElementById('file-info-size').textContent = formatFileSize(file.size);
     document.getElementById('file-info-source').textContent = 'Local Disk';
     document.getElementById('file-info-box').style.display = 'block';
-    
     openPasswordModal();
     event.target.value = '';
 }
@@ -2001,17 +1973,9 @@ function showRekImportPreview(parsed, errors) {
     const totalRows = parsed.length + errors.length;
     const existingCount = parsed.filter(p => rekeningDatabase.find(r => r.number === p.number)).length;
     const newCount = parsed.length - existingCount;
-    document.getElementById('rek-import-summary').innerHTML = `
-        <div class="stat-row"><span>Total baris di Excel:</span><span><strong>${totalRows}</strong></span></div>
-        <div class="stat-row"><span>✅ Data valid:</span><span class="stat-ok"><strong>${parsed.length}</strong></span></div>
-        <div class="stat-row"><span>➕ Rekening baru:</span><span class="stat-ok"><strong>${newCount}</strong></span></div>
-        <div class="stat-row"><span>⚠️ Nomor sudah ada:</span><span class="stat-skip"><strong>${existingCount}</strong></span></div>
-        <div class="stat-row"><span>❌ Baris error:</span><span class="stat-err"><strong>${errors.length}</strong></span></div>`;
+    document.getElementById('rek-import-summary').innerHTML = `<div class="stat-row"><span>Total baris di Excel:</span><span><strong>${totalRows}</strong></span></div><div class="stat-row"><span>✅ Data valid:</span><span class="stat-ok"><strong>${parsed.length}</strong></span></div><div class="stat-row"><span>➕ Rekening baru:</span><span class="stat-ok"><strong>${newCount}</strong></span></div><div class="stat-row"><span>⚠️ Nomor sudah ada:</span><span class="stat-skip"><strong>${existingCount}</strong></span></div><div class="stat-row"><span>❌ Baris error:</span><span class="stat-err"><strong>${errors.length}</strong></span></div>`;
     let previewHtml = '<table class="preview-table"><thead><tr><th>Row</th><th>No. Rekening</th><th>Nama Pemilik</th><th>Nama Buku Besar</th><th>Status</th></tr></thead><tbody>';
-    parsed.forEach(p => {
-        const exists = rekeningDatabase.find(r => r.number === p.number);
-        previewHtml += `<tr><td>-</td><td>${p.number}</td><td>${p.name}</td><td>${p.ledgerName}</td><td class="stat-${exists ? 'skip' : 'ok'}">${exists ? '⚠️ Sudah ada' : '✅ Baru'}</td></tr>`;
-    });
+    parsed.forEach(p => { const exists = rekeningDatabase.find(r => r.number === p.number); previewHtml += `<tr><td>-</td><td>${p.number}</td><td>${p.name}</td><td>${p.ledgerName}</td><td class="stat-${exists ? 'skip' : 'ok'}">${exists ? '⚠️ Sudah ada' : '✅ Baru'}</td></tr>`; });
     errors.forEach(e => { previewHtml += `<tr class="error-row"><td>${e.row}</td><td>${e.data.number || '-'}</td><td>${e.data.name || '-'}</td><td>-</td><td class="stat-err">❌ ${e.errors.join(', ')}</td></tr>`; });
     previewHtml += '</tbody></table>';
     document.getElementById('rek-import-preview').innerHTML = previewHtml;
@@ -2039,7 +2003,6 @@ function confirmRekImport() {
 
 function closeRekImportModal() { document.getElementById('rek-import-modal').classList.remove('show'); pendingRekImportData = []; selectedRekImportMode = 'merge'; document.querySelectorAll('#rek-import-modal .import-option').forEach(o => o.classList.remove('selected')); document.querySelector('#rek-import-modal .import-option[data-mode="merge"]').classList.add('selected'); }
 
-// ===== UPLOAD EXCEL =====
 function openPasswordModal() {
     document.getElementById('upload-password').value = '';
     document.getElementById('password-error').style.display = 'none';
@@ -2066,10 +2029,7 @@ function verifyPassword() {
         closePasswordModal();
         pendingUploadAction = null;
         pendingUploadFile = null;
-        if (!file) {
-            showToast('Tidak ada file yang dipilih!', 'error');
-            return;
-        }
+        if (!file) { showToast('Tidak ada file yang dipilih!', 'error'); return; }
         processExcelFile(file, action);
     } else {
         document.getElementById('password-error').style.display = 'block';
@@ -2086,19 +2046,10 @@ function processExcelFile(file, action) {
             const workbook = XLSX.read(data, { type: 'array' });
             const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
             const jsonData = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
-            if (jsonData.length === 0) {
-                showToast('File Excel kosong!', 'error');
-                return;
-            }
-            if (action === 'coa') {
-                processCoaData(jsonData);
-            } else if (action === 'rekening') {
-                processRekeningData(jsonData);
-            }
-        } catch (err) {
-            console.error('Error:', err);
-            showToast('Gagal membaca file Excel! Pastikan format benar.', 'error');
-        }
+            if (jsonData.length === 0) { showToast('File Excel kosong!', 'error'); return; }
+            if (action === 'coa') processCoaData(jsonData);
+            else if (action === 'rekening') processRekeningData(jsonData);
+        } catch (err) { console.error('Error:', err); showToast('Gagal membaca file Excel! Pastikan format benar.', 'error'); }
     };
     reader.onerror = () => showToast('Gagal membaca file!', 'error');
     reader.readAsArrayBuffer(file);
@@ -2136,17 +2087,9 @@ function showImportPreview(parsed, errors) {
     const totalRows = parsed.length + errors.length;
     const existingCount = parsed.filter(p => coaDatabase.find(c => c.code === p.code)).length;
     const newCount = parsed.length - existingCount;
-    document.getElementById('import-summary').innerHTML = `
-        <div class="stat-row"><span>Total baris di Excel:</span><span><strong>${totalRows}</strong></span></div>
-        <div class="stat-row"><span>✅ Data valid:</span><span class="stat-ok"><strong>${parsed.length}</strong></span></div>
-        <div class="stat-row"><span>➕ Akun baru:</span><span class="stat-ok"><strong>${newCount}</strong></span></div>
-        <div class="stat-row"><span>⚠️ Kode sudah ada:</span><span class="stat-skip"><strong>${existingCount}</strong></span></div>
-        <div class="stat-row"><span>❌ Baris error:</span><span class="stat-err"><strong>${errors.length}</strong></span></div>`;
+    document.getElementById('import-summary').innerHTML = `<div class="stat-row"><span>Total baris di Excel:</span><span><strong>${totalRows}</strong></span></div><div class="stat-row"><span>✅ Data valid:</span><span class="stat-ok"><strong>${parsed.length}</strong></span></div><div class="stat-row"><span>➕ Akun baru:</span><span class="stat-ok"><strong>${newCount}</strong></span></div><div class="stat-row"><span>⚠️ Kode sudah ada:</span><span class="stat-skip"><strong>${existingCount}</strong></span></div><div class="stat-row"><span>❌ Baris error:</span><span class="stat-err"><strong>${errors.length}</strong></span></div>`;
     let previewHtml = '<table class="preview-table"><thead><tr><th>Row</th><th>Kode</th><th>Nama</th><th>Buku Besar</th><th>Tipe</th><th>Status</th></tr></thead><tbody>';
-    parsed.forEach(p => {
-        const exists = coaDatabase.find(c => c.code === p.code);
-        previewHtml += `<tr><td>-</td><td>${p.code}</td><td>${p.name}</td><td>${p.ledgerName || '-'}</td><td>${p.type}</td><td class="stat-${exists ? 'skip' : 'ok'}">${exists ? '⚠️ Sudah ada' : '✅ Baru'}</td></tr>`;
-    });
+    parsed.forEach(p => { const exists = coaDatabase.find(c => c.code === p.code); previewHtml += `<tr><td>-</td><td>${p.code}</td><td>${p.name}</td><td>${p.ledgerName || '-'}</td><td>${p.type}</td><td class="stat-${exists ? 'skip' : 'ok'}">${exists ? '⚠️ Sudah ada' : '✅ Baru'}</td></tr>`; });
     errors.forEach(e => { previewHtml += `<tr class="error-row"><td>${e.row}</td><td>${e.data.code || '-'}</td><td>${e.data.name || '-'}</td><td>-</td><td>${e.data.type || '-'}</td><td class="stat-err">❌ ${e.errors.join(', ')}</td></tr>`; });
     previewHtml += '</tbody></table>';
     document.getElementById('import-preview').innerHTML = previewHtml;
@@ -2174,7 +2117,6 @@ function confirmImport() {
 
 function closeImportModal() { document.getElementById('import-modal').classList.remove('show'); pendingImportData = []; selectedImportMode = 'merge'; document.querySelectorAll('#import-modal .import-option').forEach(o => o.classList.remove('selected')); document.querySelector('#import-modal .import-option[data-mode="merge"]').classList.add('selected'); }
 
-// ===== PASSWORD MODAL (TAMBAH MANUAL) =====
 function openManualPasswordModal() {
     document.getElementById('manual-password').value = '';
     document.getElementById('manual-password-error').style.display = 'none';
@@ -2201,47 +2143,30 @@ function verifyManualPassword() {
     }
 }
 
-// ===== CONFIRM MODAL =====
 function showConfirmModal({ icon, iconText, title, message, details, requirePassword, onConfirm }) {
     document.getElementById('confirm-icon').className = `confirm-icon ${icon}`;
     document.getElementById('confirm-icon').textContent = iconText;
     document.getElementById('confirm-title').textContent = title;
     document.getElementById('confirm-message').innerHTML = message;
-    
     const detailsEl = document.getElementById('confirm-details');
-    if (details) {
-        detailsEl.innerHTML = details;
-        detailsEl.style.display = 'block';
-    } else {
-        detailsEl.style.display = 'none';
-    }
-
+    if (details) { detailsEl.innerHTML = details; detailsEl.style.display = 'block'; }
+    else { detailsEl.style.display = 'none'; }
     const passwordBox = document.getElementById('confirm-password-box');
     if (requirePassword) {
         passwordBox.style.display = 'block';
         document.getElementById('confirm-password').value = '';
         document.getElementById('confirm-password-error').classList.remove('show');
-    } else {
-        passwordBox.style.display = 'none';
-    }
-
+    } else { passwordBox.style.display = 'none'; }
     pendingConfirmAction = onConfirm;
     document.getElementById('confirm-modal').classList.add('show');
-    
-    if (requirePassword) {
-        setTimeout(() => document.getElementById('confirm-password').focus(), 100);
-    }
+    if (requirePassword) setTimeout(() => document.getElementById('confirm-password').focus(), 100);
 }
 
-function closeConfirmModal() {
-    document.getElementById('confirm-modal').classList.remove('show');
-    pendingConfirmAction = null;
-}
+function closeConfirmModal() { document.getElementById('confirm-modal').classList.remove('show'); pendingConfirmAction = null; }
 
 function executeConfirmAction() {
     const passwordBox = document.getElementById('confirm-password-box');
     const requirePassword = passwordBox.style.display !== 'none';
-    
     if (requirePassword) {
         const input = document.getElementById('confirm-password').value;
         if (input !== UPLOAD_PASSWORD) {
@@ -2253,11 +2178,7 @@ function executeConfirmAction() {
             return;
         }
     }
-    
-    if (pendingConfirmAction) {
-        pendingConfirmAction();
-        closeConfirmModal();
-    }
+    if (pendingConfirmAction) { pendingConfirmAction(); closeConfirmModal(); }
 }
 
 function formatFileSize(bytes) {
