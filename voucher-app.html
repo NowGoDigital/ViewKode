@@ -115,48 +115,101 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
 .dash-guide .feat-item { display: flex; align-items: flex-start; gap: 8px; margin: 4px 0; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; }
 .dash-guide .feat-icon { flex-shrink: 0; margin-top: 2px; font-size: 0.7rem; }
 
-/* ✅ DASHBOARD CONTENT - VIDEO + GREETING */
-.dash-content { 
-    display: grid; 
-    grid-template-columns: 1fr 380px; 
-    gap: 18px; 
+/* ✅ LAYOUT BARU: TEKS DI ATAS VIDEO + GAMBAR DI KANAN */
+.dash-content {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 18px;
     align-items: start;
-    max-height: calc(100vh - 276px);  /* ← BATAS TINGGI = SIDEBAR */
 }
 
-.video-frame { 
-    position: relative; 
-    aspect-ratio: 16 / 9; 
-    max-height: calc(100vh - 276px);  /* ← SAMA DENGAN DASH-CONTENT */
-    width: auto;
-    max-width: 100%;
-    margin: 0;
-    border-radius: 16px; 
-    overflow: hidden; 
-    background: #0a1a2f; 
-    box-shadow: 0 12px 32px rgba(0,0,0,0.4); 
-}
-.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
-
-/* ✅ GREETING CARD */
-.greeting-card { 
-    background: linear-gradient(135deg, rgba(244,212,124,0.12) 0%, rgba(42,74,111,0.55) 100%); 
-    backdrop-filter: blur(20px); 
-    border: 1px solid var(--glass-border); 
-    border-radius: 16px; 
-    padding: 20px; 
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3), inset 0 1px 0 rgba(244,212,124,0.15); 
-    position: relative; 
-    overflow: hidden; 
+/* Greeting text di atas video */
+.greeting-text-card {
+    background: linear-gradient(135deg, rgba(244,212,124,0.12) 0%, rgba(42,74,111,0.55) 100%);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 18px 22px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3), inset 0 1px 0 rgba(244,212,124,0.15);
+    text-align: center;
     animation: greetingSlideIn 0.6s ease-out;
-    max-height: calc(100vh - 276px);  /* ← SAMA DENGAN VIDEO */
-    overflow-y: auto;                 /* ← SCROLL KALAU KONTEN PANJANG */
+    grid-column: 1 / 2;
 }
 @keyframes greetingSlideIn {
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
 }
-.greeting-card::before {
+.greeting-emoji {
+    font-size: 2.8rem;
+    display: block;
+    margin-bottom: 10px;
+    animation: emojiBounce 2s ease-in-out infinite;
+}
+@keyframes emojiBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+.greeting-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+.greeting-message {
+    font-size: 0.88rem;
+    color: var(--text-primary);
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+.greeting-message strong {
+    color: var(--gold-light);
+    font-weight: 700;
+}
+.greeting-time {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+/* Video YouTube */
+.video-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #0a1a2f;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+    grid-column: 1 / 2;
+}
+.video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* Gambar di kanan */
+.greeting-image-card {
+    background: linear-gradient(135deg, rgba(244,212,124,0.12) 0%, rgba(42,74,111,0.55) 100%);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3), inset 0 1px 0 rgba(244,212,124,0.15);
+    position: relative;
+    overflow: hidden;
+    animation: greetingSlideIn 0.6s ease-out;
+    grid-column: 2 / 3;
+    grid-row: 1 / 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.greeting-image-card::before {
     content: '';
     position: absolute;
     top: -50%;
@@ -171,65 +224,22 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
     0%, 100% { transform: translate(0, 0); }
     50% { transform: translate(-20px, 20px); }
 }
-.greeting-emoji {
-    font-size: 3rem;
-    display: block;
-    text-align: center;
-    margin-bottom: 12px;
-    animation: emojiBounce 2s ease-in-out infinite;
-}
-@keyframes emojiBounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-}
-.greeting-title {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--gold-light);
-    text-align: center;
-    margin-bottom: 8px;
-    line-height: 1.3;
-}
-.greeting-message {
-    font-size: 0.88rem;
-    color: var(--text-primary);
-    text-align: center;
-    line-height: 1.6;
-    margin-bottom: 16px;
-}
-.greeting-message strong {
-    color: var(--gold-light);
-    font-weight: 700;
-}
-.greeting-image {
+.greeting-image-card img {
     width: 100%;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-    position: relative;
-}
-.greeting-image img {
-    width: 100%;
-    height: 200px;
+    max-height: 280px;
     object-fit: cover;
-    display: block;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
     transition: transform 0.4s ease;
 }
-.greeting-image:hover img {
-    transform: scale(1.05);
+.greeting-image-card img:hover {
+    transform: scale(1.03);
 }
-.greeting-image::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, transparent 60%, rgba(10,26,47,0.4) 100%);
-    pointer-events: none;
-}
-.greeting-time {
-    text-align: center;
-    font-size: 0.75rem;
+.greeting-image-label {
+    margin-top: 12px;
+    font-size: 0.78rem;
     color: var(--text-secondary);
-    margin-top: 10px;
+    text-align: center;
     font-style: italic;
 }
 
@@ -461,6 +471,7 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
     .journal-grid { gap: 9px; } 
     .journal-column { padding: 10px; }
     .dash-content { grid-template-columns: 1fr; }
+    .greeting-image-card { grid-column: 1 / 2; grid-row: auto; }
 }
 @media (max-width: 900px) {
     .hamburger { display: block; }
@@ -485,6 +496,7 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
     .dash-stats { width: 100%; }
     .dash-stat { flex: 1; }
     .dash-content { grid-template-columns: 1fr; }
+    .greeting-image-card { grid-column: 1 / 2; grid-row: auto; }
 }
 </style>
 </head>
@@ -551,13 +563,16 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
             </div>
         </div>
 
-        <!-- ✅ VIDEO + GREETING -->
+        <!-- ✅ LAYOUT BARU: TEKS DI ATAS, VIDEO DI BAWAH, GAMBAR DI KANAN -->
         <div class="dash-content">
+            <div class="greeting-text-card" id="greetingTextCard">
+                <!-- Teks sapaan di-generate oleh JavaScript -->
+            </div>
             <div class="video-frame">
                 <iframe id="ytFrame" src="https://www.youtube.com/embed/3d69l9d4wZ0" title="Tutorial SmartVoucher" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
-            <div class="greeting-card" id="greetingCard">
-                <!-- Konten di-generate oleh JavaScript -->
+            <div class="greeting-image-card" id="greetingImageCard">
+                <!-- Gambar di-generate oleh JavaScript -->
             </div>
         </div>
     </div>
@@ -1155,7 +1170,7 @@ function changeVideoFromMenu() {
     showToast('Video berhasil diganti! 🎬');
 }
 
-// ===== GREETING CARD - SMART & FRIENDLY =====
+// ===== GREETING - LAYOUT BARU =====
 function updateGreeting() {
     const now = new Date();
     const hour = now.getHours();
@@ -1165,28 +1180,24 @@ function updateGreeting() {
     let emoji, title, message, imageFile, timeLabel;
     
     if (hour >= 5 && hour < 12) {
-        // Pagi (05:00 - 11:59)
         emoji = '☀️';
         title = 'Selamat Pagi!';
         message = `Halo bestie! 👋 Jam <strong>${timeStr}</strong> nih, waktunya <strong>ngopi dulu</strong> biar semangat ngisi voucher hari ini! ☕✨<br><br>Yuk, gas ngopi sebelum kerja! 💪`;
         imageFile = 'minum.webp';
         timeLabel = 'Waktu Ngopi ☕';
     } else if (hour >= 12 && hour < 15) {
-        // Siang (12:00 - 14:59)
         emoji = '🌞';
         title = 'Selamat Siang!';
         message = `Hii bestie! 🍽️ Jam <strong>${timeStr}</strong> nih, perut udah bunyi belum? Yuk <strong>makan siang dulu</strong> biar nggak lemes! 🍚🥗<br><br>Isi bensin dulu ya, baru lanjut kerja! 🔋`;
         imageFile = 'makan.webp';
         timeLabel = 'Waktu Makan Siang 🍽️';
     } else if (hour >= 15 && hour < 18) {
-        // Sore (15:00 - 17:59)
         emoji = '🌤️';
         title = 'Selamat Sore!';
         message = `Hey bestie! ☕ Jam <strong>${timeStr}</strong> nih, waktunya <strong>ngopi sore</strong> biar fresh lagi! 🌅✨<br><br>Ngopi dulu yuk, biar makin produktif! 💼🔥`;
         imageFile = 'minum.webp';
         timeLabel = 'Waktu Ngopi Sore ☕';
     } else {
-        // Malam (18:00 - 04:59)
         emoji = '🌙';
         title = 'Selamat Malam!';
         message = `Halo bestie! 🌙 Jam <strong>${timeStr}</strong> nih, waktunya <strong>ngopi malam</strong> sambil kerja santai~ ☕🌟<br><br>Tapi jangan lupa istirahat ya! 😴`;
@@ -1194,15 +1205,18 @@ function updateGreeting() {
         timeLabel = 'Waktu Ngopi Malam ☕';
     }
     
-    const card = document.getElementById('greetingCard');
-    card.innerHTML = `
+    // Teks di atas video
+    document.getElementById('greetingTextCard').innerHTML = `
         <span class="greeting-emoji">${emoji}</span>
         <div class="greeting-title">${title}</div>
         <div class="greeting-message">${message}</div>
-        <div class="greeting-image">
-            <img src="${imageFile}" alt="${timeLabel}" onerror="this.style.display='none'">
-        </div>
         <div class="greeting-time">🕐 ${timeLabel} • ${formatDateIndo(now.toISOString().split('T')[0])}</div>
+    `;
+    
+    // Gambar di kanan
+    document.getElementById('greetingImageCard').innerHTML = `
+        <img src="${imageFile}" alt="${timeLabel}" onerror="this.style.display='none'">
+        <div class="greeting-image-label">${timeLabel}</div>
     `;
 }
 
