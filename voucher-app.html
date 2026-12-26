@@ -85,28 +85,27 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
 .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 12px; flex-wrap: wrap; }
 .page-title { font-size: 1.7rem; font-weight: 700; background: linear-gradient(90deg, #fff 30%, var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 .page-subtitle { color: var(--text-secondary); font-size: 0.85rem; margin-top: 3px; }
-/* ✅ DASH HERO - PERSEMPIT PADDING */
-.dash-hero { display: flex; flex-direction: column; gap: 8px; background: linear-gradient(120deg, rgba(244,212,124,0.18) 0%, rgba(42,74,111,0.6) 45%, rgba(96,165,250,0.18) 100%); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 14px; padding: 10px 14px; margin-bottom: 10px; box-shadow: 0 8px 28px rgba(0,0,0,0.3); }
-.dash-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.dash-hero-left { display: flex; align-items: center; gap: 10px; }
-.dash-hero-badge { width: 40px; height: 40px; border-radius: 11px; background: linear-gradient(135deg, var(--gold-light), var(--gold)); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 18px rgba(244,212,124,0.5); flex-shrink: 0; }
-.dash-hero-badge svg { width: 20px; height: 20px; stroke: var(--navy-1); fill: none; stroke-width: 2; }
-.dash-hero-title { font-size: 1.1rem; font-weight: 700; background: linear-gradient(90deg, #fff, var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-.dash-hero-sub { color: var(--text-secondary); font-size: 0.75rem; margin-top: 1px; }
-.dash-stats { display: flex; gap: 10px; flex-wrap: wrap; }
-.dash-stat { background: rgba(30,58,95,0.5); border: 1px solid var(--glass-border-soft); border-radius: 10px; padding: 8px 16px; min-width: 110px; text-align: center; transition: var(--transition); position: relative; overflow: hidden; }
+.dash-hero { display: flex; flex-direction: column; gap: 12px; background: linear-gradient(120deg, rgba(244,212,124,0.18) 0%, rgba(42,74,111,0.6) 45%, rgba(96,165,250,0.18) 100%); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 16px; padding: 14px 18px; margin-bottom: 14px; box-shadow: 0 8px 28px rgba(0,0,0,0.3); }
+.dash-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.dash-hero-left { display: flex; align-items: center; gap: 14px; }
+.dash-hero-badge { width: 46px; height: 46px; border-radius: 13px; background: linear-gradient(135deg, var(--gold-light), var(--gold)); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 22px rgba(244,212,124,0.5); flex-shrink: 0; }
+.dash-hero-badge svg { width: 24px; height: 24px; stroke: var(--navy-1); fill: none; stroke-width: 2; }
+.dash-hero-title { font-size: 1.25rem; font-weight: 700; background: linear-gradient(90deg, #fff, var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.dash-hero-sub { color: var(--text-secondary); font-size: 0.82rem; margin-top: 2px; }
+.dash-stats { display: flex; gap: 12px; flex-wrap: wrap; }
+.dash-stat { background: rgba(30,58,95,0.5); border: 1px solid var(--glass-border-soft); border-radius: 12px; padding: 10px 20px; min-width: 120px; text-align: center; transition: var(--transition); position: relative; overflow: hidden; }
 .dash-stat::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--gold-light), transparent); opacity: 0.7; }
 .dash-stat:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: 0 8px 22px rgba(0,0,0,0.3); }
-.dash-stat .num { font-size: 1.5rem; font-weight: 800; line-height: 1.1; }
-.dash-stat .lbl { font-size: 0.6rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; margin-top: 1px; font-weight: 600; }
+.dash-stat .num { font-size: 1.7rem; font-weight: 800; line-height: 1.1; }
+.dash-stat .lbl { font-size: 0.66rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; font-weight: 600; }
 .dash-stat.coa .num { color: #c4b5fd; }
 .dash-stat.rek .num { color: var(--rek-blue); }
-.dash-guide { border-top: 1px dashed rgba(244,212,124,0.3); padding-top: 6px; }
-.dash-guide h4 { font-size: 0.65rem; color: var(--gold-light); text-transform: uppercase; letter-spacing: 1.2px; font-weight: 700; display: inline; }
-.dash-guide .guide-text { color: var(--text-secondary); font-size: 0.75rem; line-height: 1.5; display: inline; }
+.dash-guide { border-top: 1px dashed rgba(244,212,124,0.3); padding-top: 10px; }
+.dash-guide h4 { font-size: 0.7rem; color: var(--gold-light); text-transform: uppercase; letter-spacing: 1.2px; font-weight: 700; display: inline; }
+.dash-guide .guide-text { color: var(--text-secondary); font-size: 0.8rem; line-height: 1.6; display: inline; }
 .dash-guide strong { color: var(--gold-light); font-weight: 600; }
-.dash-guide .feat { margin-top: 4px; }
-.dash-guide .feat-item { display: flex; align-items: flex-start; gap: 6px; margin: 2px 0; font-size: 0.75rem; color: var(--text-secondary); line-height: 1.4; }
+.dash-guide .feat { margin-top: 8px; }
+.dash-guide .feat-item { display: flex; align-items: flex-start; gap: 8px; margin: 4px 0; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; }
 .dash-guide .feat-icon { flex-shrink: 0; margin-top: 2px; font-size: 0.7rem; }
 /* ✅ DASHBOARD CONTENT */
 .dash-content {
@@ -342,12 +341,19 @@ z-index: 3;
 .single-row .field-box.empty { background: rgba(30,58,95,0.35); border-color: var(--glass-border-soft); color: var(--text-secondary); font-style: normal; }
 .single-row .field-label { font-size: 0.62rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
 .single-row .field-label-dummy { font-size: 0.62rem; visibility: hidden; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; height: 12px; }
+/* ✅ ACCOUNT ROW - LAYOUT ALA SLIP DEBET (LABEL DI ATAS FIELD) */
 .account-row { display: flex; gap: 6px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 5px; padding-bottom: 7px; border-bottom: 1px dashed rgba(244,212,124,0.15); }
 .account-row:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-.account-row .row-select { flex: 1; min-width: 0; padding: 7px 9px; background: rgba(30,58,95,0.4); border: 1px solid var(--glass-border-soft); border-radius: 8px; color: var(--text-primary); font-size: 0.78rem; transition: var(--transition); }
+.account-row .row-select { flex: 0 0 128px; min-width: 0; padding: 7px 9px; background: rgba(30,58,95,0.4); border: 1px solid var(--glass-border-soft); border-radius: 8px; color: var(--text-primary); font-size: 0.78rem; transition: var(--transition); }
 .account-row .row-select:focus { outline: none; border-color: var(--gold); }
 .account-row .row-select option { background: var(--navy-2); color: var(--text-primary); }
-.account-row .row-field { flex: 1; min-width: 0; padding: 7px 9px; background: rgba(244,212,124,0.08); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--gold-light); font-size: 0.78rem; font-weight: 600; font-style: italic; }
+.account-row .field-group-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.account-row .field-group-ledger { flex: 0 0 auto; display: flex; flex-direction: column; gap: 3px; }
+.account-row .field-label { font-size: 0.6rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+.account-row .field-label-dummy { font-size: 0.6rem; visibility: hidden; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; height: 11px; }
+.account-row .row-field { padding: 7px 9px; background: rgba(244,212,124,0.08); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--gold-light); font-size: 0.78rem; font-weight: 600; font-style: italic; min-height: 34px; display: flex; align-items: center; word-break: break-word; }
+.account-row .field-group-main .row-field { width: 100%; }
+.account-row .field-group-ledger .row-field { white-space: nowrap; width: max-content; min-width: 90px; }
 .account-row .row-field.empty { background: rgba(30,58,95,0.35); border-color: var(--glass-border-soft); color: var(--text-secondary); font-style: normal; }
 .account-row .row-amount { flex: 0 0 105px; width: 105px; padding: 7px 9px; background: rgba(30,58,95,0.4); border: 1px solid var(--glass-border-soft); border-radius: 8px; color: var(--text-primary); font-size: 0.78rem; font-weight: 600; text-align: right; }
 .account-row .row-amount:focus { outline: none; border-color: var(--gold); }
@@ -483,11 +489,34 @@ z-index: 3;
 .file-info-row { display: flex; justify-content: space-between; padding: 4px 0; font-size: 0.82rem; }
 .file-info-row .label { color: var(--text-secondary); }
 .file-info-row .value { color: var(--gold-light); font-weight: 600; word-break: break-all; }
+/* ✅ PRINT SLIP UMUM - MULTI HALAMAN */
+.umum-page { width: 17cm; min-height: 24.5cm; background: #fff; color: #111; padding: 4px 0; box-sizing: border-box; font-family: 'Inter', Arial, sans-serif; page-break-after: always; }
+.umum-page:last-child { page-break-after: auto; }
+.umum-print-header { border-bottom: 2px solid #111; padding-bottom: 6px; margin-bottom: 10px; }
+.umum-title { font-size: 18px; font-weight: 800; letter-spacing: 1px; }
+.umum-title small { font-size: 11px; font-weight: 400; letter-spacing: 0; }
+.umum-meta { display: flex; justify-content: space-between; font-size: 12px; margin-top: 4px; }
+.umum-desc { font-size: 12px; margin-top: 6px; }
+.umum-nominal { font-size: 13px; margin-top: 4px; font-weight: 700; }
+.umum-cols { display: flex; gap: 10px; }
+.umum-col { flex: 1; min-width: 0; }
+.umum-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.umum-table th, .umum-table td { border: 1px solid #333; padding: 5px 6px; text-align: left; vertical-align: top; }
+.umum-table th { background: #e8e8e8; font-weight: 700; }
+.umum-table td.amt, .umum-table th.amt { text-align: right; white-space: nowrap; }
+.umum-table td.empty { text-align: center; color: #999; }
+.umum-totals { margin-top: 14px; border-top: 2px solid #111; padding-top: 6px; }
+.umum-total-row { display: flex; justify-content: space-between; font-size: 12px; padding: 3px 0; }
+.umum-total-row.ok b { color: #16a34a; }
+.umum-total-row.err b { color: #dc2626; }
+.umum-sign { display: flex; justify-content: space-between; margin-top: 42px; font-size: 12px; text-align: center; }
+.umum-sign div { width: 30%; }
 @media print {
 @page { size: A4; margin: 2.5cm 2cm 2cm 2cm; }
 body * { visibility: hidden; }
 #print-container, #print-container * { visibility: visible; }
 #print-container { position: absolute; left: 0; top: 0; width: 17cm; height: 25.2cm; background: white; }
+#print-container.print-umum { position: static; height: auto; }
 .sidebar, .hamburger, .action-buttons, .bg-blob, .modal-overlay, .toast, .nav-menu, .page-header, .top-date-bar, .voucher-info-grid, .journal-section-title, .journal-grid, .balance-indicator { display: none !important; }
 .main-content { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
 .view { display: none !important; }
@@ -1156,7 +1185,7 @@ document.getElementById('ytFrame').src = 'https://www.youtube.com/embed/' + id;
 localStorage.setItem('ytVideoId', id);
 showToast('Video berhasil diganti! 🎬');
 }
-// ===== GREETING - TEKS BERJALAN COMPACT =====
+// ===== GREETING - TEKS BERJALAN =====
 function updateGreeting() {
 const now = new Date();
 const hour = now.getHours();
@@ -1252,7 +1281,7 @@ function setupVideo() {
 const saved = localStorage.getItem('ytVideoId');
 if (saved) document.getElementById('ytFrame').src = 'https://www.youtube.com/embed/' + saved;
 }
-// ===== ACCOUNT ROWS =====
+// ===== ACCOUNT ROWS - LAYOUT ALA SLIP DEBET =====
 function addAccountRow(containerId, type, showDesc = true) {
 const container = document.getElementById(containerId);
 const row = document.createElement('div');
@@ -1262,10 +1291,10 @@ const mode = modeSelect ? modeSelect.value : 'coa';
 let options = '<option value="">-- Pilih --</option>';
 if (mode === 'coa') { coaDatabase.forEach(a => { options += `<option value="${a.code}">${a.code} - ${a.name}</option>`; }); }
 else { rekeningDatabase.forEach(r => { options += `<option value="${r.number}">${r.number} - ${r.name}</option>`; }); }
-row.innerHTML = `<select class="row-select" onchange="handleRowChange(this, '${type}')">${options}</select><div class="row-field empty" style="flex: 1; min-width: 0;">-</div><div class="row-field empty" style="flex: 1; min-width: 0;">-</div>${showDesc ? `<input type="text" class="row-amount" placeholder="Nominal" inputmode="numeric">` : ''}${showDesc ? `<button class="btn-remove" onclick="this.parentElement.remove(); updateTotals('${type}')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>` : ''}`;
+row.innerHTML = `<select class="row-select" onchange="handleRowChange(this, '${type}')">${options}</select><div class="field-group-main"><div class="field-label">Nama Akun / Pemilik</div><div class="row-field empty">-</div></div><div class="field-group-ledger"><div class="field-label-dummy">-</div><div class="row-field empty">-</div></div>${showDesc ? `<input type="text" class="row-amount" placeholder="Nominal" inputmode="numeric">` : ''}${showDesc ? `<button class="btn-remove" onclick="this.parentElement.remove(); updateTotals('${type}')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>` : ''}`;
 container.appendChild(row);
-const nameField = row.querySelector('.row-field:nth-child(2)');
-const ledgerField = row.querySelector('.row-field:nth-child(3)');
+const nameField = row.querySelector('.field-group-main .row-field');
+const ledgerField = row.querySelector('.field-group-ledger .row-field');
 nameField.dataset.role = 'name';
 ledgerField.dataset.role = 'ledger';
 if (showDesc) { row.querySelector('.row-amount').addEventListener('input', (e) => { let val = e.target.value.replace(/\D/g, ''); e.target.value = val ? parseInt(val).toLocaleString('id-ID') : ''; updateTotals(type); }); }
@@ -1537,14 +1566,83 @@ html += `<div style="position: absolute; top: ${topPx}px; left: ${leftPx}px; wid
 }
 container.innerHTML = html;
 }
+// ✅ PRINT SLIP UMUM - MULTI HALAMAN SESUAI JUMLAH BARIS
+function buildUmumPrintContent(debetRows, kreditRows) {
+const container = document.getElementById('print-container');
+const date = document.getElementById('date-umum-top').value;
+const desc = document.getElementById('desc-umum').value.trim() || '-';
+const voucherNo = generateVoucherNumber('umum');
+const totalD = debetRows.reduce((s, r) => s + r.amount, 0);
+const totalK = kreditRows.reduce((s, r) => s + r.amount, 0);
+const fmt = n => 'Rp ' + n.toLocaleString('id-ID');
+const ROWS_PER_PAGE = 12; // maks baris per kolom per halaman
+const maxRows = Math.max(debetRows.length, kreditRows.length);
+const totalPages = Math.max(1, Math.ceil(maxRows / ROWS_PER_PAGE));
+let html = '';
+for (let p = 0; p < totalPages; p++) {
+const dSlice = debetRows.slice(p * ROWS_PER_PAGE, (p + 1) * ROWS_PER_PAGE);
+const kSlice = kreditRows.slice(p * ROWS_PER_PAGE, (p + 1) * ROWS_PER_PAGE);
+const isLast = p === totalPages - 1;
+html += `<div class="umum-page">`;
+if (p === 0) {
+html += `<div class="umum-print-header">
+<div class="umum-title">SLIP UMUM</div>
+<div class="umum-meta"><div>No. Voucher: <b>${voucherNo}</b></div><div>Tanggal: <b>${date ? formatDateIndo(date) : '-'}</b></div></div>
+<div class="umum-desc"><b>Uraian Transaksi:</b> ${desc}</div>
+<div class="umum-nominal"><b>Nominal Total:</b> ${fmt(Math.max(totalD, totalK))}</div>
+</div>`;
+} else {
+html += `<div class="umum-print-header">
+<div class="umum-title">SLIP UMUM <small>(lanjutan — halaman ${p + 1} dari ${totalPages})</small></div>
+<div class="umum-meta"><div>No. Voucher: <b>${voucherNo}</b></div><div>Tanggal: <b>${date ? formatDateIndo(date) : '-'}</b></div></div>
+</div>`;
+}
+html += `<div class="umum-cols">`;
+// Kolom Debet
+html += `<div class="umum-col"><table class="umum-table"><thead><tr><th>Kode / No. Rek</th><th>Nama Akun / Pemilik</th><th class="amt">Debet</th></tr></thead><tbody>`;
+if (dSlice.length === 0) html += `<tr><td colspan="3" class="empty">—</td></tr>`;
+dSlice.forEach(r => {
+html += `<tr><td>${r.mode === 'coa' ? r.code : r.rekeningNumber}</td><td>${r.mode === 'coa' ? r.accountName : r.rekeningName}</td><td class="amt">${fmt(r.amount)}</td></tr>`;
+});
+html += `</tbody></table></div>`;
+// Kolom Kredit
+html += `<div class="umum-col"><table class="umum-table"><thead><tr><th>Kode / No. Rek</th><th>Nama Akun / Pemilik</th><th class="amt">Kredit</th></tr></thead><tbody>`;
+if (kSlice.length === 0) html += `<tr><td colspan="3" class="empty">—</td></tr>`;
+kSlice.forEach(r => {
+html += `<tr><td>${r.mode === 'coa' ? r.code : r.rekeningNumber}</td><td>${r.mode === 'coa' ? r.accountName : r.rekeningName}</td><td class="amt">${fmt(r.amount)}</td></tr>`;
+});
+html += `</tbody></table></div>`;
+html += `</div>`;
+// Total + tanda tangan hanya di halaman terakhir
+if (isLast) {
+html += `<div class="umum-totals">
+<div class="umum-total-row"><span>Total Debet</span><b>${fmt(totalD)}</b></div>
+<div class="umum-total-row"><span>Total Kredit</span><b>${fmt(totalK)}</b></div>
+<div class="umum-total-row ${totalD === totalK ? 'ok' : 'err'}"><span>Status Balance</span><b>${totalD === totalK ? '✓ BALANCED' : '✗ SELISIH ' + fmt(Math.abs(totalD - totalK))}</b></div>
+</div>`;
+html += `<div class="umum-sign"><div>Dibuat,<br><br><br><br>( ______________ )</div><div>Diperiksa,<br><br><br><br>( ______________ )</div><div>Disetujui,<br><br><br><br>( ______________ )</div></div>`;
+}
+html += `</div>`;
+}
+container.innerHTML = html;
+}
 function printVoucher(type) {
 if (type === 'debet') {
 buildPrintContent();
 const container = document.getElementById('print-container');
+container.classList.remove('print-umum');
 container.style.display = 'block';
 setTimeout(() => { window.print(); setTimeout(() => { container.style.display = 'none'; }, 500); }, 100);
-} else {
-showToast('Print untuk Slip Umum akan segera tersedia! 🖨️', 'warning');
+} else if (type === 'umum') {
+const debetRows = [], kreditRows = [];
+document.getElementById('debet-accounts-umum').querySelectorAll('.account-row').forEach(r => { const d = readUmumRow(r); if (d) debetRows.push(d); });
+document.getElementById('kredit-accounts-umum').querySelectorAll('.account-row').forEach(r => { const d = readUmumRow(r); if (d) kreditRows.push(d); });
+if (debetRows.length === 0 && kreditRows.length === 0) { showToast('Isi minimal satu akun Debet atau Kredit!', 'error'); return; }
+buildUmumPrintContent(debetRows, kreditRows);
+const container = document.getElementById('print-container');
+container.classList.add('print-umum');
+container.style.display = 'block';
+setTimeout(() => { window.print(); setTimeout(() => { container.style.display = 'none'; container.classList.remove('print-umum'); }, 500); }, 100);
 }
 }
 // ===== COA CRUD =====
@@ -1588,10 +1686,7 @@ document.getElementById('coa-ledger').value = '';
 document.getElementById('coa-modal').classList.add('show');
 }
 function closeCoaModal() { document.getElementById('coa-modal').classList.remove('show'); editingCoaCode = null; }
-function triggerAddCoa() {
-pendingManualAction = 'coa';
-openManualPasswordModal();
-}
+function triggerAddCoa() { pendingManualAction = 'coa'; openManualPasswordModal(); }
 function confirmSaveCoa() {
 const code = document.getElementById('coa-code').value.trim();
 const name = document.getElementById('coa-name').value.trim();
@@ -1600,13 +1695,7 @@ const type = document.getElementById('coa-type').value;
 const normal = document.getElementById('coa-normal').value;
 if (!code || !name) return showToast('Kode dan nama akun wajib diisi!', 'error');
 if (!editingCoaCode && coaDatabase.find(a => a.code === code)) return showToast('Kode akun sudah ada!', 'error');
-const details = `
-<div class="detail-row"><span class="detail-label">Kode:</span><span class="detail-value">${code}</span></div>
-<div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${name}</span></div>
-<div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${ledgerName || name}</span></div>
-<div class="detail-row"><span class="detail-label">Tipe:</span><span class="detail-value">${type}</span></div>
-<div class="detail-row"><span class="detail-label">Normal:</span><span class="detail-value">${normal}</span></div>
-`;
+const details = `<div class="detail-row"><span class="detail-label">Kode:</span><span class="detail-value">${code}</span></div><div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${name}</span></div><div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${ledgerName || name}</span></div><div class="detail-row"><span class="detail-label">Tipe:</span><span class="detail-value">${type}</span></div><div class="detail-row"><span class="detail-label">Normal:</span><span class="detail-value">${normal}</span></div>`;
 showConfirmModal({
 icon: 'success', iconText: '💾',
 title: editingCoaCode ? 'Konfirmasi Update Akun' : 'Konfirmasi Tambah Akun',
@@ -1637,12 +1726,7 @@ showConfirmModal({
 icon: 'info', iconText: '✏️',
 title: 'Edit Akun',
 message: `Edit akun <strong>${acc.code} - ${acc.name}</strong>?`,
-details: `
-<div class="detail-row"><span class="detail-label">Kode:</span><span class="detail-value">${acc.code}</span></div>
-<div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${acc.name}</span></div>
-<div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${acc.ledgerName || '-'}</span></div>
-<div class="detail-row"><span class="detail-label">Tipe:</span><span class="detail-value">${acc.type}</span></div>
-`,
+details: `<div class="detail-row"><span class="detail-label">Kode:</span><span class="detail-value">${acc.code}</span></div><div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${acc.name}</span></div><div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${acc.ledgerName || '-'}</span></div><div class="detail-row"><span class="detail-label">Tipe:</span><span class="detail-value">${acc.type}</span></div>`,
 requirePassword: true,
 onConfirm: () => openCoaModal(code)
 });
@@ -1654,12 +1738,7 @@ showConfirmModal({
 icon: 'danger', iconText: '🗑️',
 title: 'Hapus Akun',
 message: `Hapus akun <strong>${acc.code} - ${acc.name}</strong> dari database?`,
-details: `
-<div class="detail-row"><span class="detail-label">Kode:</span><span class="detail-value">${acc.code}</span></div>
-<div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${acc.name}</span></div>
-<div class="detail-row"><span class="detail-label">Tipe:</span><span class="detail-value">${acc.type}</span></div>
-<div class="detail-row"><span class="detail-label">Normal:</span><span class="detail-value">${acc.normal}</span></div>
-`,
+details: `<div class="detail-row"><span class="detail-label">Kode:</span><span class="detail-value">${acc.code}</span></div><div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${acc.name}</span></div><div class="detail-row"><span class="detail-label">Tipe:</span><span class="detail-value">${acc.type}</span></div><div class="detail-row"><span class="detail-label">Normal:</span><span class="detail-value">${acc.normal}</span></div>`,
 requirePassword: true,
 onConfirm: () => {
 coaDatabase = coaDatabase.filter(a => a.code !== code);
@@ -1673,24 +1752,14 @@ showToast('Akun berhasil dihapus! 🗑️');
 });
 }
 function downloadCoaTemplate() {
-const template = coaDatabase.map(a => ({
-'Kode': a.code,
-'Nama Akun': a.name,
-'Nama Buku Besar': a.ledgerName || a.name,
-'Tipe': a.type,
-'Normal': a.normal
-}));
+const template = coaDatabase.map(a => ({ 'Kode': a.code, 'Nama Akun': a.name, 'Nama Buku Besar': a.ledgerName || a.name, 'Tipe': a.type, 'Normal': a.normal }));
 const ws = XLSX.utils.json_to_sheet(template);
 const wb = XLSX.utils.book_new();
 XLSX.utils.book_append_sheet(wb, ws, 'COA Data');
-const filename = `COA_Template_${new Date().toISOString().split('T')[0]}.xlsx`;
-XLSX.writeFile(wb, filename);
+XLSX.writeFile(wb, `COA_Template_${new Date().toISOString().split('T')[0]}.xlsx`);
 showToast(`Template COA berhasil didownload! (${template.length} akun) 📥`);
 }
-function triggerCoaUpload() {
-pendingUploadAction = 'coa';
-document.getElementById('excel-upload').click();
-}
+function triggerCoaUpload() { pendingUploadAction = 'coa'; document.getElementById('excel-upload').click(); }
 function handleCoaUpload(event) {
 const file = event.target.files[0];
 if (!file) { pendingUploadAction = null; return; }
@@ -1738,10 +1807,7 @@ document.getElementById('rek-ledger').value = '';
 document.getElementById('rek-modal').classList.add('show');
 }
 function closeRekeningModal() { document.getElementById('rek-modal').classList.remove('show'); editingRekNumber = null; }
-function triggerAddRekening() {
-pendingManualAction = 'rekening';
-openManualPasswordModal();
-}
+function triggerAddRekening() { pendingManualAction = 'rekening'; openManualPasswordModal(); }
 function confirmSaveRekening() {
 const number = document.getElementById('rek-number').value.trim();
 const name = document.getElementById('rek-name').value.trim();
@@ -1749,11 +1815,7 @@ const ledgerName = document.getElementById('rek-ledger').value.trim();
 if (!number || !name) return showToast('No. Rekening dan Nama Pemilik wajib diisi!', 'error');
 const autoLedger = ledgerName || `Rekening a.n. ${name}`;
 if (!editingRekNumber && rekeningDatabase.find(r => r.number === number)) return showToast('Nomor rekening sudah ada!', 'error');
-const details = `
-<div class="detail-row"><span class="detail-label">No. Rekening:</span><span class="detail-value">${number}</span></div>
-<div class="detail-row"><span class="detail-label">Nama Pemilik:</span><span class="detail-value">${name}</span></div>
-<div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${autoLedger}</span></div>
-`;
+const details = `<div class="detail-row"><span class="detail-label">No. Rekening:</span><span class="detail-value">${number}</span></div><div class="detail-row"><span class="detail-label">Nama Pemilik:</span><span class="detail-value">${name}</span></div><div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${autoLedger}</span></div>`;
 showConfirmModal({
 icon: 'success', iconText: '💾',
 title: editingRekNumber ? 'Konfirmasi Update Rekening' : 'Konfirmasi Tambah Rekening',
@@ -1784,11 +1846,7 @@ showConfirmModal({
 icon: 'info', iconText: '✏️',
 title: 'Edit Rekening',
 message: `Edit rekening <strong>${r.number}</strong> a.n. ${r.name}?`,
-details: `
-<div class="detail-row"><span class="detail-label">No. Rekening:</span><span class="detail-value">${r.number}</span></div>
-<div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${r.name}</span></div>
-<div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${r.ledgerName || '-'}</span></div>
-`,
+details: `<div class="detail-row"><span class="detail-label">No. Rekening:</span><span class="detail-value">${r.number}</span></div><div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${r.name}</span></div><div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${r.ledgerName || '-'}</span></div>`,
 requirePassword: true,
 onConfirm: () => openRekeningModal(number)
 });
@@ -1800,11 +1858,7 @@ showConfirmModal({
 icon: 'danger', iconText: '🗑️',
 title: 'Hapus Rekening',
 message: `Hapus rekening <strong>${r.number}</strong> a.n. ${r.name} dari database?`,
-details: `
-<div class="detail-row"><span class="detail-label">No. Rekening:</span><span class="detail-value">${r.number}</span></div>
-<div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${r.name}</span></div>
-<div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${r.ledgerName || '-'}</span></div>
-`,
+details: `<div class="detail-row"><span class="detail-label">No. Rekening:</span><span class="detail-value">${r.number}</span></div><div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${r.name}</span></div><div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${r.ledgerName || '-'}</span></div>`,
 requirePassword: true,
 onConfirm: () => {
 rekeningDatabase = rekeningDatabase.filter(x => x.number !== number);
@@ -1818,22 +1872,14 @@ showToast('Rekening berhasil dihapus! 🗑️');
 });
 }
 function downloadRekeningTemplate() {
-const template = rekeningDatabase.map(r => ({
-'No Rekening': r.number,
-'Nama Pemilik Rekening': r.name,
-'Nama Buku Besar': r.ledgerName || `Rekening a.n. ${r.name}`
-}));
+const template = rekeningDatabase.map(r => ({ 'No Rekening': r.number, 'Nama Pemilik Rekening': r.name, 'Nama Buku Besar': r.ledgerName || `Rekening a.n. ${r.name}` }));
 const ws = XLSX.utils.json_to_sheet(template);
 const wb = XLSX.utils.book_new();
 XLSX.utils.book_append_sheet(wb, ws, 'Rekening Data');
-const filename = `Rekening_Template_${new Date().toISOString().split('T')[0]}.xlsx`;
-XLSX.writeFile(wb, filename);
+XLSX.writeFile(wb, `Rekening_Template_${new Date().toISOString().split('T')[0]}.xlsx`);
 showToast(`Template Rekening berhasil didownload! (${template.length} rekening) 📥`);
 }
-function triggerRekeningUpload() {
-pendingUploadAction = 'rekening';
-document.getElementById('rek-excel-upload').click();
-}
+function triggerRekeningUpload() { pendingUploadAction = 'rekening'; document.getElementById('rek-excel-upload').click(); }
 function handleRekeningUpload(event) {
 const file = event.target.files[0];
 if (!file) { pendingUploadAction = null; return; }
@@ -1871,17 +1917,9 @@ function showRekImportPreview(parsed, errors) {
 const totalRows = parsed.length + errors.length;
 const existingCount = parsed.filter(p => rekeningDatabase.find(r => r.number === p.number)).length;
 const newCount = parsed.length - existingCount;
-document.getElementById('rek-import-summary').innerHTML = `
-<div class="stat-row"><span>Total baris di Excel:</span><span><strong>${totalRows}</strong></span></div>
-<div class="stat-row"><span>✅ Data valid:</span><span class="stat-ok"><strong>${parsed.length}</strong></span></div>
-<div class="stat-row"><span>➕ Rekening baru:</span><span class="stat-ok"><strong>${newCount}</strong></span></div>
-<div class="stat-row"><span>⚠️ Nomor sudah ada:</span><span class="stat-skip"><strong>${existingCount}</strong></span></div>
-<div class="stat-row"><span>❌ Baris error:</span><span class="stat-err"><strong>${errors.length}</strong></span></div>`;
+document.getElementById('rek-import-summary').innerHTML = `<div class="stat-row"><span>Total baris di Excel:</span><span><strong>${totalRows}</strong></span></div><div class="stat-row"><span>✅ Data valid:</span><span class="stat-ok"><strong>${parsed.length}</strong></span></div><div class="stat-row"><span>➕ Rekening baru:</span><span class="stat-ok"><strong>${newCount}</strong></span></div><div class="stat-row"><span>⚠️ Nomor sudah ada:</span><span class="stat-skip"><strong>${existingCount}</strong></span></div><div class="stat-row"><span>❌ Baris error:</span><span class="stat-err"><strong>${errors.length}</strong></span></div>`;
 let previewHtml = '<table class="preview-table"><thead><tr><th>Row</th><th>No. Rekening</th><th>Nama Pemilik</th><th>Nama Buku Besar</th><th>Status</th></tr></thead><tbody>';
-parsed.forEach(p => {
-const exists = rekeningDatabase.find(r => r.number === p.number);
-previewHtml += `<tr><td>-</td><td>${p.number}</td><td>${p.name}</td><td>${p.ledgerName}</td><td class="stat-${exists ? 'skip' : 'ok'}">${exists ? '⚠️ Sudah ada' : '✅ Baru'}</td></tr>`;
-});
+parsed.forEach(p => { const exists = rekeningDatabase.find(r => r.number === p.number); previewHtml += `<tr><td>-</td><td>${p.number}</td><td>${p.name}</td><td>${p.ledgerName}</td><td class="stat-${exists ? 'skip' : 'ok'}">${exists ? '⚠️ Sudah ada' : '✅ Baru'}</td></tr>`; });
 errors.forEach(e => { previewHtml += `<tr class="error-row"><td>${e.row}</td><td>${e.data.number || '-'}</td><td>${e.data.name || '-'}</td><td>-</td><td class="stat-err">❌ ${e.errors.join(', ')}</td></tr>`; });
 previewHtml += '</tbody></table>';
 document.getElementById('rek-import-preview').innerHTML = previewHtml;
@@ -1929,10 +1967,7 @@ const action = pendingUploadAction;
 closePasswordModal();
 pendingUploadAction = null;
 pendingUploadFile = null;
-if (!file) {
-showToast('Tidak ada file yang dipilih!', 'error');
-return;
-}
+if (!file) { showToast('Tidak ada file yang dipilih!', 'error'); return; }
 processExcelFile(file, action);
 } else {
 document.getElementById('password-error').style.display = 'block';
@@ -1948,19 +1983,10 @@ const data = new Uint8Array(e.target.result);
 const workbook = XLSX.read(data, { type: 'array' });
 const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
 const jsonData = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
-if (jsonData.length === 0) {
-showToast('File Excel kosong!', 'error');
-return;
-}
-if (action === 'coa') {
-processCoaData(jsonData);
-} else if (action === 'rekening') {
-processRekeningData(jsonData);
-}
-} catch (err) {
-console.error('Error:', err);
-showToast('Gagal membaca file Excel! Pastikan format benar.', 'error');
-}
+if (jsonData.length === 0) { showToast('File Excel kosong!', 'error'); return; }
+if (action === 'coa') processCoaData(jsonData);
+else if (action === 'rekening') processRekeningData(jsonData);
+} catch (err) { console.error('Error:', err); showToast('Gagal membaca file Excel! Pastikan format benar.', 'error'); }
 };
 reader.onerror = () => showToast('Gagal membaca file!', 'error');
 reader.readAsArrayBuffer(file);
@@ -1996,17 +2022,9 @@ function showImportPreview(parsed, errors) {
 const totalRows = parsed.length + errors.length;
 const existingCount = parsed.filter(p => coaDatabase.find(c => c.code === p.code)).length;
 const newCount = parsed.length - existingCount;
-document.getElementById('import-summary').innerHTML = `
-<div class="stat-row"><span>Total baris di Excel:</span><span><strong>${totalRows}</strong></span></div>
-<div class="stat-row"><span>✅ Data valid:</span><span class="stat-ok"><strong>${parsed.length}</strong></span></div>
-<div class="stat-row"><span>➕ Akun baru:</span><span class="stat-ok"><strong>${newCount}</strong></span></div>
-<div class="stat-row"><span>⚠️ Kode sudah ada:</span><span class="stat-skip"><strong>${existingCount}</strong></span></div>
-<div class="stat-row"><span>❌ Baris error:</span><span class="stat-err"><strong>${errors.length}</strong></span></div>`;
+document.getElementById('import-summary').innerHTML = `<div class="stat-row"><span>Total baris di Excel:</span><span><strong>${totalRows}</strong></span></div><div class="stat-row"><span>✅ Data valid:</span><span class="stat-ok"><strong>${parsed.length}</strong></span></div><div class="stat-row"><span>➕ Akun baru:</span><span class="stat-ok"><strong>${newCount}</strong></span></div><div class="stat-row"><span>⚠️ Kode sudah ada:</span><span class="stat-skip"><strong>${existingCount}</strong></span></div><div class="stat-row"><span>❌ Baris error:</span><span class="stat-err"><strong>${errors.length}</strong></span></div>`;
 let previewHtml = '<table class="preview-table"><thead><tr><th>Row</th><th>Kode</th><th>Nama</th><th>Buku Besar</th><th>Tipe</th><th>Status</th></tr></thead><tbody>';
-parsed.forEach(p => {
-const exists = coaDatabase.find(c => c.code === p.code);
-previewHtml += `<tr><td>-</td><td>${p.code}</td><td>${p.name}</td><td>${p.ledgerName || '-'}</td><td>${p.type}</td><td class="stat-${exists ? 'skip' : 'ok'}">${exists ? '⚠️ Sudah ada' : '✅ Baru'}</td></tr>`;
-});
+parsed.forEach(p => { const exists = coaDatabase.find(c => c.code === p.code); previewHtml += `<tr><td>-</td><td>${p.code}</td><td>${p.name}</td><td>${p.ledgerName || '-'}</td><td>${p.type}</td><td class="stat-${exists ? 'skip' : 'ok'}">${exists ? '⚠️ Sudah ada' : '✅ Baru'}</td></tr>`; });
 errors.forEach(e => { previewHtml += `<tr class="error-row"><td>${e.row}</td><td>${e.data.code || '-'}</td><td>${e.data.name || '-'}</td><td>-</td><td>${e.data.type || '-'}</td><td class="stat-err">❌ ${e.errors.join(', ')}</td></tr>`; });
 previewHtml += '</tbody></table>';
 document.getElementById('import-preview').innerHTML = previewHtml;
@@ -2061,30 +2079,19 @@ document.getElementById('confirm-icon').textContent = iconText;
 document.getElementById('confirm-title').textContent = title;
 document.getElementById('confirm-message').innerHTML = message;
 const detailsEl = document.getElementById('confirm-details');
-if (details) {
-detailsEl.innerHTML = details;
-detailsEl.style.display = 'block';
-} else {
-detailsEl.style.display = 'none';
-}
+if (details) { detailsEl.innerHTML = details; detailsEl.style.display = 'block'; }
+else { detailsEl.style.display = 'none'; }
 const passwordBox = document.getElementById('confirm-password-box');
 if (requirePassword) {
 passwordBox.style.display = 'block';
 document.getElementById('confirm-password').value = '';
 document.getElementById('confirm-password-error').classList.remove('show');
-} else {
-passwordBox.style.display = 'none';
-}
+} else { passwordBox.style.display = 'none'; }
 pendingConfirmAction = onConfirm;
 document.getElementById('confirm-modal').classList.add('show');
-if (requirePassword) {
-setTimeout(() => document.getElementById('confirm-password').focus(), 100);
+if (requirePassword) setTimeout(() => document.getElementById('confirm-password').focus(), 100);
 }
-}
-function closeConfirmModal() {
-document.getElementById('confirm-modal').classList.remove('show');
-pendingConfirmAction = null;
-}
+function closeConfirmModal() { document.getElementById('confirm-modal').classList.remove('show'); pendingConfirmAction = null; }
 function executeConfirmAction() {
 const passwordBox = document.getElementById('confirm-password-box');
 const requirePassword = passwordBox.style.display !== 'none';
@@ -2099,10 +2106,7 @@ setTimeout(() => document.getElementById('confirm-password').classList.remove('i
 return;
 }
 }
-if (pendingConfirmAction) {
-pendingConfirmAction();
-closeConfirmModal();
-}
+if (pendingConfirmAction) { pendingConfirmAction(); closeConfirmModal(); }
 }
 function formatFileSize(bytes) {
 if (bytes < 1024) return bytes + ' B';
