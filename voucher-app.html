@@ -85,7 +85,6 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
 .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 12px; flex-wrap: wrap; }
 .page-title { font-size: 1.7rem; font-weight: 700; background: linear-gradient(90deg, #fff 30%, var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 .page-subtitle { color: var(--text-secondary); font-size: 0.85rem; margin-top: 3px; }
-/* ✅ DASH HERO - PERSEMPIT PADDING */
 .dash-hero { display: flex; flex-direction: column; gap: 8px; background: linear-gradient(120deg, rgba(244,212,124,0.18) 0%, rgba(42,74,111,0.6) 45%, rgba(96,165,250,0.18) 100%); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 14px; padding: 10px 14px; margin-bottom: 10px; box-shadow: 0 8px 28px rgba(0,0,0,0.3); }
 .dash-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .dash-hero-left { display: flex; align-items: center; gap: 10px; }
@@ -108,7 +107,6 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
 .dash-guide .feat { margin-top: 4px; }
 .dash-guide .feat-item { display: flex; align-items: flex-start; gap: 6px; margin: 2px 0; font-size: 0.75rem; color: var(--text-secondary); line-height: 1.4; }
 .dash-guide .feat-icon { flex-shrink: 0; margin-top: 2px; font-size: 0.7rem; }
-/* ✅ DASHBOARD CONTENT */
 .dash-content {
 display: grid;
 grid-template-columns: 1fr 320px;
@@ -116,7 +114,6 @@ grid-template-rows: 100px 1fr;
 gap: 18px;
 align-items: start;
 }
-/* ✅ GREETING TEXT CARD - COMPACT */
 .greeting-text-card {
 background: linear-gradient(135deg, rgba(244,212,124,0.12) 0%, rgba(42,74,111,0.55) 100%);
 backdrop-filter: blur(20px);
@@ -173,7 +170,6 @@ font-style: italic;
 white-space: nowrap;
 flex-shrink: 0;
 }
-/* ✅ MARQUEE COMPACT */
 .greeting-marquee-wrapper {
 overflow: hidden;
 position: relative;
@@ -223,7 +219,6 @@ flex-shrink: 0;
 color: var(--gold-light);
 font-weight: 700;
 }
-/* ✅ VIDEO YOUTUBE */
 .video-frame {
 position: relative;
 width: 100%;
@@ -242,7 +237,6 @@ width: 100%;
 height: 100%;
 border: none;
 }
-/* ✅ GAMBAR FULL SIZE - TANPA BORDER SECTION */
 .greeting-image-card {
 background: transparent;
 backdrop-filter: none;
@@ -342,17 +336,120 @@ z-index: 3;
 .single-row .field-box.empty { background: rgba(30,58,95,0.35); border-color: var(--glass-border-soft); color: var(--text-secondary); font-style: normal; }
 .single-row .field-label { font-size: 0.62rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
 .single-row .field-label-dummy { font-size: 0.62rem; visibility: hidden; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; height: 12px; }
-.account-row { display: flex; gap: 6px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 5px; padding-bottom: 7px; border-bottom: 1px dashed rgba(244,212,124,0.15); }
-.account-row:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-.account-row .row-select { flex: 1; min-width: 0; padding: 7px 9px; background: rgba(30,58,95,0.4); border: 1px solid var(--glass-border-soft); border-radius: 8px; color: var(--text-primary); font-size: 0.78rem; transition: var(--transition); }
-.account-row .row-select:focus { outline: none; border-color: var(--gold); }
-.account-row .row-select option { background: var(--navy-2); color: var(--text-primary); }
-.account-row .row-field { flex: 1; min-width: 0; padding: 7px 9px; background: rgba(244,212,124,0.08); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--gold-light); font-size: 0.78rem; font-weight: 600; font-style: italic; }
-.account-row .row-field.empty { background: rgba(30,58,95,0.35); border-color: var(--glass-border-soft); color: var(--text-secondary); font-style: normal; }
-.account-row .row-amount { flex: 0 0 105px; width: 105px; padding: 7px 9px; background: rgba(30,58,95,0.4); border: 1px solid var(--glass-border-soft); border-radius: 8px; color: var(--text-primary); font-size: 0.78rem; font-weight: 600; text-align: right; }
-.account-row .row-amount:focus { outline: none; border-color: var(--gold); }
-.btn-remove { width: 28px; height: 28px; border-radius: 7px; border: none; background: rgba(248,113,113,0.2); color: var(--danger); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); flex-shrink: 0; }
-.btn-remove:hover { background: rgba(248,113,113,0.35); }
+/* ✅ LAYOUT 2 BARIS HORIZONTAL SLIP UMUM */
+.column-mode-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 8px;
+  padding: 8px;
+  background: rgba(30,58,95,0.25);
+  border: 1px solid var(--glass-border-soft);
+  border-radius: 9px;
+}
+.column-mode-row .column-mode-select {
+  flex: 0 0 160px;
+  padding: 8px 10px;
+  background: rgba(30,58,95,0.6);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  color: var(--gold-light);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.column-mode-row .column-mode-select:focus { outline: none; border-color: var(--gold); }
+.column-mode-row .column-mode-select option { background: var(--navy-2); color: var(--text-primary); }
+.column-mode-row .row-select {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  background: rgba(30,58,95,0.5);
+  border: 1px solid var(--glass-border-soft);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  transition: var(--transition);
+}
+.column-mode-row .row-select:focus { outline: none; border-color: var(--gold); }
+.column-mode-row .row-select option { background: var(--navy-2); color: var(--text-primary); }
+.account-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  background: rgba(30,58,95,0.2);
+  border: 1px solid var(--glass-border-soft);
+  border-radius: 9px;
+  margin-bottom: 6px;
+  transition: var(--transition);
+}
+.account-row:hover {
+  background: rgba(30,58,95,0.35);
+  border-color: rgba(244,212,124,0.25);
+}
+.account-row:last-of-type { margin-bottom: 0; }
+.account-row .row-field {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 11px;
+  background: rgba(244,212,124,0.08);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  color: var(--gold-light);
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-style: italic;
+  word-break: break-word;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+}
+.account-row .row-field.empty {
+  background: rgba(30,58,95,0.35);
+  border-color: var(--glass-border-soft);
+  color: var(--text-secondary);
+  font-style: normal;
+}
+.account-row .row-bottom {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.account-row .row-amount {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 11px;
+  background: rgba(30,58,95,0.5);
+  border: 1px solid var(--glass-border-soft);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: right;
+  transition: var(--transition);
+}
+.account-row .row-amount:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(244,212,124,0.15);
+}
+.btn-remove {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(248,113,113,0.2);
+  color: var(--danger);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+.btn-remove:hover { background: rgba(248,113,113,0.4); transform: scale(1.08); }
 .btn-add { width: 100%; padding: 7px; margin-top: 5px; background: rgba(30,58,95,0.35); border: 1px dashed var(--glass-border); border-radius: 8px; color: var(--text-secondary); cursor: pointer; font-size: 0.78rem; transition: var(--transition); }
 .btn-add:hover { background: rgba(244,212,124,0.1); color: var(--gold-light); border-color: var(--gold); }
 .column-total { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--glass-border-soft); display: flex; justify-content: space-between; font-weight: 600; font-size: 0.86rem; }
@@ -586,7 +683,6 @@ body * { visibility: hidden; }
 </div>
 </div>
 </div>
-<!-- ✅ LAYOUT: TEKS BERJALAN + VIDEO + GAMBAR FULL -->
 <div class="dash-content">
 <div class="greeting-text-card" id="greetingTextCard"></div>
 <div class="video-frame">
@@ -715,12 +811,15 @@ body * { visibility: hidden; }
 <div class="journal-column debet-col">
 <div class="column-header">
 <span class="column-title"><span class="dot"></span> Akun Debet</span>
-<div class="column-controls">
-<select class="column-mode-select" id="mode-debet-umum" onchange="applyColumnMode('debet','umum')">
+</div>
+<div class="column-mode-row">
+<select class="column-mode-select" id="mode-debet-umum" onchange="applyColumnModeUmum('debet','umum')">
 <option value="coa">📒 Akun COA</option>
 <option value="rekening">🏦 No. Rekening</option>
 </select>
-</div>
+<select class="row-select" id="pick-debet-umum" onchange="handleRowPickUmum('debet','umum')">
+<option value="">-- Pilih Akun --</option>
+</select>
 </div>
 <div id="debet-accounts-umum"></div>
 <button class="btn-add" onclick="addAccountRow('debet-accounts-umum','umum',true)">+ Tambah Akun Debet</button>
@@ -729,12 +828,15 @@ body * { visibility: hidden; }
 <div class="journal-column kredit-col">
 <div class="column-header">
 <span class="column-title"><span class="dot"></span> Akun Kredit</span>
-<div class="column-controls">
-<select class="column-mode-select" id="mode-kredit-umum" onchange="applyColumnMode('kredit','umum')">
+</div>
+<div class="column-mode-row">
+<select class="column-mode-select" id="mode-kredit-umum" onchange="applyColumnModeUmum('kredit','umum')">
 <option value="coa">📒 Akun COA</option>
 <option value="rekening">🏦 No. Rekening</option>
 </select>
-</div>
+<select class="row-select" id="pick-kredit-umum" onchange="handleRowPickUmum('kredit','umum')">
+<option value="">-- Pilih Akun --</option>
+</select>
 </div>
 <div id="kredit-accounts-umum"></div>
 <button class="btn-add" onclick="addAccountRow('kredit-accounts-umum','umum',true)">+ Tambah Akun Kredit</button>
@@ -887,6 +989,7 @@ body * { visibility: hidden; }
 <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; flex-wrap: wrap;">
 <button class="btn btn-secondary" onclick="closeRekImportModal()">Batal</button>
 <button class="btn btn-primary" onclick="confirmRekImport()">✅ Konfirmasi Import</button>
+</div>
 </div>
 </div>
 </div>
@@ -1082,6 +1185,67 @@ const ledgerField = document.getElementById(`${column}-ledger-${type}`);
 if (nameField) { nameField.textContent = '-'; nameField.classList.add('empty'); }
 if (ledgerField) { ledgerField.textContent = '-'; ledgerField.classList.add('empty'); }
 }
+function applyColumnModeUmum(column, type) {
+const modeSelect = document.getElementById(`mode-${column}-${type}`);
+const pickSelect = document.getElementById(`pick-${column}-${type}`);
+if (!modeSelect || !pickSelect) return;
+const mode = modeSelect.value;
+let options = '<option value="">-- Pilih --</option>';
+if (mode === 'coa') {
+coaDatabase.forEach(a => { options += `<option value="${a.code}">${a.code} - ${a.name}</option>`; });
+} else {
+rekeningDatabase.forEach(r => { options += `<option value="${r.number}">${r.number} - ${r.name}</option>`; });
+}
+pickSelect.innerHTML = options;
+const accountsContainer = document.getElementById(`${column}-accounts-${type}`);
+if (accountsContainer) {
+accountsContainer.innerHTML = '';
+addAccountRow(`${column}-accounts-${type}`, type, true);
+}
+updateTotals(type);
+}
+function handleRowPickUmum(column, type) {
+const modeSelect = document.getElementById(`mode-${column}-${type}`);
+const pickSelect = document.getElementById(`pick-${column}-${type}`);
+if (!modeSelect || !pickSelect) return;
+const mode = modeSelect.value;
+const value = pickSelect.value;
+if (!value) return;
+const container = document.getElementById(`${column}-accounts-${type}`);
+const row = document.createElement('div');
+row.className = 'account-row';
+let options = '<option value="">-- Pilih --</option>';
+if (mode === 'coa') { coaDatabase.forEach(a => { options += `<option value="${a.code}">${a.code} - ${a.name}</option>`; }); }
+else { rekeningDatabase.forEach(r => { options += `<option value="${r.number}">${r.number} - ${r.name}</option>`; }); }
+let data;
+if (mode === 'coa') data = getCoaData(value);
+else data = getRekeningData(value);
+const nameText = data ? data.name : '-';
+const isEmpty = !data;
+row.innerHTML = `
+<div class="row-bottom">
+<select class="row-select" onchange="handleRowChange(this, '${type}')" style="flex: 1;">${options.replace(`value="${value}"`, `value="${value}" selected`)}</select>
+</div>
+<div class="row-bottom">
+<div class="row-field ${isEmpty ? 'empty' : ''}" data-role="name">${nameText}</div>
+<input type="text" class="row-amount" placeholder="Nominal" inputmode="numeric">
+<button class="btn-remove" onclick="this.closest('.account-row').remove(); updateTotals('${type}')" title="Hapus baris">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+</button>
+</div>
+`;
+container.appendChild(row);
+row.querySelector('.row-amount').addEventListener('input', (e) => {
+let val = e.target.value.replace(/\D/g, '');
+e.target.value = val ? parseInt(val).toLocaleString('id-ID') : '';
+updateTotals(type);
+});
+row.querySelector('.row-amount').focus();
+pickSelect.value = '';
+}
 function goView(view) {
 document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
 const navItem = document.querySelector(`.nav-item[data-view="${view}"]`);
@@ -1156,7 +1320,7 @@ document.getElementById('ytFrame').src = 'https://www.youtube.com/embed/' + id;
 localStorage.setItem('ytVideoId', id);
 showToast('Video berhasil diganti! 🎬');
 }
-// ===== GREETING - TEKS BERJALAN COMPACT =====
+// ===== GREETING =====
 function updateGreeting() {
 const now = new Date();
 const hour = now.getHours();
@@ -1217,8 +1381,8 @@ updateDateDisplay('debet');
 updateDateDisplay('umum');
 renderHeaderPick('debet', 'debet');
 renderHeaderPick('kredit', 'debet');
-addAccountRow('debet-accounts-umum', 'umum', true);
-addAccountRow('kredit-accounts-umum', 'umum', true);
+applyColumnModeUmum('debet', 'umum');
+applyColumnModeUmum('kredit', 'umum');
 renderCoaTable();
 renderRekeningTable();
 updateDashboardStats();
@@ -1262,20 +1426,39 @@ const mode = modeSelect ? modeSelect.value : 'coa';
 let options = '<option value="">-- Pilih --</option>';
 if (mode === 'coa') { coaDatabase.forEach(a => { options += `<option value="${a.code}">${a.code} - ${a.name}</option>`; }); }
 else { rekeningDatabase.forEach(r => { options += `<option value="${r.number}">${r.number} - ${r.name}</option>`; }); }
-row.innerHTML = `<select class="row-select" onchange="handleRowChange(this, '${type}')">${options}</select><div class="row-field empty" style="flex: 1; min-width: 0;">-</div><div class="row-field empty" style="flex: 1; min-width: 0;">-</div>${showDesc ? `<input type="text" class="row-amount" placeholder="Nominal" inputmode="numeric">` : ''}${showDesc ? `<button class="btn-remove" onclick="this.parentElement.remove(); updateTotals('${type}')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>` : ''}`;
+row.innerHTML = `
+<div class="row-bottom">
+<select class="row-select" onchange="handleRowChange(this, '${type}')" style="flex: 1;">${options}</select>
+</div>
+<div class="row-bottom">
+<div class="row-field empty" data-role="name">-</div>
+${showDesc ? `<input type="text" class="row-amount" placeholder="Nominal" inputmode="numeric">` : ''}
+<button class="btn-remove" onclick="this.closest('.account-row').remove(); updateTotals('${type}')" title="Hapus baris">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+</button>
+</div>
+`;
 container.appendChild(row);
-const nameField = row.querySelector('.row-field:nth-child(2)');
-const ledgerField = row.querySelector('.row-field:nth-child(3)');
-nameField.dataset.role = 'name';
-ledgerField.dataset.role = 'ledger';
-if (showDesc) { row.querySelector('.row-amount').addEventListener('input', (e) => { let val = e.target.value.replace(/\D/g, ''); e.target.value = val ? parseInt(val).toLocaleString('id-ID') : ''; updateTotals(type); }); }
+if (showDesc) {
+row.querySelector('.row-amount').addEventListener('input', (e) => {
+let val = e.target.value.replace(/\D/g, '');
+e.target.value = val ? parseInt(val).toLocaleString('id-ID') : '';
+updateTotals(type);
+});
+}
 }
 function handleRowChange(selectEl, type) {
 const row = selectEl.closest('.account-row');
 const nameField = row.querySelector('[data-role="name"]');
-const ledgerField = row.querySelector('[data-role="ledger"]');
 const value = selectEl.value;
-if (!value) { nameField.textContent = '-'; nameField.classList.add('empty'); ledgerField.textContent = '-'; ledgerField.classList.add('empty'); return; }
+if (!value) {
+nameField.textContent = '-';
+nameField.classList.add('empty');
+return;
+}
 const container = row.parentElement;
 const columnId = container.id;
 const column = columnId.split('-')[0];
@@ -1284,7 +1467,10 @@ const mode = modeSelect ? modeSelect.value : 'coa';
 let data;
 if (mode === 'coa') data = getCoaData(value);
 else data = getRekeningData(value);
-if (data) { nameField.textContent = data.name; nameField.classList.remove('empty'); ledgerField.textContent = data.ledgerName; ledgerField.classList.remove('empty'); }
+if (data) {
+nameField.textContent = data.name;
+nameField.classList.remove('empty');
+}
 }
 function parseAmount(str) { return parseInt((str || '').replace(/\D/g, '')) || 0; }
 function updateTotals(type) {
@@ -1348,14 +1534,17 @@ const type = columnId.split('-')[2];
 const modeSelect = document.getElementById(`mode-${column}-${type}`);
 const mode = modeSelect ? modeSelect.value : 'coa';
 const selectEl = r.querySelector('.row-select');
-const ledgerField = r.querySelector('[data-role="ledger"]');
 const amountEl = r.querySelector('.row-amount');
 const value = selectEl.value;
 if (!value) return null;
 const amt = amountEl ? parseAmount(amountEl.value) : 0;
-const ledgerText = ledgerField && !ledgerField.classList.contains('empty') ? ledgerField.textContent : '';
-if (mode === 'coa') { const acc = coaDatabase.find(a => a.code === value); return { mode: 'coa', code: value, accountName: acc ? acc.name : value, ledgerName: ledgerText || (acc ? (acc.ledgerName || acc.name) : ''), amount: amt }; }
-else { const rek = rekeningDatabase.find(x => x.number === value); return { mode: 'rekening', rekeningNumber: value, rekeningName: rek ? rek.name : '', ledgerName: ledgerText || (rek ? `Rekening a.n. ${rek.name}` : ''), amount: amt }; }
+if (mode === 'coa') {
+const acc = coaDatabase.find(a => a.code === value);
+return { mode: 'coa', code: value, accountName: acc ? acc.name : value, ledgerName: acc ? (acc.ledgerName || acc.name) : '', amount: amt };
+} else {
+const rek = rekeningDatabase.find(x => x.number === value);
+return { mode: 'rekening', rekeningNumber: value, rekeningName: rek ? rek.name : '', ledgerName: rek ? `Rekening a.n. ${rek.name}` : '', amount: amt };
+}
 }
 function saveDraft() {
 const debetData = readDebetRow('debet', 'debet');
@@ -1441,10 +1630,8 @@ renderHeaderPick('kredit', 'debet');
 ['debet-name-debet','debet-ledger-debet','kredit-name-debet','kredit-ledger-debet'].forEach(id => { const el = document.getElementById(id); if (el) { el.textContent = '-'; el.classList.add('empty'); } });
 localStorage.removeItem('slipDebetDraft');
 } else {
-document.getElementById(`debet-accounts-${type}`).innerHTML = '';
-document.getElementById(`kredit-accounts-${type}`).innerHTML = '';
-addAccountRow(`debet-accounts-${type}`, type, true);
-addAccountRow(`kredit-accounts-${type}`, type, true);
+applyColumnModeUmum('debet', type);
+applyColumnModeUmum('kredit', type);
 localStorage.removeItem('slipUmumDraft');
 }
 if (type === 'umum') updateTotals(type);
