@@ -185,46 +185,185 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
 .single-row .field-label { font-size: 0.62rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
 .single-row .field-label-dummy { font-size: 0.62rem; visibility: hidden; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; height: 12px; }
 /* ✅ SEARCHABLE DROPDOWN SLIP UMUM */
-.searchable-select-wrapper { position: relative; flex: 1; min-width: 0; }
-.searchable-input { width: 100%; padding: 8px 10px; background: rgba(30,58,95,0.5); border: 1px solid var(--glass-border-soft); border-radius: 8px; color: var(--text-primary); font-size: 0.82rem; transition: var(--transition); }
-.searchable-input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(244,212,124,0.15); }
-.searchable-input::placeholder { color: var(--text-secondary); font-style: italic; }
-.searchable-dropdown { position: absolute; top: 100%; left: 0; right: 0; max-height: 200px; overflow-y: auto; background: rgba(30,58,95,0.95); border: 1px solid var(--gold); border-radius: 8px; margin-top: 4px; z-index: 100; box-shadow: 0 8px 24px rgba(0,0,0,0.4); display: none; }
-.searchable-dropdown.show { display: block; }
-.searchable-option { padding: 8px 12px; cursor: pointer; font-size: 0.82rem; color: var(--text-primary); transition: var(--transition); border-bottom: 1px solid rgba(180,210,240,0.1); }
-.searchable-option:last-child { border-bottom: none; }
-.searchable-option:hover { background: rgba(244,212,124,0.2); color: var(--gold-light); }
-.searchable-option .option-code { font-weight: 600; color: var(--gold-light); margin-right: 8px; }
-.searchable-option .option-name { color: var(--text-secondary); }
-.searchable-option:hover .option-name { color: var(--text-primary); }
-.searchable-no-result { padding: 12px; text-align: center; color: var(--text-secondary); font-style: italic; font-size: 0.82rem; }
-.column-mode-row { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; padding: 8px; background: rgba(30,58,95,0.25); border: 1px solid var(--glass-border-soft); border-radius: 9px; }
-.column-mode-row .column-mode-select { flex: 0 0 160px; padding: 8px 10px; background: rgba(30,58,95,0.6); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--gold-light); font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: var(--transition); }
+.searchable-select-wrapper {
+position: relative;
+flex: 1;
+min-width: 0;
+}
+.searchable-input {
+width: 100%;
+padding: 8px 10px;
+background: rgba(30,58,95,0.5);
+border: 1px solid var(--glass-border-soft);
+border-radius: 8px;
+color: var(--text-primary);
+font-size: 0.82rem;
+transition: var(--transition);
+}
+.searchable-input:focus {
+outline: none;
+border-color: var(--gold);
+box-shadow: 0 0 0 3px rgba(244,212,124,0.15);
+}
+.searchable-input::placeholder {
+color: var(--text-secondary);
+font-style: italic;
+}
+.searchable-dropdown {
+position: absolute;
+top: 100%;
+left: 0;
+right: 0;
+max-height: 200px;
+overflow-y: auto;
+background: rgba(30,58,95,0.95);
+border: 1px solid var(--gold);
+border-radius: 8px;
+margin-top: 4px;
+z-index: 100;
+box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+display: none;
+}
+.searchable-dropdown.show {
+display: block;
+}
+.searchable-option {
+padding: 8px 12px;
+cursor: pointer;
+font-size: 0.82rem;
+color: var(--text-primary);
+transition: var(--transition);
+border-bottom: 1px solid rgba(180,210,240,0.1);
+}
+.searchable-option:last-child {
+border-bottom: none;
+}
+.searchable-option:hover {
+background: rgba(244,212,124,0.2);
+color: var(--gold-light);
+}
+.searchable-option .option-code {
+font-weight: 600;
+color: var(--gold-light);
+margin-right: 8px;
+}
+.searchable-option .option-name {
+color: var(--text-secondary);
+}
+.searchable-option:hover .option-name {
+color: var(--text-primary);
+}
+.searchable-no-result {
+padding: 12px;
+text-align: center;
+color: var(--text-secondary);
+font-style: italic;
+font-size: 0.82rem;
+}
+.column-mode-row {
+display: flex;
+gap: 6px;
+align-items: center;
+margin-bottom: 8px;
+padding: 8px;
+background: rgba(30,58,95,0.25);
+border: 1px solid var(--glass-border-soft);
+border-radius: 9px;
+}
+.column-mode-row .column-mode-select {
+flex: 0 0 160px;
+padding: 8px 10px;
+background: rgba(30,58,95,0.6);
+border: 1px solid var(--glass-border);
+border-radius: 8px;
+color: var(--gold-light);
+font-size: 0.78rem;
+font-weight: 600;
+cursor: pointer;
+transition: var(--transition);
+}
 .column-mode-row .column-mode-select:focus { outline: none; border-color: var(--gold); }
 .column-mode-row .column-mode-select option { background: var(--navy-2); color: var(--text-primary); }
-.account-row { display: flex; flex-direction: column; gap: 6px; padding: 8px; background: rgba(30,58,95,0.2); border: 1px solid var(--glass-border-soft); border-radius: 9px; margin-bottom: 6px; transition: var(--transition); }
-.account-row:hover { background: rgba(30,58,95,0.35); border-color: rgba(244,212,124,0.25); }
-.account-row:last-of-type { margin-bottom: 0; }
-.account-row .row-field { flex: 1; min-width: 0; padding: 8px 11px; background: rgba(244,212,124,0.08); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--gold-light); font-size: 0.82rem; font-weight: 600; font-style: italic; word-break: break-word; min-height: 34px; display: flex; align-items: center; }
-.account-row .row-field.empty { background: rgba(30,58,95,0.35); border-color: var(--glass-border-soft); color: var(--text-secondary); font-style: normal; }
-.account-row .row-bottom { display: flex; gap: 6px; align-items: center; }
-/* ✅ PERUBAHAN: Field Nominal Auto-Width mengikuti digit */
-.account-row .row-amount {
-  flex: 0 0 auto;
-  width: auto;
-  min-width: 80px;
-  padding: 8px 11px;
-  background: rgba(30,58,95,0.5);
-  border: 1px solid var(--glass-border-soft);
-  border-radius: 8px;
-  color: var(--text-primary);
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-align: right;
-  transition: var(--transition);
+.account-row {
+display: flex;
+flex-direction: column;
+gap: 6px;
+padding: 8px;
+background: rgba(30,58,95,0.2);
+border: 1px solid var(--glass-border-soft);
+border-radius: 9px;
+margin-bottom: 6px;
+transition: var(--transition);
 }
-.account-row .row-amount:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(244,212,124,0.15); }
-.btn-remove { width: 34px; height: 34px; border-radius: 8px; border: none; background: rgba(248,113,113,0.2); color: var(--danger); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); flex-shrink: 0; }
+.account-row:hover {
+background: rgba(30,58,95,0.35);
+border-color: rgba(244,212,124,0.25);
+}
+.account-row:last-of-type { margin-bottom: 0; }
+/* ✅ PERUBAHAN: Field Nama & Nominal Auto-Width */
+.account-row .row-field {
+flex: 1 1 auto;
+min-width: 100px;
+padding: 8px 11px;
+background: rgba(244,212,124,0.08);
+border: 1px solid var(--glass-border);
+border-radius: 8px;
+color: var(--gold-light);
+font-size: 0.82rem;
+font-weight: 600;
+font-style: italic;
+word-break: break-word;
+min-height: 34px;
+display: flex;
+align-items: center;
+overflow: hidden;
+text-overflow: ellipsis;
+white-space: nowrap;
+}
+.account-row .row-field.empty {
+background: rgba(30,58,95,0.35);
+border-color: var(--glass-border-soft);
+color: var(--text-secondary);
+font-style: normal;
+}
+.account-row .row-bottom {
+display: flex;
+gap: 6px;
+align-items: center;
+}
+.account-row .row-amount {
+flex: 0 0 auto;
+min-width: 80px;
+width: auto;
+padding: 8px 11px;
+background: rgba(30,58,95,0.5);
+border: 1px solid var(--glass-border-soft);
+border-radius: 8px;
+color: var(--text-primary);
+font-size: 0.85rem;
+font-weight: 600;
+text-align: right;
+transition: var(--transition);
+}
+.account-row .row-amount:focus {
+outline: none;
+border-color: var(--gold);
+box-shadow: 0 0 0 3px rgba(244,212,124,0.15);
+}
+.btn-remove {
+width: 34px;
+height: 34px;
+border-radius: 8px;
+border: none;
+background: rgba(248,113,113,0.2);
+color: var(--danger);
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: var(--transition);
+flex-shrink: 0;
+}
 .btn-remove:hover { background: rgba(248,113,113,0.4); transform: scale(1.08); }
 .btn-add { width: 100%; padding: 7px; margin-top: 5px; background: rgba(30,58,95,0.35); border: 1px dashed var(--glass-border); border-radius: 8px; color: var(--text-secondary); cursor: pointer; font-size: 0.78rem; transition: var(--transition); }
 .btn-add:hover { background: rgba(244,212,124,0.1); color: var(--gold-light); border-color: var(--gold); }
@@ -1002,26 +1141,42 @@ dropdown.innerHTML = filtered.map(item => `
 }
 dropdown.classList.add('show');
 }
-function showSearchDropdown(column, type) { filterAccounts(column, type); }
-function hideSearchDropdown(column, type) { const dropdown = document.getElementById(`dropdown-${column}-${type}`); if (dropdown) dropdown.classList.remove('show'); }
+function showSearchDropdown(column, type) {
+filterAccounts(column, type);
+}
+function hideSearchDropdown(column, type) {
+const dropdown = document.getElementById(`dropdown-${column}-${type}`);
+if (dropdown) dropdown.classList.remove('show');
+}
 function selectAccount(column, type, value) {
 const searchInput = document.getElementById(`search-${column}-${type}`);
 const modeSelect = document.getElementById(`mode-${column}-${type}`);
 const mode = modeSelect ? modeSelect.value : 'coa';
 let data;
-if (mode === 'coa') data = getCoaData(value); else data = getRekeningData(value);
-if (data && searchInput) { searchInput.value = `${value} - ${data.name}`; searchInput.dataset.value = value; }
+if (mode === 'coa') data = getCoaData(value);
+else data = getRekeningData(value);
+if (data && searchInput) {
+searchInput.value = `${value} - ${data.name}`;
+searchInput.dataset.value = value;
+}
 hideSearchDropdown(column, type);
 const accountsContainer = document.getElementById(`${column}-accounts-${type}`);
 if (accountsContainer) {
 const firstRow = accountsContainer.querySelector('.account-row');
 if (firstRow) {
 const nameField = firstRow.querySelector('[data-role="name"]');
-if (nameField && data) { nameField.textContent = data.name; nameField.classList.remove('empty'); }
+if (nameField && data) {
+nameField.textContent = data.name;
+nameField.classList.remove('empty');
 }
 }
 }
-document.addEventListener('click', (e) => { if (!e.target.closest('.searchable-select-wrapper')) { document.querySelectorAll('.searchable-dropdown').forEach(d => d.classList.remove('show')); } });
+}
+document.addEventListener('click', (e) => {
+if (!e.target.closest('.searchable-select-wrapper')) {
+document.querySelectorAll('.searchable-dropdown').forEach(d => d.classList.remove('show'));
+}
+});
 function goView(view) {
 document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
 const navItem = document.querySelector(`.nav-item[data-view="${view}"]`);
@@ -1031,97 +1186,204 @@ document.getElementById('view-' + view).classList.add('active');
 if (view === 'dashboard') { updateDashboardStats(); updateGreeting(); }
 if (window.innerWidth <= 900) document.getElementById('sidebar').classList.remove('open');
 }
-document.querySelectorAll('.nav-item[data-view]').forEach(item => { item.addEventListener('click', () => goView(item.dataset.view)); });
-function setupAdminToggle() { const toggle = document.getElementById('adminToggle'); const menu = document.getElementById('adminMenu'); toggle.addEventListener('click', () => { toggle.classList.toggle('expanded'); menu.classList.toggle('show'); }); }
+document.querySelectorAll('.nav-item[data-view]').forEach(item => {
+item.addEventListener('click', () => goView(item.dataset.view));
+});
+function setupAdminToggle() {
+const toggle = document.getElementById('adminToggle');
+const menu = document.getElementById('adminMenu');
+toggle.addEventListener('click', () => {
+toggle.classList.toggle('expanded');
+menu.classList.toggle('show');
+});
+}
 document.getElementById('hamburger').addEventListener('click', (e) => { e.stopPropagation(); document.getElementById('sidebar').classList.toggle('open'); });
 document.addEventListener('click', (e) => { const sb = document.getElementById('sidebar'); if (window.innerWidth <= 900 && !sb.contains(e.target) && !document.getElementById('hamburger').contains(e.target)) { sb.classList.remove('open'); } });
-function applyLogo(dataUrl) { document.getElementById('logoImg').src = dataUrl; document.getElementById('logoImg').style.display = 'block'; document.getElementById('logoText').style.display = 'none'; document.getElementById('logoReset').classList.add('show'); }
-function resetLogo() { document.getElementById('logoImg').src = ''; document.getElementById('logoImg').style.display = 'none'; document.getElementById('logoText').style.display = ''; document.getElementById('logoReset').classList.remove('show'); }
+// ===== LOGO =====
+function applyLogo(dataUrl) {
+document.getElementById('logoImg').src = dataUrl;
+document.getElementById('logoImg').style.display = 'block';
+document.getElementById('logoText').style.display = 'none';
+document.getElementById('logoReset').classList.add('show');
+}
+function resetLogo() {
+document.getElementById('logoImg').src = '';
+document.getElementById('logoImg').style.display = 'none';
+document.getElementById('logoText').style.display = '';
+document.getElementById('logoReset').classList.remove('show');
+}
 function setupLogo() {
-const saved = localStorage.getItem('appLogo'); if (saved) applyLogo(saved);
+const saved = localStorage.getItem('appLogo');
+if (saved) applyLogo(saved);
 document.getElementById('logoUpload').addEventListener('change', (e) => {
-const f = e.target.files[0]; if (!f) return;
+const f = e.target.files[0];
+if (!f) return;
 if (!f.type.startsWith('image/')) return showToast('File harus berupa gambar!', 'error');
 if (f.size > 500 * 1024) return showToast('Ukuran gambar maksimal 500 KB!', 'error');
-const reader = new FileReader(); reader.onload = (ev) => { localStorage.setItem('appLogo', ev.target.result); applyLogo(ev.target.result); showToast('Logo berhasil diganti! 🎨'); }; reader.readAsDataURL(f); e.target.value = '';
+const reader = new FileReader();
+reader.onload = (ev) => {
+localStorage.setItem('appLogo', ev.target.result);
+applyLogo(ev.target.result);
+showToast('Logo berhasil diganti! 🎨');
+};
+reader.readAsDataURL(f);
+e.target.value = '';
 });
-document.getElementById('logoReset').addEventListener('click', (e) => { e.stopPropagation(); localStorage.removeItem('appLogo'); resetLogo(); showToast('Logo dikembalikan ke default 🔄'); });
+document.getElementById('logoReset').addEventListener('click', (e) => {
+e.stopPropagation();
+localStorage.removeItem('appLogo');
+resetLogo();
+showToast('Logo dikembalikan ke default 🔄');
+});
 }
-function extractVideoId(url) { const m = url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : (url.trim().length === 11 ? url.trim() : null); }
+// ===== VIDEO =====
+function extractVideoId(url) {
+const m = url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+return m ? m[1] : (url.trim().length === 11 ? url.trim() : null);
+}
 function changeVideoFromMenu() {
-const current = document.getElementById('ytFrame').src; const url = prompt('Tempel URL / ID video YouTube:\n(Contoh: https://www.youtube.com/watch?v=xxxxxxx)', current);
-if (!url) return; const id = extractVideoId(url); if (!id) return showToast('URL video tidak valid!', 'error');
-document.getElementById('ytFrame').src = 'https://www.youtube.com/embed/' + id; localStorage.setItem('ytVideoId', id); showToast('Video berhasil diganti! 🎬');
+const current = document.getElementById('ytFrame').src;
+const url = prompt('Tempel URL / ID video YouTube:\n(Contoh: https://www.youtube.com/watch?v=xxxxxxx)', current);
+if (!url) return;
+const id = extractVideoId(url);
+if (!id) return showToast('URL video tidak valid!', 'error');
+document.getElementById('ytFrame').src = 'https://www.youtube.com/embed/' + id;
+localStorage.setItem('ytVideoId', id);
+showToast('Video berhasil diganti! 🎬');
 }
+// ===== GREETING =====
 function updateGreeting() {
-const now = new Date(); const hour = now.getHours(); const minute = now.getMinutes(); const timeStr = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
+const now = new Date();
+const hour = now.getHours();
+const minute = now.getMinutes();
+const timeStr = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
 let emoji, title, message, imageFile, timeLabel;
-if (hour >= 5 && hour < 12) { emoji = '☀️'; title = 'Selamat Pagi!'; message = `Halo bestie! 👋 Jam <strong>${timeStr}</strong> nih, waktunya <strong>ngopi dulu</strong> biar semangat ngisi voucher hari ini! ☕✨ Yuk, gas ngopi sebelum kerja! 💪`; imageFile = 'minum.webp'; timeLabel = 'Waktu Ngopi ☕'; }
-else if (hour >= 12 && hour < 15) { emoji = '🌞'; title = 'Selamat Siang!'; message = `Hii bestie! 🍽️ Jam <strong>${timeStr}</strong> nih, perut udah bunyi belum? Yuk <strong>makan siang dulu</strong> biar nggak lemes! 🍚🥗 Isi bensin dulu ya, baru lanjut kerja! 🔋`; imageFile = 'makan.webp'; timeLabel = 'Waktu Makan Siang 🍽️'; }
-else if (hour >= 15 && hour < 18) { emoji = '🌤️'; title = 'Selamat Sore!'; message = `Hey bestie! ☕ Jam <strong>${timeStr}</strong> nih, waktunya <strong>ngopi sore</strong> biar fresh lagi! 🌅✨ Ngopi dulu yuk, biar makin produktif! 💼🔥`; imageFile = 'minum.webp'; timeLabel = 'Waktu Ngopi Sore ☕'; }
-else { emoji = '🌙'; title = 'Selamat Malam!'; message = `Halo bestie! 🌙 Jam <strong>${timeStr}</strong> nih, waktunya <strong>ngopi malam</strong> sambil kerja santai~ ☕🌟 Tapi jangan lupa istirahat ya! 😴`; imageFile = 'minum.webp'; timeLabel = 'Waktu Ngopi Malam ☕'; }
-document.getElementById('greetingTextCard').innerHTML = `<div class="greeting-header"><div class="greeting-emoji-title"><span class="greeting-emoji">${emoji}</span><div class="greeting-title">${title}</div></div><div class="greeting-time">🕐 ${timeLabel} • ${formatDateIndo(now.toISOString().split('T')[0])}</div></div><div class="greeting-marquee-wrapper"><div class="greeting-marquee"><div class="greeting-marquee-content">${message}</div><div class="greeting-marquee-content">${message}</div></div></div>`;
-document.getElementById('greetingImageCard').innerHTML = `<img src="${imageFile}" alt="${timeLabel}" onerror="this.style.display='none'"><div class="greeting-image-label">${timeLabel}</div>`;
+if (hour >= 5 && hour < 12) {
+emoji = '☀️';
+title = 'Selamat Pagi!';
+message = `Halo bestie! 👋 Jam <strong>${timeStr}</strong> nih, waktunya <strong>ngopi dulu</strong> biar semangat ngisi voucher hari ini! ☕✨ Yuk, gas ngopi sebelum kerja! 💪`;
+imageFile = 'minum.webp';
+timeLabel = 'Waktu Ngopi ☕';
+} else if (hour >= 12 && hour < 15) {
+emoji = '🌞';
+title = 'Selamat Siang!';
+message = `Hii bestie! 🍽️ Jam <strong>${timeStr}</strong> nih, perut udah bunyi belum? Yuk <strong>makan siang dulu</strong> biar nggak lemes! 🍚🥗 Isi bensin dulu ya, baru lanjut kerja! 🔋`;
+imageFile = 'makan.webp';
+timeLabel = 'Waktu Makan Siang 🍽️';
+} else if (hour >= 15 && hour < 18) {
+emoji = '🌤️';
+title = 'Selamat Sore!';
+message = `Hey bestie! ☕ Jam <strong>${timeStr}</strong> nih, waktunya <strong>ngopi sore</strong> biar fresh lagi! 🌅✨ Ngopi dulu yuk, biar makin produktif! 💼🔥`;
+imageFile = 'minum.webp';
+timeLabel = 'Waktu Ngopi Sore ☕';
+} else {
+emoji = '🌙';
+title = 'Selamat Malam!';
+message = `Halo bestie! 🌙 Jam <strong>${timeStr}</strong> nih, waktunya <strong>ngopi malam</strong> sambil kerja santai~ ☕🌟 Tapi jangan lupa istirahat ya! 😴`;
+imageFile = 'minum.webp';
+timeLabel = 'Waktu Ngopi Malam ☕';
 }
+document.getElementById('greetingTextCard').innerHTML = `
+<div class="greeting-header">
+<div class="greeting-emoji-title">
+<span class="greeting-emoji">${emoji}</span>
+<div class="greeting-title">${title}</div>
+</div>
+<div class="greeting-time">🕐 ${timeLabel} • ${formatDateIndo(now.toISOString().split('T')[0])}</div>
+</div>
+<div class="greeting-marquee-wrapper">
+<div class="greeting-marquee">
+<div class="greeting-marquee-content">${message}</div>
+<div class="greeting-marquee-content">${message}</div>
+</div>
+</div>
+`;
+document.getElementById('greetingImageCard').innerHTML = `
+<img src="${imageFile}" alt="${timeLabel}" onerror="this.style.display='none'">
+<div class="greeting-image-label">${timeLabel}</div>
+`;
+}
+// ===== INIT =====
 function init() {
 const today = new Date().toISOString().split('T')[0];
-document.getElementById('date-debet-top').value = today; document.getElementById('date-umum-top').value = today;
-updateDateDisplay('debet'); updateDateDisplay('umum');
-renderHeaderPick('debet', 'debet'); renderHeaderPick('kredit', 'debet');
-applyColumnModeUmum('debet', 'umum'); applyColumnModeUmum('kredit', 'umum');
-renderCoaTable(); renderRekeningTable(); updateDashboardStats();
-setupAmountInputs(); setupSidebarToggle(); setupLogo(); setupVideo(); setupAdminToggle(); updateGreeting(); loadDraft();
+document.getElementById('date-debet-top').value = today;
+document.getElementById('date-umum-top').value = today;
+updateDateDisplay('debet');
+updateDateDisplay('umum');
+renderHeaderPick('debet', 'debet');
+renderHeaderPick('kredit', 'debet');
+applyColumnModeUmum('debet', 'umum');
+applyColumnModeUmum('kredit', 'umum');
+renderCoaTable();
+renderRekeningTable();
+updateDashboardStats();
+setupAmountInputs();
+setupSidebarToggle();
+setupLogo();
+setupVideo();
+setupAdminToggle();
+updateGreeting();
+loadDraft();
 }
 function setupAmountInputs() {
 [['amount-debet','debet'],['amount-umum','umum']].forEach(([id,type]) => {
 document.getElementById(id).addEventListener('input', (e) => {
-let val = e.target.value.replace(/\D/g, ''); e.target.value = val ? parseInt(val).toLocaleString('id-ID') : '';
-if (type === 'umum') updateTotals(type); updateTerbilang(type);
+let val = e.target.value.replace(/\D/g, '');
+e.target.value = val ? parseInt(val).toLocaleString('id-ID') : '';
+if (type === 'umum') updateTotals(type);
+updateTerbilang(type);
 });
 });
 }
-function setupSidebarToggle() { const saved = localStorage.getItem('sidebarCollapsed'); if (saved === 'true') document.body.classList.add('sidebar-collapsed'); document.getElementById('sidebarToggle').addEventListener('click', () => { document.body.classList.toggle('sidebar-collapsed'); localStorage.setItem('sidebarCollapsed', document.body.classList.contains('sidebar-collapsed')); }); }
-function setupVideo() { const saved = localStorage.getItem('ytVideoId'); if (saved) document.getElementById('ytFrame').src = 'https://www.youtube.com/embed/' + saved; }
-
+function setupSidebarToggle() {
+const saved = localStorage.getItem('sidebarCollapsed');
+if (saved === 'true') document.body.classList.add('sidebar-collapsed');
+document.getElementById('sidebarToggle').addEventListener('click', () => {
+document.body.classList.toggle('sidebar-collapsed');
+localStorage.setItem('sidebarCollapsed', document.body.classList.contains('sidebar-collapsed'));
+});
+}
+function setupVideo() {
+const saved = localStorage.getItem('ytVideoId');
+if (saved) document.getElementById('ytFrame').src = 'https://www.youtube.com/embed/' + saved;
+}
 // ===== ACCOUNT ROWS =====
 function addAccountRow(containerId, type, showDesc = true) {
 const container = document.getElementById(containerId);
 const row = document.createElement('div');
 row.className = 'account-row';
-row.innerHTML = `<div class="row-bottom"><div class="row-field empty" data-role="name">-</div>${showDesc ? `<input type="text" class="row-amount" placeholder="Nominal" inputmode="numeric">` : ''}<button class="btn-remove" onclick="this.closest('.account-row').remove(); updateTotals('${type}')" title="Hapus baris"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button></div>`;
+row.innerHTML = `
+<div class="row-bottom">
+<div class="row-field empty" data-role="name">-</div>
+${showDesc ? `<input type="text" class="row-amount" placeholder="Nominal" inputmode="numeric">` : ''}
+<button class="btn-remove" onclick="this.closest('.account-row').remove(); updateTotals('${type}')" title="Hapus baris">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+</button>
+</div>
+`;
 container.appendChild(row);
 if (showDesc) {
-const amountInput = row.querySelector('.row-amount');
-amountInput.addEventListener('input', (e) => {
+row.querySelector('.row-amount').addEventListener('input', (e) => {
 let val = e.target.value.replace(/\D/g, '');
 e.target.value = val ? parseInt(val).toLocaleString('id-ID') : '';
 updateTotals(type);
-adjustInputWidth(e.target); // ✅ Auto-width saat mengetik
 });
-adjustInputWidth(amountInput); // ✅ Set lebar awal
 }
 }
-
-// ✅ FUNGSI BARU: Menghitung lebar input berdasarkan konten teks
-function adjustInputWidth(input) {
-const span = document.createElement('span');
-span.style.visibility = 'hidden';
-span.style.position = 'absolute';
-span.style.whiteSpace = 'pre';
-span.style.font = window.getComputedStyle(input).font;
-span.textContent = input.value || input.placeholder;
-document.body.appendChild(span);
-input.style.width = (span.offsetWidth + 24) + 'px'; // +24px untuk padding
-document.body.removeChild(span);
-}
-
 function parseAmount(str) { return parseInt((str || '').replace(/\D/g, '')) || 0; }
 function updateTotals(type) {
-const d = document.getElementById(`debet-accounts-${type}`); const k = document.getElementById(`kredit-accounts-${type}`);
+const d = document.getElementById(`debet-accounts-${type}`);
+const k = document.getElementById(`kredit-accounts-${type}`);
 let tD = 0, tK = 0;
-d.querySelectorAll('.row-amount').forEach(i => tD += parseAmount(i.value)); k.querySelectorAll('.row-amount').forEach(i => tK += parseAmount(i.value));
-setTextIf(`total-debet-${type}`, 'Rp ' + tD.toLocaleString('id-ID')); setTextIf(`total-kredit-${type}`, 'Rp ' + tK.toLocaleString('id-ID'));
-const diff = Math.abs(tD - tK); const balanced = tD === tK && tD > 0;
+d.querySelectorAll('.row-amount').forEach(i => tD += parseAmount(i.value));
+k.querySelectorAll('.row-amount').forEach(i => tK += parseAmount(i.value));
+setTextIf(`total-debet-${type}`, 'Rp ' + tD.toLocaleString('id-ID'));
+setTextIf(`total-kredit-${type}`, 'Rp ' + tK.toLocaleString('id-ID'));
+const diff = Math.abs(tD - tK);
+const balanced = tD === tK && tD > 0;
 const ind = document.getElementById(`balance-${type}`);
 if (ind) { ind.classList.toggle('balanced', balanced); ind.classList.toggle('unbalanced', !balanced); setTextIf(`balance-diff-${type}`, `Selisih: Rp ${diff.toLocaleString('id-ID')}`); ind.querySelector('.balance-status').textContent = balanced ? '✓ BALANCED' : '✗ TIDAK BALANCE'; }
 }
@@ -1129,126 +1391,828 @@ function updateTerbilang(type) { const amount = parseAmount(document.getElementB
 function numberToWords(num) {
 if (num === 0) return 'Nol';
 const satuan = ['', 'Satu', 'Dua', 'Tiga', 'Empat', 'Lima', 'Enam', 'Tujuh', 'Delapan', 'Sembilan', 'Sepuluh', 'Sebelas'];
-function convert(n) { if (n === 0) return ''; if (n < 12) return satuan[n]; if (n < 20) return satuan[n - 10] + ' Belas'; if (n < 100) return satuan[Math.floor(n / 10)] + ' Puluh' + (n % 10 !== 0 ? ' ' + satuan[n % 10] : ''); if (n < 200) return 'Seratus' + (n % 100 !== 0 ? ' ' + convert(n % 100) : ''); if (n < 1000) return satuan[Math.floor(n / 100)] + ' Ratus' + (n % 100 !== 0 ? ' ' + convert(n % 100) : ''); if (n < 2000) return 'Seribu' + (n % 1000 !== 0 ? ' ' + convert(n % 1000) : ''); if (n < 1000000) return convert(Math.floor(n / 1000)) + ' Ribu' + (n % 1000 !== 0 ? ' ' + convert(n % 1000) : ''); if (n < 1000000000) return convert(Math.floor(n / 1000000)) + ' Juta' + (n % 1000000 !== 0 ? ' ' + convert(n % 1000000) : ''); if (n < 1000000000000) return convert(Math.floor(n / 1000000000)) + ' Miliar' + (n % 1000000000 !== 0 ? ' ' + convert(n % 1000000000) : ''); return convert(Math.floor(n / 1000000000000)) + ' Triliun' + (n % 1000000000000 !== 0 ? ' ' + convert(n % 1000000000000) : ''); }
+function convert(n) {
+if (n === 0) return '';
+if (n < 12) return satuan[n];
+if (n < 20) return satuan[n - 10] + ' Belas';
+if (n < 100) return satuan[Math.floor(n / 10)] + ' Puluh' + (n % 10 !== 0 ? ' ' + satuan[n % 10] : '');
+if (n < 200) return 'Seratus' + (n % 100 !== 0 ? ' ' + convert(n % 100) : '');
+if (n < 1000) return satuan[Math.floor(n / 100)] + ' Ratus' + (n % 100 !== 0 ? ' ' + convert(n % 100) : '');
+if (n < 2000) return 'Seribu' + (n % 1000 !== 0 ? ' ' + convert(n % 1000) : '');
+if (n < 1000000) return convert(Math.floor(n / 1000)) + ' Ribu' + (n % 1000 !== 0 ? ' ' + convert(n % 1000) : '');
+if (n < 1000000000) return convert(Math.floor(n / 1000000)) + ' Juta' + (n % 1000000 !== 0 ? ' ' + convert(n % 1000000) : '');
+if (n < 1000000000000) return convert(Math.floor(n / 1000000000)) + ' Miliar' + (n % 1000000000 !== 0 ? ' ' + convert(n % 1000000000) : '');
+return convert(Math.floor(n / 1000000000000)) + ' Triliun' + (n % 1000000000000 !== 0 ? ' ' + convert(n % 1000000000000) : '');
+}
 return convert(num);
 }
 function generateVoucherNumber(type) { const now = new Date(); const month = String(now.getMonth() + 1).padStart(2, '0'); const year = String(now.getFullYear()).slice(-2); const prefix = type === 'debet' ? 'SD' : 'SU'; const count = vouchers.filter(v => v.type === (type === 'debet' ? 'Slip Debet' : 'Slip Umum')).length + 1; return `${prefix}/${month}${year}/${String(count).padStart(4, '0')}`; }
 function readDebetRow(column, type) {
-const modeSelect = document.getElementById(`mode-${column}-${type}`); const mode = modeSelect.value;
-const nameField = document.getElementById(`${column}-name-${type}`); const ledgerField = document.getElementById(`${column}-ledger-${type}`);
+const modeSelect = document.getElementById(`mode-${column}-${type}`);
+const mode = modeSelect.value;
+const nameField = document.getElementById(`${column}-name-${type}`);
+const ledgerField = document.getElementById(`${column}-ledger-${type}`);
 const headerAmount = parseAmount(document.getElementById(`amount-${type}`).value);
-if (mode === 'coa') { const pickSelect = document.getElementById(`pick-${column}-${type}`); const value = pickSelect ? pickSelect.value : ''; if (!value) return null; const acc = coaDatabase.find(a => a.code === value); return { mode: 'coa', code: value, accountName: acc ? acc.name : value, ledgerName: (ledgerField && !ledgerField.classList.contains('empty')) ? ledgerField.textContent : (acc ? (acc.ledgerName || acc.name) : ''), amount: headerAmount }; }
-else { const pickInput = document.getElementById(`pick-${column}-${type}`); const value = pickInput ? pickInput.value : ''; if (!value || value.length !== 10) return null; const rek = rekeningDatabase.find(r => r.number === value); return { mode: 'rekening', rekeningNumber: value, rekeningName: rek ? rek.name : '(tidak terdaftar)', ledgerName: (ledgerField && !ledgerField.classList.contains('empty')) ? ledgerField.textContent : (rek ? `Rekening a.n. ${rek.name}` : `Rekening a.n. ???`), amount: headerAmount }; }
+if (mode === 'coa') {
+const pickSelect = document.getElementById(`pick-${column}-${type}`);
+const value = pickSelect ? pickSelect.value : '';
+if (!value) return null;
+const acc = coaDatabase.find(a => a.code === value);
+return { mode: 'coa', code: value, accountName: acc ? acc.name : value, ledgerName: (ledgerField && !ledgerField.classList.contains('empty')) ? ledgerField.textContent : (acc ? (acc.ledgerName || acc.name) : ''), amount: headerAmount };
+} else {
+const pickInput = document.getElementById(`pick-${column}-${type}`);
+const value = pickInput ? pickInput.value : '';
+if (!value || value.length !== 10) return null;
+const rek = rekeningDatabase.find(r => r.number === value);
+return { mode: 'rekening', rekeningNumber: value, rekeningName: rek ? rek.name : '(tidak terdaftar)', ledgerName: (ledgerField && !ledgerField.classList.contains('empty')) ? ledgerField.textContent : (rek ? `Rekening a.n. ${rek.name}` : `Rekening a.n. ???`), amount: headerAmount };
+}
 }
 function readUmumRow(r) {
-const container = r.parentElement; const columnId = container.id; const column = columnId.split('-')[0]; const type = columnId.split('-')[2];
-const modeSelect = document.getElementById(`mode-${column}-${type}`); const mode = modeSelect ? modeSelect.value : 'coa';
-const searchInput = document.getElementById(`search-${column}-${type}`); const value = searchInput ? searchInput.dataset.value : '';
-const amountEl = r.querySelector('.row-amount'); if (!value) return null; const amt = amountEl ? parseAmount(amountEl.value) : 0;
-const nameField = r.querySelector('[data-role="name"]'); const nameText = nameField && !nameField.classList.contains('empty') ? nameField.textContent : '';
-if (mode === 'coa') { const acc = coaDatabase.find(a => a.code === value); return { mode: 'coa', code: value, accountName: acc ? acc.name : value, ledgerName: nameText || (acc ? (acc.ledgerName || acc.name) : ''), amount: amt }; }
-else { const rek = rekeningDatabase.find(x => x.number === value); return { mode: 'rekening', rekeningNumber: value, rekeningName: rek ? rek.name : '', ledgerName: nameText || (rek ? `Rekening a.n. ${rek.name}` : ''), amount: amt }; }
+const container = r.parentElement;
+const columnId = container.id;
+const column = columnId.split('-')[0];
+const type = columnId.split('-')[2];
+const modeSelect = document.getElementById(`mode-${column}-${type}`);
+const mode = modeSelect ? modeSelect.value : 'coa';
+const searchInput = document.getElementById(`search-${column}-${type}`);
+const value = searchInput ? searchInput.dataset.value : '';
+const amountEl = r.querySelector('.row-amount');
+if (!value) return null;
+const amt = amountEl ? parseAmount(amountEl.value) : 0;
+const nameField = r.querySelector('[data-role="name"]');
+const nameText = nameField && !nameField.classList.contains('empty') ? nameField.textContent : '';
+if (mode === 'coa') {
+const acc = coaDatabase.find(a => a.code === value);
+return { mode: 'coa', code: value, accountName: acc ? acc.name : value, ledgerName: nameText || (acc ? (acc.ledgerName || acc.name) : ''), amount: amt };
+} else {
+const rek = rekeningDatabase.find(x => x.number === value);
+return { mode: 'rekening', rekeningNumber: value, rekeningName: rek ? rek.name : '', ledgerName: nameText || (rek ? `Rekening a.n. ${rek.name}` : ''), amount: amt };
+}
 }
 function saveDraft() {
-const debetData = readDebetRow('debet', 'debet'); const kreditData = readDebetRow('kredit', 'debet');
-const draftData = { date: document.getElementById('date-debet-top').value, desc: document.getElementById('desc-debet').value, amount: document.getElementById('amount-debet').value, modeDebet: document.getElementById('mode-debet-debet').value, modeKredit: document.getElementById('mode-kredit-debet').value, pickDebet: debetData ? (debetData.mode === 'coa' ? debetData.code : debetData.rekeningNumber) : '', pickKredit: kreditData ? (kreditData.mode === 'coa' ? kreditData.code : kreditData.rekeningNumber) : '', savedAt: new Date().toISOString() };
-localStorage.setItem('slipDebetDraft', JSON.stringify(draftData)); showToast('Data Slip Debet berhasil disimpan! 💾');
+const debetData = readDebetRow('debet', 'debet');
+const kreditData = readDebetRow('kredit', 'debet');
+const draftData = {
+date: document.getElementById('date-debet-top').value,
+desc: document.getElementById('desc-debet').value,
+amount: document.getElementById('amount-debet').value,
+modeDebet: document.getElementById('mode-debet-debet').value,
+modeKredit: document.getElementById('mode-kredit-debet').value,
+pickDebet: debetData ? (debetData.mode === 'coa' ? debetData.code : debetData.rekeningNumber) : '',
+pickKredit: kreditData ? (kreditData.mode === 'coa' ? kreditData.code : kreditData.rekeningNumber) : '',
+savedAt: new Date().toISOString()
+};
+localStorage.setItem('slipDebetDraft', JSON.stringify(draftData));
+showToast('Data Slip Debet berhasil disimpan! 💾');
 }
 function saveDraftUmum() {
-const debetRows = []; const kreditRows = [];
+const debetRows = [];
+const kreditRows = [];
 document.getElementById('debet-accounts-umum').querySelectorAll('.account-row').forEach(r => { const data = readUmumRow(r); if (data) debetRows.push(data); });
 document.getElementById('kredit-accounts-umum').querySelectorAll('.account-row').forEach(r => { const data = readUmumRow(r); if (data) kreditRows.push(data); });
-const draftData = { date: document.getElementById('date-umum-top').value, desc: document.getElementById('desc-umum').value, amount: document.getElementById('amount-umum').value, modeDebet: document.getElementById('mode-debet-umum').value, modeKredit: document.getElementById('mode-kredit-umum').value, debetRows: debetRows, kreditRows: kreditRows, savedAt: new Date().toISOString() };
-localStorage.setItem('slipUmumDraft', JSON.stringify(draftData)); showToast('Data Slip Umum berhasil disimpan! 💾');
+const draftData = {
+date: document.getElementById('date-umum-top').value,
+desc: document.getElementById('desc-umum').value,
+amount: document.getElementById('amount-umum').value,
+modeDebet: document.getElementById('mode-debet-umum').value,
+modeKredit: document.getElementById('mode-kredit-umum').value,
+debetRows: debetRows,
+kreditRows: kreditRows,
+savedAt: new Date().toISOString()
+};
+localStorage.setItem('slipUmumDraft', JSON.stringify(draftData));
+showToast('Data Slip Umum berhasil disimpan! 💾');
 }
 function loadDraft() {
-const saved = localStorage.getItem('slipDebetDraft'); if (!saved) return false;
+const saved = localStorage.getItem('slipDebetDraft');
+if (!saved) return false;
 try {
 const data = JSON.parse(saved);
 if (data.date) { document.getElementById('date-debet-top').value = data.date; updateDateDisplay('debet'); }
 if (data.desc) document.getElementById('desc-debet').value = data.desc;
 if (data.amount) { document.getElementById('amount-debet').value = data.amount; updateTerbilang('debet'); }
-if (data.modeDebet) { document.getElementById('mode-debet-debet').value = data.modeDebet; applyColumnMode('debet', 'debet'); setTimeout(() => { if (data.pickDebet) { const pickEl = document.getElementById('pick-debet-debet'); if (pickEl) { if (data.modeDebet === 'coa') { pickEl.value = data.pickDebet; handleHeaderPick('debet', 'debet'); } else { pickEl.value = data.pickDebet; pickEl.dispatchEvent(new Event('input')); } } } }, 50); }
-if (data.modeKredit) { document.getElementById('mode-kredit-debet').value = data.modeKredit; applyColumnMode('kredit', 'debet'); setTimeout(() => { if (data.pickKredit) { const pickEl = document.getElementById('pick-kredit-debet'); if (pickEl) { if (data.modeKredit === 'coa') { pickEl.value = data.pickKredit; handleHeaderPick('kredit', 'debet'); } else { pickEl.value = data.pickKredit; pickEl.dispatchEvent(new Event('input')); } } } }, 50); }
+if (data.modeDebet) {
+document.getElementById('mode-debet-debet').value = data.modeDebet;
+applyColumnMode('debet', 'debet');
+setTimeout(() => {
+if (data.pickDebet) {
+const pickEl = document.getElementById('pick-debet-debet');
+if (pickEl) {
+if (data.modeDebet === 'coa') { pickEl.value = data.pickDebet; handleHeaderPick('debet', 'debet'); }
+else { pickEl.value = data.pickDebet; pickEl.dispatchEvent(new Event('input')); }
+}
+}
+}, 50);
+}
+if (data.modeKredit) {
+document.getElementById('mode-kredit-debet').value = data.modeKredit;
+applyColumnMode('kredit', 'debet');
+setTimeout(() => {
+if (data.pickKredit) {
+const pickEl = document.getElementById('pick-kredit-debet');
+if (pickEl) {
+if (data.modeKredit === 'coa') { pickEl.value = data.pickKredit; handleHeaderPick('kredit', 'debet'); }
+else { pickEl.value = data.pickKredit; pickEl.dispatchEvent(new Event('input')); }
+}
+}
+}, 50);
+}
 return true;
 } catch (e) { console.error('Error loading draft:', e); return false; }
 }
 function resetForm(type) {
-document.getElementById(`desc-${type}`).value = ''; document.getElementById(`amount-${type}`).value = ''; document.getElementById(`date-${type}-top`).value = new Date().toISOString().split('T')[0]; updateDateDisplay(type);
-document.getElementById(`mode-debet-${type}`).value = 'coa'; document.getElementById(`mode-kredit-${type}`).value = 'coa';
-if (type === 'debet') { renderHeaderPick('debet', 'debet'); renderHeaderPick('kredit', 'debet'); ['debet-name-debet','debet-ledger-debet','kredit-name-debet','kredit-ledger-debet'].forEach(id => { const el = document.getElementById(id); if (el) { el.textContent = '-'; el.classList.add('empty'); } }); localStorage.removeItem('slipDebetDraft'); }
-else { document.getElementById('search-debet-umum').value = ''; document.getElementById('search-debet-umum').dataset.value = ''; document.getElementById('search-kredit-umum').value = ''; document.getElementById('search-kredit-umum').dataset.value = ''; applyColumnModeUmum('debet', type); applyColumnModeUmum('kredit', type); localStorage.removeItem('slipUmumDraft'); }
-if (type === 'umum') updateTotals(type); updateTerbilang(type);
+document.getElementById(`desc-${type}`).value = '';
+document.getElementById(`amount-${type}`).value = '';
+document.getElementById(`date-${type}-top`).value = new Date().toISOString().split('T')[0];
+updateDateDisplay(type);
+document.getElementById(`mode-debet-${type}`).value = 'coa';
+document.getElementById(`mode-kredit-${type}`).value = 'coa';
+if (type === 'debet') {
+renderHeaderPick('debet', 'debet');
+renderHeaderPick('kredit', 'debet');
+['debet-name-debet','debet-ledger-debet','kredit-name-debet','kredit-ledger-debet'].forEach(id => { const el = document.getElementById(id); if (el) { el.textContent = '-'; el.classList.add('empty'); } });
+localStorage.removeItem('slipDebetDraft');
+} else {
+document.getElementById('search-debet-umum').value = '';
+document.getElementById('search-debet-umum').dataset.value = '';
+document.getElementById('search-kredit-umum').value = '';
+document.getElementById('search-kredit-umum').dataset.value = '';
+applyColumnModeUmum('debet', type);
+applyColumnModeUmum('kredit', type);
+localStorage.removeItem('slipUmumDraft');
 }
+if (type === 'umum') updateTotals(type);
+updateTerbilang(type);
+}
+// ===== LAYOUT EDITOR =====
 function openLayoutEditor() {
 const content = document.getElementById('layout-editor-content');
-const elementLabels = { tanggal: '📅 Tanggal', deskripsi: '📝 Deskripsi', nominal: '💰 Nominal', kode_debet: '🔢 Kode/No Rek. (Debet)', kode_kredit: '🔢 Kode/No Rek. (Kredit)', nama_debet: '👤 Nama Akun (Debet)', nama_kredit: '👤 Nama Akun (Kredit)', buku_besar_debet: '📚 Buku Besar (Debet)', buku_besar_kredit: '📚 Buku Besar (Kredit)' };
-let html = ''; for (const [key, config] of Object.entries(layoutConfig)) { html += `<div class="layout-editor-row"><div class="element-name">${elementLabels[key] || key}</div><div class="pos-input"><label>Atas (cm)</label><input type="number" step="0.1" min="0" max="25" id="layout-top-${key}" value="${config.top}" onchange="updateA4Preview()" oninput="updateA4Preview()"></div><div class="pos-input"><label>Kiri (cm)</label><input type="number" step="0.1" min="0" max="17" id="layout-left-${key}" value="${config.left}" onchange="updateA4Preview()" oninput="updateA4Preview()"></div></div>`; }
-content.innerHTML = html; updateA4Preview(); document.getElementById('layout-modal').classList.add('show');
+const elementLabels = {
+tanggal: '📅 Tanggal', deskripsi: '📝 Deskripsi', nominal: '💰 Nominal',
+kode_debet: '🔢 Kode/No Rek. (Debet)', kode_kredit: '🔢 Kode/No Rek. (Kredit)',
+nama_debet: '👤 Nama Akun (Debet)', nama_kredit: '👤 Nama Akun (Kredit)',
+buku_besar_debet: '📚 Buku Besar (Debet)', buku_besar_kredit: '📚 Buku Besar (Kredit)',
+};
+let html = '';
+for (const [key, config] of Object.entries(layoutConfig)) {
+html += `<div class="layout-editor-row"><div class="element-name">${elementLabels[key] || key}</div><div class="pos-input"><label>Atas (cm)</label><input type="number" step="0.1" min="0" max="25" id="layout-top-${key}" value="${config.top}" onchange="updateA4Preview()" oninput="updateA4Preview()"></div><div class="pos-input"><label>Kiri (cm)</label><input type="number" step="0.1" min="0" max="17" id="layout-left-${key}" value="${config.left}" onchange="updateA4Preview()" oninput="updateA4Preview()"></div></div>`;
+}
+content.innerHTML = html;
+updateA4Preview();
+document.getElementById('layout-modal').classList.add('show');
 }
 function closeLayoutEditor() { document.getElementById('layout-modal').classList.remove('show'); }
-function saveLayout() { for (const key of Object.keys(layoutConfig)) { const topInput = document.getElementById(`layout-top-${key}`); const leftInput = document.getElementById(`layout-left-${key}`); if (topInput && leftInput) { layoutConfig[key].top = parseFloat(topInput.value) || 0; layoutConfig[key].left = parseFloat(leftInput.value) || 0; } } localStorage.setItem('slipLayout', JSON.stringify(layoutConfig)); closeLayoutEditor(); showToast('Layout berhasil disimpan! ✅'); }
-function resetLayout() { if (confirm('Reset layout ke default?')) { layoutConfig = JSON.parse(JSON.stringify(DEFAULT_LAYOUT)); localStorage.setItem('slipLayout', JSON.stringify(layoutConfig)); openLayoutEditor(); showToast('Layout direset ke default! 🔄'); } }
+function saveLayout() {
+for (const key of Object.keys(layoutConfig)) {
+const topInput = document.getElementById(`layout-top-${key}`);
+const leftInput = document.getElementById(`layout-left-${key}`);
+if (topInput && leftInput) { layoutConfig[key].top = parseFloat(topInput.value) || 0; layoutConfig[key].left = parseFloat(leftInput.value) || 0; }
+}
+localStorage.setItem('slipLayout', JSON.stringify(layoutConfig));
+closeLayoutEditor();
+showToast('Layout berhasil disimpan! ✅');
+}
+function resetLayout() {
+if (confirm('Reset layout ke default?')) {
+layoutConfig = JSON.parse(JSON.stringify(DEFAULT_LAYOUT));
+localStorage.setItem('slipLayout', JSON.stringify(layoutConfig));
+openLayoutEditor();
+showToast('Layout direset ke default! 🔄');
+}
+}
 function getSlipData() {
-const date = document.getElementById('date-debet-top').value; const desc = document.getElementById('desc-debet').value.trim() || '-'; const amount = document.getElementById('amount-debet').value || '0';
-const debetData = readDebetRow('debet', 'debet'); const kreditData = readDebetRow('kredit', 'debet');
-return { tanggal: date ? formatDateIndo(date) : '-', deskripsi: desc, nominal: `Rp ${parseInt(amount.replace(/\D/g,'') || 0).toLocaleString('id-ID')}`, kode_debet: debetData ? (debetData.mode === 'coa' ? debetData.code : debetData.rekeningNumber) : '-', kode_kredit: kreditData ? (kreditData.mode === 'coa' ? kreditData.code : kreditData.rekeningNumber) : '-', nama_debet: debetData ? (debetData.mode === 'coa' ? debetData.accountName : debetData.rekeningName) : '-', nama_kredit: kreditData ? (kreditData.mode === 'coa' ? kreditData.accountName : kreditData.rekeningName) : '-', buku_besar_debet: debetData ? debetData.ledgerName : '-', buku_besar_kredit: kreditData ? kreditData.ledgerName : '-' };
+const date = document.getElementById('date-debet-top').value;
+const desc = document.getElementById('desc-debet').value.trim() || '-';
+const amount = document.getElementById('amount-debet').value || '0';
+const debetData = readDebetRow('debet', 'debet');
+const kreditData = readDebetRow('kredit', 'debet');
+return {
+tanggal: date ? formatDateIndo(date) : '-',
+deskripsi: desc,
+nominal: `Rp ${parseInt(amount.replace(/\D/g,'') || 0).toLocaleString('id-ID')}`,
+kode_debet: debetData ? (debetData.mode === 'coa' ? debetData.code : debetData.rekeningNumber) : '-',
+kode_kredit: kreditData ? (kreditData.mode === 'coa' ? kreditData.code : kreditData.rekeningNumber) : '-',
+nama_debet: debetData ? (debetData.mode === 'coa' ? debetData.accountName : debetData.rekeningName) : '-',
+nama_kredit: kreditData ? (kreditData.mode === 'coa' ? kreditData.accountName : kreditData.rekeningName) : '-',
+buku_besar_debet: debetData ? debetData.ledgerName : '-',
+buku_besar_kredit: kreditData ? kreditData.ledgerName : '-',
+};
 }
 function updateA4Preview() {
-const container = document.getElementById('a4-preview-elements'); if (!container) return; const data = getSlipData(); const cmToPx = 30; let html = '';
-for (const [key, config] of Object.entries(layoutConfig)) { const value = data[key]; if (value === undefined || value === null) continue; const topPx = config.top * cmToPx; const leftPx = config.left * cmToPx; const widthPx = (config.width || 5) * cmToPx; const isLarge = config.size === 'large'; html += `<div class="print-element-preview" style="top: ${topPx}px; left: ${leftPx}px; width: ${widthPx}px;"><div class="print-value-preview ${isLarge ? 'large' : ''} ${key === 'deskripsi' ? 'tall' : ''}">${value}</div></div>`; }
+const container = document.getElementById('a4-preview-elements');
+if (!container) return;
+const data = getSlipData();
+const cmToPx = 30;
+let html = '';
+for (const [key, config] of Object.entries(layoutConfig)) {
+const value = data[key];
+if (value === undefined || value === null) continue;
+const topPx = config.top * cmToPx;
+const leftPx = config.left * cmToPx;
+const widthPx = (config.width || 5) * cmToPx;
+const isLarge = config.size === 'large';
+html += `<div class="print-element-preview" style="top: ${topPx}px; left: ${leftPx}px; width: ${widthPx}px;"><div class="print-value-preview ${isLarge ? 'large' : ''} ${key === 'deskripsi' ? 'tall' : ''}">${value}</div></div>`;
+}
 container.innerHTML = html;
 }
 function buildPrintContent() {
-const container = document.getElementById('print-container'); const data = getSlipData(); const cmToPx = 37.8; let html = '';
-for (const [key, config] of Object.entries(layoutConfig)) { const value = data[key]; if (value === undefined || value === null) continue; const topPx = config.top * cmToPx; const leftPx = config.left * cmToPx; const widthPx = (config.width || 5) * cmToPx; const isLarge = config.size === 'large'; html += `<div style="position: absolute; top: ${topPx}px; left: ${leftPx}px; width: ${widthPx}px; color: black; font-family: 'Inter', Arial, sans-serif;"><div style="font-size: ${isLarge ? '15px' : '12px'}; color: black; font-weight: ${isLarge ? '700' : '600'}; background: transparent; border: none; word-wrap: break-word; line-height: 1.4; ${key === 'deskripsi' ? 'white-space: pre-wrap;' : ''}">${value}</div></div>`; }
+const container = document.getElementById('print-container');
+const data = getSlipData();
+const cmToPx = 37.8;
+let html = '';
+for (const [key, config] of Object.entries(layoutConfig)) {
+const value = data[key];
+if (value === undefined || value === null) continue;
+const topPx = config.top * cmToPx;
+const leftPx = config.left * cmToPx;
+const widthPx = (config.width || 5) * cmToPx;
+const isLarge = config.size === 'large';
+html += `<div style="position: absolute; top: ${topPx}px; left: ${leftPx}px; width: ${widthPx}px; color: black; font-family: 'Inter', Arial, sans-serif;"><div style="font-size: ${isLarge ? '15px' : '12px'}; color: black; font-weight: ${isLarge ? '700' : '600'}; background: transparent; border: none; word-wrap: break-word; line-height: 1.4; ${key === 'deskripsi' ? 'white-space: pre-wrap;' : ''}">${value}</div></div>`;
+}
 container.innerHTML = html;
 }
-function printVoucher(type) { if (type === 'debet') { buildPrintContent(); const container = document.getElementById('print-container'); container.style.display = 'block'; setTimeout(() => { window.print(); setTimeout(() => { container.style.display = 'none'; }, 500); }, 100); } else { showToast('Print untuk Slip Umum akan segera tersedia! 🖨️', 'warning'); } }
-function renderCoaTable() { const search = document.getElementById('coa-search').value.toLowerCase(); const filter = document.getElementById('coa-filter').value; const filtered = coaDatabase.filter(a => (!filter || a.type === filter) && (a.code.toLowerCase().includes(search) || a.name.toLowerCase().includes(search) || (a.ledgerName || '').toLowerCase().includes(search))); document.getElementById('coa-tbody').innerHTML = filtered.map(a => `<tr><td class="coa-code">${a.code}</td><td>${a.name}</td><td style="font-style: italic; color: var(--gold-light);">${a.ledgerName || '-'}</td><td><span class="coa-type-badge type-${a.type}">${a.type}</span></td><td>${a.normal}</td><td style="text-align: right;"><button class="btn btn-secondary" style="display:inline-flex;width:32px;height:32px;padding:0;" onclick="confirmEditCoa('${a.code}')" title="Edit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></button><button class="btn-remove" style="display:inline-flex;width:32px;height:32px;margin-left:6px;" onclick="confirmDeleteCoa('${a.code}')" title="Hapus"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"></path></svg></button></td></tr>`).join(''); }
-function openCoaModal(code = null) { editingCoaCode = code; document.getElementById('coa-modal-title').textContent = code ? 'Edit Akun' : 'Tambah Akun Baru'; if (code) { const acc = coaDatabase.find(a => a.code === code); document.getElementById('coa-code').value = acc.code; document.getElementById('coa-name').value = acc.name; document.getElementById('coa-ledger').value = acc.ledgerName || ''; document.getElementById('coa-type').value = acc.type; document.getElementById('coa-normal').value = acc.normal; } else { document.getElementById('coa-code').value = ''; document.getElementById('coa-name').value = ''; document.getElementById('coa-ledger').value = ''; } document.getElementById('coa-modal').classList.add('show'); }
+function printVoucher(type) {
+if (type === 'debet') {
+buildPrintContent();
+const container = document.getElementById('print-container');
+container.style.display = 'block';
+setTimeout(() => { window.print(); setTimeout(() => { container.style.display = 'none'; }, 500); }, 100);
+} else {
+showToast('Print untuk Slip Umum akan segera tersedia! 🖨️', 'warning');
+}
+}
+// ===== COA CRUD =====
+function renderCoaTable() {
+const search = document.getElementById('coa-search').value.toLowerCase();
+const filter = document.getElementById('coa-filter').value;
+const filtered = coaDatabase.filter(a => (!filter || a.type === filter) && (a.code.toLowerCase().includes(search) || a.name.toLowerCase().includes(search) || (a.ledgerName || '').toLowerCase().includes(search)));
+document.getElementById('coa-tbody').innerHTML = filtered.map(a => `
+<tr>
+<td class="coa-code">${a.code}</td>
+<td>${a.name}</td>
+<td style="font-style: italic; color: var(--gold-light);">${a.ledgerName || '-'}</td>
+<td><span class="coa-type-badge type-${a.type}">${a.type}</span></td>
+<td>${a.normal}</td>
+<td style="text-align: right;">
+<button class="btn btn-secondary" style="display:inline-flex;width:32px;height:32px;padding:0;" onclick="confirmEditCoa('${a.code}')" title="Edit">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+</button>
+<button class="btn-remove" style="display:inline-flex;width:32px;height:32px;margin-left:6px;" onclick="confirmDeleteCoa('${a.code}')" title="Hapus">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"></path></svg>
+</button>
+</td>
+</tr>
+`).join('');
+}
+function openCoaModal(code = null) {
+editingCoaCode = code;
+document.getElementById('coa-modal-title').textContent = code ? 'Edit Akun' : 'Tambah Akun Baru';
+if (code) {
+const acc = coaDatabase.find(a => a.code === code);
+document.getElementById('coa-code').value = acc.code;
+document.getElementById('coa-name').value = acc.name;
+document.getElementById('coa-ledger').value = acc.ledgerName || '';
+document.getElementById('coa-type').value = acc.type;
+document.getElementById('coa-normal').value = acc.normal;
+} else {
+document.getElementById('coa-code').value = '';
+document.getElementById('coa-name').value = '';
+document.getElementById('coa-ledger').value = '';
+}
+document.getElementById('coa-modal').classList.add('show');
+}
 function closeCoaModal() { document.getElementById('coa-modal').classList.remove('show'); editingCoaCode = null; }
-function triggerAddCoa() { pendingManualAction = 'coa'; openManualPasswordModal(); }
-function confirmSaveCoa() { const code = document.getElementById('coa-code').value.trim(); const name = document.getElementById('coa-name').value.trim(); const ledgerName = document.getElementById('coa-ledger').value.trim(); const type = document.getElementById('coa-type').value; const normal = document.getElementById('coa-normal').value; if (!code || !name) return showToast('Kode dan nama akun wajib diisi!', 'error'); if (!editingCoaCode && coaDatabase.find(a => a.code === code)) return showToast('Kode akun sudah ada!', 'error'); const details = `<div class="detail-row"><span class="detail-label">Kode:</span><span class="detail-value">${code}</span></div><div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${name}</span></div><div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${ledgerName || name}</span></div><div class="detail-row"><span class="detail-label">Tipe:</span><span class="detail-value">${type}</span></div><div class="detail-row"><span class="detail-label">Normal:</span><span class="detail-value">${normal}</span></div>`; showConfirmModal({ icon: 'success', iconText: '💾', title: editingCoaCode ? 'Konfirmasi Update Akun' : 'Konfirmasi Tambah Akun', message: editingCoaCode ? 'Apakah Anda yakin ingin mengupdate data akun ini?' : 'Apakah Anda yakin ingin menambahkan akun baru ke database?', details: details, requirePassword: true, onConfirm: () => { if (editingCoaCode) { const idx = coaDatabase.findIndex(a => a.code === editingCoaCode); coaDatabase[idx] = { code, name, ledgerName: ledgerName || name, type, normal }; } else { coaDatabase.push({ code, name, ledgerName: ledgerName || name, type, normal }); } localStorage.setItem('coaDatabase', JSON.stringify(coaDatabase)); closeCoaModal(); renderCoaTable(); updateDashboardStats(); renderHeaderPick('debet', 'debet'); renderHeaderPick('kredit', 'debet'); showToast(editingCoaCode ? 'Akun berhasil diupdate! ✅' : 'Akun baru berhasil ditambahkan! ✅'); } }); }
-function confirmEditCoa(code) { const acc = coaDatabase.find(a => a.code === code); if (!acc) return; showConfirmModal({ icon: 'info', iconText: '✏️', title: 'Edit Akun', message: `Edit akun <strong>${acc.code} - ${acc.name}</strong>?`, details: `<div class="detail-row"><span class="detail-label">Kode:</span><span class="detail-value">${acc.code}</span></div><div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${acc.name}</span></div><div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${acc.ledgerName || '-'}</span></div><div class="detail-row"><span class="detail-label">Tipe:</span><span class="detail-value">${acc.type}</span></div>`, requirePassword: true, onConfirm: () => openCoaModal(code) }); }
-function confirmDeleteCoa(code) { const acc = coaDatabase.find(a => a.code === code); if (!acc) return; showConfirmModal({ icon: 'danger', iconText: '🗑️', title: 'Hapus Akun', message: `Hapus akun <strong>${acc.code} - ${acc.name}</strong> dari database?`, details: `<div class="detail-row"><span class="detail-label">Kode:</span><span class="detail-value">${acc.code}</span></div><div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${acc.name}</span></div><div class="detail-row"><span class="detail-label">Tipe:</span><span class="detail-value">${acc.type}</span></div><div class="detail-row"><span class="detail-label">Normal:</span><span class="detail-value">${acc.normal}</span></div>`, requirePassword: true, onConfirm: () => { coaDatabase = coaDatabase.filter(a => a.code !== code); localStorage.setItem('coaDatabase', JSON.stringify(coaDatabase)); renderCoaTable(); updateDashboardStats(); renderHeaderPick('debet', 'debet'); renderHeaderPick('kredit', 'debet'); showToast('Akun berhasil dihapus! 🗑️'); } }); }
-function downloadCoaTemplate() { const template = coaDatabase.map(a => ({ 'Kode': a.code, 'Nama Akun': a.name, 'Nama Buku Besar': a.ledgerName || a.name, 'Tipe': a.type, 'Normal': a.normal })); const ws = XLSX.utils.json_to_sheet(template); const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'COA Data'); const filename = `COA_Template_${new Date().toISOString().split('T')[0]}.xlsx`; XLSX.writeFile(wb, filename); showToast(`Template COA berhasil didownload! (${template.length} akun) 📥`); }
-function triggerCoaUpload() { pendingUploadAction = 'coa'; document.getElementById('excel-upload').click(); }
-function handleCoaUpload(event) { const file = event.target.files[0]; if (!file) { pendingUploadAction = null; return; } pendingUploadFile = file; document.getElementById('file-info-name').textContent = file.name; document.getElementById('file-info-size').textContent = formatFileSize(file.size); document.getElementById('file-info-source').textContent = 'Local Disk'; document.getElementById('file-info-box').style.display = 'block'; openPasswordModal(); event.target.value = ''; }
-function renderRekeningTable() { const search = document.getElementById('rek-search').value.toLowerCase(); const filtered = rekeningDatabase.filter(r => r.number.toLowerCase().includes(search) || r.name.toLowerCase().includes(search) || (r.ledgerName || '').toLowerCase().includes(search)); document.getElementById('rek-tbody').innerHTML = filtered.map(r => `<tr><td class="coa-code">${r.number}</td><td>${r.name}</td><td style="font-style: italic; color: var(--rek-blue);">${r.ledgerName || `Rekening a.n. ${r.name}`}</td><td style="text-align: right;"><button class="btn btn-secondary" style="display:inline-flex;width:32px;height:32px;padding:0;" onclick="confirmEditRekening('${r.number}')" title="Edit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></button><button class="btn-remove" style="display:inline-flex;width:32px;height:32px;margin-left:6px;" onclick="confirmDeleteRekening('${r.number}')" title="Hapus"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"></path></svg></button></td></tr>`).join(''); }
-function openRekeningModal(number = null) { editingRekNumber = number; document.getElementById('rek-modal-title').textContent = number ? 'Edit Rekening' : 'Tambah Rekening Baru'; if (number) { const r = rekeningDatabase.find(x => x.number === number); document.getElementById('rek-number').value = r.number; document.getElementById('rek-name').value = r.name; document.getElementById('rek-ledger').value = r.ledgerName || ''; } else { document.getElementById('rek-number').value = ''; document.getElementById('rek-name').value = ''; document.getElementById('rek-ledger').value = ''; } document.getElementById('rek-modal').classList.add('show'); }
+function triggerAddCoa() {
+pendingManualAction = 'coa';
+openManualPasswordModal();
+}
+function confirmSaveCoa() {
+const code = document.getElementById('coa-code').value.trim();
+const name = document.getElementById('coa-name').value.trim();
+const ledgerName = document.getElementById('coa-ledger').value.trim();
+const type = document.getElementById('coa-type').value;
+const normal = document.getElementById('coa-normal').value;
+if (!code || !name) return showToast('Kode dan nama akun wajib diisi!', 'error');
+if (!editingCoaCode && coaDatabase.find(a => a.code === code)) return showToast('Kode akun sudah ada!', 'error');
+const details = `
+<div class="detail-row"><span class="detail-label">Kode:</span><span class="detail-value">${code}</span></div>
+<div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${name}</span></div>
+<div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${ledgerName || name}</span></div>
+<div class="detail-row"><span class="detail-label">Tipe:</span><span class="detail-value">${type}</span></div>
+<div class="detail-row"><span class="detail-label">Normal:</span><span class="detail-value">${normal}</span></div>
+`;
+showConfirmModal({
+icon: 'success', iconText: '💾',
+title: editingCoaCode ? 'Konfirmasi Update Akun' : 'Konfirmasi Tambah Akun',
+message: editingCoaCode ? 'Apakah Anda yakin ingin mengupdate data akun ini?' : 'Apakah Anda yakin ingin menambahkan akun baru ke database?',
+details: details,
+requirePassword: true,
+onConfirm: () => {
+if (editingCoaCode) {
+const idx = coaDatabase.findIndex(a => a.code === editingCoaCode);
+coaDatabase[idx] = { code, name, ledgerName: ledgerName || name, type, normal };
+} else {
+coaDatabase.push({ code, name, ledgerName: ledgerName || name, type, normal });
+}
+localStorage.setItem('coaDatabase', JSON.stringify(coaDatabase));
+closeCoaModal();
+renderCoaTable();
+updateDashboardStats();
+renderHeaderPick('debet', 'debet');
+renderHeaderPick('kredit', 'debet');
+showToast(editingCoaCode ? 'Akun berhasil diupdate! ✅' : 'Akun baru berhasil ditambahkan! ✅');
+}
+});
+}
+function confirmEditCoa(code) {
+const acc = coaDatabase.find(a => a.code === code);
+if (!acc) return;
+showConfirmModal({
+icon: 'info', iconText: '✏️',
+title: 'Edit Akun',
+message: `Edit akun <strong>${acc.code} - ${acc.name}</strong>?`,
+details: `
+<div class="detail-row"><span class="detail-label">Kode:</span><span class="detail-value">${acc.code}</span></div>
+<div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${acc.name}</span></div>
+<div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${acc.ledgerName || '-'}</span></div>
+<div class="detail-row"><span class="detail-label">Tipe:</span><span class="detail-value">${acc.type}</span></div>
+`,
+requirePassword: true,
+onConfirm: () => openCoaModal(code)
+});
+}
+function confirmDeleteCoa(code) {
+const acc = coaDatabase.find(a => a.code === code);
+if (!acc) return;
+showConfirmModal({
+icon: 'danger', iconText: '🗑️',
+title: 'Hapus Akun',
+message: `Hapus akun <strong>${acc.code} - ${acc.name}</strong> dari database?`,
+details: `
+<div class="detail-row"><span class="detail-label">Kode:</span><span class="detail-value">${acc.code}</span></div>
+<div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${acc.name}</span></div>
+<div class="detail-row"><span class="detail-label">Tipe:</span><span class="detail-value">${acc.type}</span></div>
+<div class="detail-row"><span class="detail-label">Normal:</span><span class="detail-value">${acc.normal}</span></div>
+`,
+requirePassword: true,
+onConfirm: () => {
+coaDatabase = coaDatabase.filter(a => a.code !== code);
+localStorage.setItem('coaDatabase', JSON.stringify(coaDatabase));
+renderCoaTable();
+updateDashboardStats();
+renderHeaderPick('debet', 'debet');
+renderHeaderPick('kredit', 'debet');
+showToast('Akun berhasil dihapus! 🗑️');
+}
+});
+}
+function downloadCoaTemplate() {
+const template = coaDatabase.map(a => ({
+'Kode': a.code,
+'Nama Akun': a.name,
+'Nama Buku Besar': a.ledgerName || a.name,
+'Tipe': a.type,
+'Normal': a.normal
+}));
+const ws = XLSX.utils.json_to_sheet(template);
+const wb = XLSX.utils.book_new();
+XLSX.utils.book_append_sheet(wb, ws, 'COA Data');
+const filename = `COA_Template_${new Date().toISOString().split('T')[0]}.xlsx`;
+XLSX.writeFile(wb, filename);
+showToast(`Template COA berhasil didownload! (${template.length} akun) 📥`);
+}
+function triggerCoaUpload() {
+pendingUploadAction = 'coa';
+document.getElementById('excel-upload').click();
+}
+function handleCoaUpload(event) {
+const file = event.target.files[0];
+if (!file) { pendingUploadAction = null; return; }
+pendingUploadFile = file;
+document.getElementById('file-info-name').textContent = file.name;
+document.getElementById('file-info-size').textContent = formatFileSize(file.size);
+document.getElementById('file-info-source').textContent = 'Local Disk';
+document.getElementById('file-info-box').style.display = 'block';
+openPasswordModal();
+event.target.value = '';
+}
+// ===== REKENING CRUD =====
+function renderRekeningTable() {
+const search = document.getElementById('rek-search').value.toLowerCase();
+const filtered = rekeningDatabase.filter(r => r.number.toLowerCase().includes(search) || r.name.toLowerCase().includes(search) || (r.ledgerName || '').toLowerCase().includes(search));
+document.getElementById('rek-tbody').innerHTML = filtered.map(r => `
+<tr>
+<td class="coa-code">${r.number}</td>
+<td>${r.name}</td>
+<td style="font-style: italic; color: var(--rek-blue);">${r.ledgerName || `Rekening a.n. ${r.name}`}</td>
+<td style="text-align: right;">
+<button class="btn btn-secondary" style="display:inline-flex;width:32px;height:32px;padding:0;" onclick="confirmEditRekening('${r.number}')" title="Edit">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+</button>
+<button class="btn-remove" style="display:inline-flex;width:32px;height:32px;margin-left:6px;" onclick="confirmDeleteRekening('${r.number}')" title="Hapus">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"></path></svg>
+</button>
+</td>
+</tr>
+`).join('');
+}
+function openRekeningModal(number = null) {
+editingRekNumber = number;
+document.getElementById('rek-modal-title').textContent = number ? 'Edit Rekening' : 'Tambah Rekening Baru';
+if (number) {
+const r = rekeningDatabase.find(x => x.number === number);
+document.getElementById('rek-number').value = r.number;
+document.getElementById('rek-name').value = r.name;
+document.getElementById('rek-ledger').value = r.ledgerName || '';
+} else {
+document.getElementById('rek-number').value = '';
+document.getElementById('rek-name').value = '';
+document.getElementById('rek-ledger').value = '';
+}
+document.getElementById('rek-modal').classList.add('show');
+}
 function closeRekeningModal() { document.getElementById('rek-modal').classList.remove('show'); editingRekNumber = null; }
-function triggerAddRekening() { pendingManualAction = 'rekening'; openManualPasswordModal(); }
-function confirmSaveRekening() { const number = document.getElementById('rek-number').value.trim(); const name = document.getElementById('rek-name').value.trim(); const ledgerName = document.getElementById('rek-ledger').value.trim(); if (!number || !name) return showToast('No. Rekening dan Nama Pemilik wajib diisi!', 'error'); const autoLedger = ledgerName || `Rekening a.n. ${name}`; if (!editingRekNumber && rekeningDatabase.find(r => r.number === number)) return showToast('Nomor rekening sudah ada!', 'error'); const details = `<div class="detail-row"><span class="detail-label">No. Rekening:</span><span class="detail-value">${number}</span></div><div class="detail-row"><span class="detail-label">Nama Pemilik:</span><span class="detail-value">${name}</span></div><div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${autoLedger}</span></div>`; showConfirmModal({ icon: 'success', iconText: '💾', title: editingRekNumber ? 'Konfirmasi Update Rekening' : 'Konfirmasi Tambah Rekening', message: editingRekNumber ? 'Apakah Anda yakin ingin mengupdate data rekening ini?' : 'Apakah Anda yakin ingin menambahkan rekening baru?', details: details, requirePassword: true, onConfirm: () => { if (editingRekNumber) { const idx = rekeningDatabase.findIndex(r => r.number === editingRekNumber); rekeningDatabase[idx] = { number, name, ledgerName: autoLedger }; } else { rekeningDatabase.push({ number, name, ledgerName: autoLedger }); } localStorage.setItem('rekeningDatabase', JSON.stringify(rekeningDatabase)); closeRekeningModal(); renderRekeningTable(); updateDashboardStats(); renderHeaderPick('debet', 'debet'); renderHeaderPick('kredit', 'debet'); showToast(editingRekNumber ? 'Rekening berhasil diupdate! ✅' : 'Rekening baru berhasil ditambahkan! ✅'); } }); }
-function confirmEditRekening(number) { const r = rekeningDatabase.find(x => x.number === number); if (!r) return; showConfirmModal({ icon: 'info', iconText: '✏️', title: 'Edit Rekening', message: `Edit rekening <strong>${r.number}</strong> a.n. ${r.name}?`, details: `<div class="detail-row"><span class="detail-label">No. Rekening:</span><span class="detail-value">${r.number}</span></div><div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${r.name}</span></div><div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${r.ledgerName || '-'}</span></div>`, requirePassword: true, onConfirm: () => openRekeningModal(number) }); }
-function confirmDeleteRekening(number) { const r = rekeningDatabase.find(x => x.number === number); if (!r) return; showConfirmModal({ icon: 'danger', iconText: '🗑️', title: 'Hapus Rekening', message: `Hapus rekening <strong>${r.number}</strong> a.n. ${r.name} dari database?`, details: `<div class="detail-row"><span class="detail-label">No. Rekening:</span><span class="detail-value">${r.number}</span></div><div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${r.name}</span></div><div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${r.ledgerName || '-'}</span></div>`, requirePassword: true, onConfirm: () => { rekeningDatabase = rekeningDatabase.filter(x => x.number !== number); localStorage.setItem('rekeningDatabase', JSON.stringify(rekeningDatabase)); renderRekeningTable(); updateDashboardStats(); renderHeaderPick('debet', 'debet'); renderHeaderPick('kredit', 'debet'); showToast('Rekening berhasil dihapus! 🗑️'); } }); }
-function downloadRekeningTemplate() { const template = rekeningDatabase.map(r => ({ 'No Rekening': r.number, 'Nama Pemilik Rekening': r.name, 'Nama Buku Besar': r.ledgerName || `Rekening a.n. ${r.name}` })); const ws = XLSX.utils.json_to_sheet(template); const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Rekening Data'); const filename = `Rekening_Template_${new Date().toISOString().split('T')[0]}.xlsx`; XLSX.writeFile(wb, filename); showToast(`Template Rekening berhasil didownload! (${template.length} rekening) 📥`); }
-function triggerRekeningUpload() { pendingUploadAction = 'rekening'; document.getElementById('rek-excel-upload').click(); }
-function handleRekeningUpload(event) { const file = event.target.files[0]; if (!file) { pendingUploadAction = null; return; } pendingUploadFile = file; document.getElementById('file-info-name').textContent = file.name; document.getElementById('file-info-size').textContent = formatFileSize(file.size); document.getElementById('file-info-source').textContent = 'Local Disk'; document.getElementById('file-info-box').style.display = 'block'; openPasswordModal(); event.target.value = ''; }
-function processRekeningData(data) { const errors = []; const parsed = []; data.forEach((row, idx) => { const normalized = {}; Object.keys(row).forEach(key => { const k = key.trim().toLowerCase(); if (k === 'no rekening' || k === 'nomor rekening' || k === 'nomor' || k === 'no') normalized.number = String(row[key]).trim(); else if (k === 'nama pemilik rekening' || k === 'nama pemilik' || k === 'nama') normalized.name = String(row[key]).trim(); else if (k === 'nama buku besar' || k === 'buku besar') normalized.ledgerName = String(row[key]).trim(); }); const rowNum = idx + 2; const rowErrors = []; if (!normalized.number) rowErrors.push('No. Rekening kosong'); if (!normalized.name) rowErrors.push('Nama Pemilik kosong'); if (rowErrors.length > 0) errors.push({ row: rowNum, data: normalized, errors: rowErrors }); else { const ledgerName = normalized.ledgerName || `Rekening a.n. ${normalized.name}`; parsed.push({ number: normalized.number, name: normalized.name, ledgerName }); } }); pendingRekImportData = { parsed, errors }; showRekImportPreview(parsed, errors); }
-function showRekImportPreview(parsed, errors) { const totalRows = parsed.length + errors.length; const existingCount = parsed.filter(p => rekeningDatabase.find(r => r.number === p.number)).length; const newCount = parsed.length - existingCount; document.getElementById('rek-import-summary').innerHTML = `<div class="stat-row"><span>Total baris di Excel:</span><span><strong>${totalRows}</strong></span></div><div class="stat-row"><span>✅ Data valid:</span><span class="stat-ok"><strong>${parsed.length}</strong></span></div><div class="stat-row"><span>➕ Rekening baru:</span><span class="stat-ok"><strong>${newCount}</strong></span></div><div class="stat-row"><span>⚠️ Nomor sudah ada:</span><span class="stat-skip"><strong>${existingCount}</strong></span></div><div class="stat-row"><span>❌ Baris error:</span><span class="stat-err"><strong>${errors.length}</strong></span></div>`; let previewHtml = '<table class="preview-table"><thead><tr><th>Row</th><th>No. Rekening</th><th>Nama Pemilik</th><th>Nama Buku Besar</th><th>Status</th></tr></thead><tbody>'; parsed.forEach(p => { const exists = rekeningDatabase.find(r => r.number === p.number); previewHtml += `<tr><td>-</td><td>${p.number}</td><td>${p.name}</td><td>${p.ledgerName}</td><td class="stat-${exists ? 'skip' : 'ok'}">${exists ? '⚠️ Sudah ada' : '✅ Baru'}</td></tr>`; }); errors.forEach(e => { previewHtml += `<tr class="error-row"><td>${e.row}</td><td>${e.data.number || '-'}</td><td>${e.data.name || '-'}</td><td>-</td><td class="stat-err">❌ ${e.errors.join(', ')}</td></tr>`; }); previewHtml += '</tbody></table>'; document.getElementById('rek-import-preview').innerHTML = previewHtml; document.getElementById('rek-import-modal').classList.add('show'); }
+function triggerAddRekening() {
+pendingManualAction = 'rekening';
+openManualPasswordModal();
+}
+function confirmSaveRekening() {
+const number = document.getElementById('rek-number').value.trim();
+const name = document.getElementById('rek-name').value.trim();
+const ledgerName = document.getElementById('rek-ledger').value.trim();
+if (!number || !name) return showToast('No. Rekening dan Nama Pemilik wajib diisi!', 'error');
+const autoLedger = ledgerName || `Rekening a.n. ${name}`;
+if (!editingRekNumber && rekeningDatabase.find(r => r.number === number)) return showToast('Nomor rekening sudah ada!', 'error');
+const details = `
+<div class="detail-row"><span class="detail-label">No. Rekening:</span><span class="detail-value">${number}</span></div>
+<div class="detail-row"><span class="detail-label">Nama Pemilik:</span><span class="detail-value">${name}</span></div>
+<div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${autoLedger}</span></div>
+`;
+showConfirmModal({
+icon: 'success', iconText: '💾',
+title: editingRekNumber ? 'Konfirmasi Update Rekening' : 'Konfirmasi Tambah Rekening',
+message: editingRekNumber ? 'Apakah Anda yakin ingin mengupdate data rekening ini?' : 'Apakah Anda yakin ingin menambahkan rekening baru?',
+details: details,
+requirePassword: true,
+onConfirm: () => {
+if (editingRekNumber) {
+const idx = rekeningDatabase.findIndex(r => r.number === editingRekNumber);
+rekeningDatabase[idx] = { number, name, ledgerName: autoLedger };
+} else {
+rekeningDatabase.push({ number, name, ledgerName: autoLedger });
+}
+localStorage.setItem('rekeningDatabase', JSON.stringify(rekeningDatabase));
+closeRekeningModal();
+renderRekeningTable();
+updateDashboardStats();
+renderHeaderPick('debet', 'debet');
+renderHeaderPick('kredit', 'debet');
+showToast(editingRekNumber ? 'Rekening berhasil diupdate! ✅' : 'Rekening baru berhasil ditambahkan! ✅');
+}
+});
+}
+function confirmEditRekening(number) {
+const r = rekeningDatabase.find(x => x.number === number);
+if (!r) return;
+showConfirmModal({
+icon: 'info', iconText: '✏️',
+title: 'Edit Rekening',
+message: `Edit rekening <strong>${r.number}</strong> a.n. ${r.name}?`,
+details: `
+<div class="detail-row"><span class="detail-label">No. Rekening:</span><span class="detail-value">${r.number}</span></div>
+<div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${r.name}</span></div>
+<div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${r.ledgerName || '-'}</span></div>
+`,
+requirePassword: true,
+onConfirm: () => openRekeningModal(number)
+});
+}
+function confirmDeleteRekening(number) {
+const r = rekeningDatabase.find(x => x.number === number);
+if (!r) return;
+showConfirmModal({
+icon: 'danger', iconText: '🗑️',
+title: 'Hapus Rekening',
+message: `Hapus rekening <strong>${r.number}</strong> a.n. ${r.name} dari database?`,
+details: `
+<div class="detail-row"><span class="detail-label">No. Rekening:</span><span class="detail-value">${r.number}</span></div>
+<div class="detail-row"><span class="detail-label">Nama:</span><span class="detail-value">${r.name}</span></div>
+<div class="detail-row"><span class="detail-label">Buku Besar:</span><span class="detail-value">${r.ledgerName || '-'}</span></div>
+`,
+requirePassword: true,
+onConfirm: () => {
+rekeningDatabase = rekeningDatabase.filter(x => x.number !== number);
+localStorage.setItem('rekeningDatabase', JSON.stringify(rekeningDatabase));
+renderRekeningTable();
+updateDashboardStats();
+renderHeaderPick('debet', 'debet');
+renderHeaderPick('kredit', 'debet');
+showToast('Rekening berhasil dihapus! 🗑️');
+}
+});
+}
+function downloadRekeningTemplate() {
+const template = rekeningDatabase.map(r => ({
+'No Rekening': r.number,
+'Nama Pemilik Rekening': r.name,
+'Nama Buku Besar': r.ledgerName || `Rekening a.n. ${r.name}`
+}));
+const ws = XLSX.utils.json_to_sheet(template);
+const wb = XLSX.utils.book_new();
+XLSX.utils.book_append_sheet(wb, ws, 'Rekening Data');
+const filename = `Rekening_Template_${new Date().toISOString().split('T')[0]}.xlsx`;
+XLSX.writeFile(wb, filename);
+showToast(`Template Rekening berhasil didownload! (${template.length} rekening) 📥`);
+}
+function triggerRekeningUpload() {
+pendingUploadAction = 'rekening';
+document.getElementById('rek-excel-upload').click();
+}
+function handleRekeningUpload(event) {
+const file = event.target.files[0];
+if (!file) { pendingUploadAction = null; return; }
+pendingUploadFile = file;
+document.getElementById('file-info-name').textContent = file.name;
+document.getElementById('file-info-size').textContent = formatFileSize(file.size);
+document.getElementById('file-info-source').textContent = 'Local Disk';
+document.getElementById('file-info-box').style.display = 'block';
+openPasswordModal();
+event.target.value = '';
+}
+function processRekeningData(data) {
+const errors = []; const parsed = [];
+data.forEach((row, idx) => {
+const normalized = {};
+Object.keys(row).forEach(key => {
+const k = key.trim().toLowerCase();
+if (k === 'no rekening' || k === 'nomor rekening' || k === 'nomor' || k === 'no') normalized.number = String(row[key]).trim();
+else if (k === 'nama pemilik rekening' || k === 'nama pemilik' || k === 'nama') normalized.name = String(row[key]).trim();
+else if (k === 'nama buku besar' || k === 'buku besar') normalized.ledgerName = String(row[key]).trim();
+});
+const rowNum = idx + 2; const rowErrors = [];
+if (!normalized.number) rowErrors.push('No. Rekening kosong');
+if (!normalized.name) rowErrors.push('Nama Pemilik kosong');
+if (rowErrors.length > 0) errors.push({ row: rowNum, data: normalized, errors: rowErrors });
+else {
+const ledgerName = normalized.ledgerName || `Rekening a.n. ${normalized.name}`;
+parsed.push({ number: normalized.number, name: normalized.name, ledgerName });
+}
+});
+pendingRekImportData = { parsed, errors };
+showRekImportPreview(parsed, errors);
+}
+function showRekImportPreview(parsed, errors) {
+const totalRows = parsed.length + errors.length;
+const existingCount = parsed.filter(p => rekeningDatabase.find(r => r.number === p.number)).length;
+const newCount = parsed.length - existingCount;
+document.getElementById('rek-import-summary').innerHTML = `
+<div class="stat-row"><span>Total baris di Excel:</span><span><strong>${totalRows}</strong></span></div>
+<div class="stat-row"><span>✅ Data valid:</span><span class="stat-ok"><strong>${parsed.length}</strong></span></div>
+<div class="stat-row"><span>➕ Rekening baru:</span><span class="stat-ok"><strong>${newCount}</strong></span></div>
+<div class="stat-row"><span>⚠️ Nomor sudah ada:</span><span class="stat-skip"><strong>${existingCount}</strong></span></div>
+<div class="stat-row"><span>❌ Baris error:</span><span class="stat-err"><strong>${errors.length}</strong></span></div>`;
+let previewHtml = '<table class="preview-table"><thead><tr><th>Row</th><th>No. Rekening</th><th>Nama Pemilik</th><th>Nama Buku Besar</th><th>Status</th></tr></thead><tbody>';
+parsed.forEach(p => {
+const exists = rekeningDatabase.find(r => r.number === p.number);
+previewHtml += `<tr><td>-</td><td>${p.number}</td><td>${p.name}</td><td>${p.ledgerName}</td><td class="stat-${exists ? 'skip' : 'ok'}">${exists ? '⚠️ Sudah ada' : '✅ Baru'}</td></tr>`;
+});
+errors.forEach(e => { previewHtml += `<tr class="error-row"><td>${e.row}</td><td>${e.data.number || '-'}</td><td>${e.data.name || '-'}</td><td>-</td><td class="stat-err">❌ ${e.errors.join(', ')}</td></tr>`; });
+previewHtml += '</tbody></table>';
+document.getElementById('rek-import-preview').innerHTML = previewHtml;
+document.getElementById('rek-import-modal').classList.add('show');
+}
 function selectRekImportMode(mode, el) { selectedRekImportMode = mode; document.querySelectorAll('#rek-import-modal .import-option').forEach(o => o.classList.remove('selected')); el.classList.add('selected'); }
-function confirmRekImport() { const { parsed, errors } = pendingRekImportData; let added = 0, skipped = 0; if (selectedRekImportMode === 'replace') { rekeningDatabase = parsed.map(p => ({ ...p })); added = parsed.length; } else { parsed.forEach(p => { const idx = rekeningDatabase.findIndex(r => r.number === p.number); if (idx >= 0) skipped++; else { rekeningDatabase.push({ ...p }); added++; } }); } localStorage.setItem('rekeningDatabase', JSON.stringify(rekeningDatabase)); closeRekImportModal(); renderRekeningTable(); updateDashboardStats(); renderHeaderPick('debet', 'debet'); renderHeaderPick('kredit', 'debet'); let msg = `Import selesai! ✅ ${added} rekening ditambah.`; if (skipped > 0) msg += ` ⚠️ ${skipped} di-skip.`; if (errors.length > 0) msg += ` ❌ ${errors.length} error.`; showToast(msg, errors.length > 0 ? 'warning' : 'success'); }
+function confirmRekImport() {
+const { parsed, errors } = pendingRekImportData;
+let added = 0, skipped = 0;
+if (selectedRekImportMode === 'replace') { rekeningDatabase = parsed.map(p => ({ ...p })); added = parsed.length; }
+else { parsed.forEach(p => { const idx = rekeningDatabase.findIndex(r => r.number === p.number); if (idx >= 0) skipped++; else { rekeningDatabase.push({ ...p }); added++; } }); }
+localStorage.setItem('rekeningDatabase', JSON.stringify(rekeningDatabase));
+closeRekImportModal();
+renderRekeningTable();
+updateDashboardStats();
+renderHeaderPick('debet', 'debet');
+renderHeaderPick('kredit', 'debet');
+let msg = `Import selesai! ✅ ${added} rekening ditambah.`;
+if (skipped > 0) msg += ` ⚠️ ${skipped} di-skip.`;
+if (errors.length > 0) msg += ` ❌ ${errors.length} error.`;
+showToast(msg, errors.length > 0 ? 'warning' : 'success');
+}
 function closeRekImportModal() { document.getElementById('rek-import-modal').classList.remove('show'); pendingRekImportData = []; selectedRekImportMode = 'merge'; document.querySelectorAll('#rek-import-modal .import-option').forEach(o => o.classList.remove('selected')); document.querySelector('#rek-import-modal .import-option[data-mode="merge"]').classList.add('selected'); }
-function openPasswordModal() { document.getElementById('upload-password').value = ''; document.getElementById('password-error').style.display = 'none'; document.getElementById('password-modal').classList.add('show'); setTimeout(() => document.getElementById('upload-password').focus(), 100); }
-function closePasswordModal() { document.getElementById('password-modal').classList.remove('show'); document.getElementById('file-info-box').style.display = 'none'; }
-function cancelPasswordModal() { closePasswordModal(); pendingUploadAction = null; pendingUploadFile = null; }
-function verifyPassword() { const input = document.getElementById('upload-password').value; if (input === UPLOAD_PASSWORD) { const file = pendingUploadFile; const action = pendingUploadAction; closePasswordModal(); pendingUploadAction = null; pendingUploadFile = null; if (!file) { showToast('Tidak ada file yang dipilih!', 'error'); return; } processExcelFile(file, action); } else { document.getElementById('password-error').style.display = 'block'; document.getElementById('upload-password').value = ''; document.getElementById('upload-password').focus(); } }
-function processExcelFile(file, action) { const reader = new FileReader(); reader.onload = (e) => { try { const data = new Uint8Array(e.target.result); const workbook = XLSX.read(data, { type: 'array' }); const firstSheet = workbook.Sheets[workbook.SheetNames[0]]; const jsonData = XLSX.utils.sheet_to_json(firstSheet, { defval: '' }); if (jsonData.length === 0) { showToast('File Excel kosong!', 'error'); return; } if (action === 'coa') { processCoaData(jsonData); } else if (action === 'rekening') { processRekeningData(jsonData); } } catch (err) { console.error('Error:', err); showToast('Gagal membaca file Excel! Pastikan format benar.', 'error'); } }; reader.onerror = () => showToast('Gagal membaca file!', 'error'); reader.readAsArrayBuffer(file); }
-function processCoaData(data) { const validTypes = ['Aset', 'Kewajiban', 'Ekuitas', 'Modal', 'Pendapatan', 'Beban', 'Administratif']; const validNormals = ['Debet', 'Kredit']; const errors = []; const parsed = []; data.forEach((row, idx) => { const normalized = {}; Object.keys(row).forEach(key => { const k = key.trim().toLowerCase(); if (k === 'kode') normalized.code = String(row[key]).trim(); else if (k === 'nama akun' || k === 'nama') normalized.name = String(row[key]).trim(); else if (k === 'nama buku besar' || k === 'buku besar') normalized.ledgerName = String(row[key]).trim(); else if (k === 'tipe' || k === 'type') normalized.type = String(row[key]).trim(); else if (k === 'normal' || k === 'saldo normal') normalized.normal = String(row[key]).trim(); }); const rowNum = idx + 2; const rowErrors = []; if (!normalized.code) rowErrors.push('Kode kosong'); if (!normalized.name) rowErrors.push('Nama kosong'); if (!normalized.type) rowErrors.push('Tipe kosong'); else if (!validTypes.includes(normalized.type)) rowErrors.push(`Tipe '${normalized.type}' tidak valid`); if (!normalized.normal) rowErrors.push('Normal kosong'); else if (!validNormals.includes(normalized.normal)) rowErrors.push(`Normal '${normalized.normal}' tidak valid`); if (rowErrors.length > 0) errors.push({ row: rowNum, data: normalized, errors: rowErrors }); else parsed.push({ code: normalized.code, name: normalized.name, ledgerName: normalized.ledgerName || normalized.name, type: normalized.type, normal: normalized.normal }); }); pendingImportData = { parsed, errors }; showImportPreview(parsed, errors); }
-function showImportPreview(parsed, errors) { const totalRows = parsed.length + errors.length; const existingCount = parsed.filter(p => coaDatabase.find(c => c.code === p.code)).length; const newCount = parsed.length - existingCount; document.getElementById('import-summary').innerHTML = `<div class="stat-row"><span>Total baris di Excel:</span><span><strong>${totalRows}</strong></span></div><div class="stat-row"><span>✅ Data valid:</span><span class="stat-ok"><strong>${parsed.length}</strong></span></div><div class="stat-row"><span>➕ Akun baru:</span><span class="stat-ok"><strong>${newCount}</strong></span></div><div class="stat-row"><span>⚠️ Kode sudah ada:</span><span class="stat-skip"><strong>${existingCount}</strong></span></div><div class="stat-row"><span>❌ Baris error:</span><span class="stat-err"><strong>${errors.length}</strong></span></div>`; let previewHtml = '<table class="preview-table"><thead><tr><th>Row</th><th>Kode</th><th>Nama</th><th>Buku Besar</th><th>Tipe</th><th>Status</th></tr></thead><tbody>'; parsed.forEach(p => { const exists = coaDatabase.find(c => c.code === p.code); previewHtml += `<tr><td>-</td><td>${p.code}</td><td>${p.name}</td><td>${p.ledgerName || '-'}</td><td>${p.type}</td><td class="stat-${exists ? 'skip' : 'ok'}">${exists ? '⚠️ Sudah ada' : '✅ Baru'}</td></tr>`; }); errors.forEach(e => { previewHtml += `<tr class="error-row"><td>${e.row}</td><td>${e.data.code || '-'}</td><td>${e.data.name || '-'}</td><td>-</td><td>${e.data.type || '-'}</td><td class="stat-err">❌ ${e.errors.join(', ')}</td></tr>`; }); previewHtml += '</tbody></table>'; document.getElementById('import-preview').innerHTML = previewHtml; document.getElementById('import-modal').classList.add('show'); }
+// ===== UPLOAD EXCEL =====
+function openPasswordModal() {
+document.getElementById('upload-password').value = '';
+document.getElementById('password-error').style.display = 'none';
+document.getElementById('password-modal').classList.add('show');
+setTimeout(() => document.getElementById('upload-password').focus(), 100);
+}
+function closePasswordModal() {
+document.getElementById('password-modal').classList.remove('show');
+document.getElementById('file-info-box').style.display = 'none';
+}
+function cancelPasswordModal() {
+closePasswordModal();
+pendingUploadAction = null;
+pendingUploadFile = null;
+}
+function verifyPassword() {
+const input = document.getElementById('upload-password').value;
+if (input === UPLOAD_PASSWORD) {
+const file = pendingUploadFile;
+const action = pendingUploadAction;
+closePasswordModal();
+pendingUploadAction = null;
+pendingUploadFile = null;
+if (!file) {
+showToast('Tidak ada file yang dipilih!', 'error');
+return;
+}
+processExcelFile(file, action);
+} else {
+document.getElementById('password-error').style.display = 'block';
+document.getElementById('upload-password').value = '';
+document.getElementById('upload-password').focus();
+}
+}
+function processExcelFile(file, action) {
+const reader = new FileReader();
+reader.onload = (e) => {
+try {
+const data = new Uint8Array(e.target.result);
+const workbook = XLSX.read(data, { type: 'array' });
+const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+const jsonData = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
+if (jsonData.length === 0) {
+showToast('File Excel kosong!', 'error');
+return;
+}
+if (action === 'coa') {
+processCoaData(jsonData);
+} else if (action === 'rekening') {
+processRekeningData(jsonData);
+}
+} catch (err) {
+console.error('Error:', err);
+showToast('Gagal membaca file Excel! Pastikan format benar.', 'error');
+}
+};
+reader.onerror = () => showToast('Gagal membaca file!', 'error');
+reader.readAsArrayBuffer(file);
+}
+function processCoaData(data) {
+const validTypes = ['Aset', 'Kewajiban', 'Ekuitas', 'Modal', 'Pendapatan', 'Beban', 'Administratif'];
+const validNormals = ['Debet', 'Kredit'];
+const errors = []; const parsed = [];
+data.forEach((row, idx) => {
+const normalized = {};
+Object.keys(row).forEach(key => {
+const k = key.trim().toLowerCase();
+if (k === 'kode') normalized.code = String(row[key]).trim();
+else if (k === 'nama akun' || k === 'nama') normalized.name = String(row[key]).trim();
+else if (k === 'nama buku besar' || k === 'buku besar') normalized.ledgerName = String(row[key]).trim();
+else if (k === 'tipe' || k === 'type') normalized.type = String(row[key]).trim();
+else if (k === 'normal' || k === 'saldo normal') normalized.normal = String(row[key]).trim();
+});
+const rowNum = idx + 2; const rowErrors = [];
+if (!normalized.code) rowErrors.push('Kode kosong');
+if (!normalized.name) rowErrors.push('Nama kosong');
+if (!normalized.type) rowErrors.push('Tipe kosong');
+else if (!validTypes.includes(normalized.type)) rowErrors.push(`Tipe '${normalized.type}' tidak valid`);
+if (!normalized.normal) rowErrors.push('Normal kosong');
+else if (!validNormals.includes(normalized.normal)) rowErrors.push(`Normal '${normalized.normal}' tidak valid`);
+if (rowErrors.length > 0) errors.push({ row: rowNum, data: normalized, errors: rowErrors });
+else parsed.push({ code: normalized.code, name: normalized.name, ledgerName: normalized.ledgerName || normalized.name, type: normalized.type, normal: normalized.normal });
+});
+pendingImportData = { parsed, errors };
+showImportPreview(parsed, errors);
+}
+function showImportPreview(parsed, errors) {
+const totalRows = parsed.length + errors.length;
+const existingCount = parsed.filter(p => coaDatabase.find(c => c.code === p.code)).length;
+const newCount = parsed.length - existingCount;
+document.getElementById('import-summary').innerHTML = `
+<div class="stat-row"><span>Total baris di Excel:</span><span><strong>${totalRows}</strong></span></div>
+<div class="stat-row"><span>✅ Data valid:</span><span class="stat-ok"><strong>${parsed.length}</strong></span></div>
+<div class="stat-row"><span>➕ Akun baru:</span><span class="stat-ok"><strong>${newCount}</strong></span></div>
+<div class="stat-row"><span>⚠️ Kode sudah ada:</span><span class="stat-skip"><strong>${existingCount}</strong></span></div>
+<div class="stat-row"><span>❌ Baris error:</span><span class="stat-err"><strong>${errors.length}</strong></span></div>`;
+let previewHtml = '<table class="preview-table"><thead><tr><th>Row</th><th>Kode</th><th>Nama</th><th>Buku Besar</th><th>Tipe</th><th>Status</th></tr></thead><tbody>';
+parsed.forEach(p => {
+const exists = coaDatabase.find(c => c.code === p.code);
+previewHtml += `<tr><td>-</td><td>${p.code}</td><td>${p.name}</td><td>${p.ledgerName || '-'}</td><td>${p.type}</td><td class="stat-${exists ? 'skip' : 'ok'}">${exists ? '⚠️ Sudah ada' : '✅ Baru'}</td></tr>`;
+});
+errors.forEach(e => { previewHtml += `<tr class="error-row"><td>${e.row}</td><td>${e.data.code || '-'}</td><td>${e.data.name || '-'}</td><td>-</td><td>${e.data.type || '-'}</td><td class="stat-err">❌ ${e.errors.join(', ')}</td></tr>`; });
+previewHtml += '</tbody></table>';
+document.getElementById('import-preview').innerHTML = previewHtml;
+document.getElementById('import-modal').classList.add('show');
+}
 function selectImportMode(mode, el) { selectedImportMode = mode; document.querySelectorAll('#import-modal .import-option').forEach(o => o.classList.remove('selected')); el.classList.add('selected'); }
-function confirmImport() { const { parsed, errors } = pendingImportData; let added = 0, skipped = 0; if (selectedImportMode === 'replace') { coaDatabase = parsed.map(p => ({ ...p })); added = parsed.length; } else { parsed.forEach(p => { const idx = coaDatabase.findIndex(c => c.code === p.code); if (idx >= 0) skipped++; else { coaDatabase.push({ ...p }); added++; } }); } localStorage.setItem('coaDatabase', JSON.stringify(coaDatabase)); closeImportModal(); renderCoaTable(); updateDashboardStats(); renderHeaderPick('debet', 'debet'); renderHeaderPick('kredit', 'debet'); let msg = `Import selesai! ✅ ${added} akun ditambah.`; if (skipped > 0) msg += ` ⚠️ ${skipped} di-skip.`; if (errors.length > 0) msg += ` ❌ ${errors.length} error.`; showToast(msg, errors.length > 0 ? 'warning' : 'success'); }
+function confirmImport() {
+const { parsed, errors } = pendingImportData;
+let added = 0, skipped = 0;
+if (selectedImportMode === 'replace') { coaDatabase = parsed.map(p => ({ ...p })); added = parsed.length; }
+else { parsed.forEach(p => { const idx = coaDatabase.findIndex(c => c.code === p.code); if (idx >= 0) skipped++; else { coaDatabase.push({ ...p }); added++; } }); }
+localStorage.setItem('coaDatabase', JSON.stringify(coaDatabase));
+closeImportModal();
+renderCoaTable();
+updateDashboardStats();
+renderHeaderPick('debet', 'debet');
+renderHeaderPick('kredit', 'debet');
+let msg = `Import selesai! ✅ ${added} akun ditambah.`;
+if (skipped > 0) msg += ` ⚠️ ${skipped} di-skip.`;
+if (errors.length > 0) msg += ` ❌ ${errors.length} error.`;
+showToast(msg, errors.length > 0 ? 'warning' : 'success');
+}
 function closeImportModal() { document.getElementById('import-modal').classList.remove('show'); pendingImportData = []; selectedImportMode = 'merge'; document.querySelectorAll('#import-modal .import-option').forEach(o => o.classList.remove('selected')); document.querySelector('#import-modal .import-option[data-mode="merge"]').classList.add('selected'); }
-function openManualPasswordModal() { document.getElementById('manual-password').value = ''; document.getElementById('manual-password-error').style.display = 'none'; document.getElementById('password-manual-modal').classList.add('show'); setTimeout(() => document.getElementById('manual-password').focus(), 100); }
-function closeManualPasswordModal() { document.getElementById('password-manual-modal').classList.remove('show'); pendingManualAction = null; }
-function verifyManualPassword() { const input = document.getElementById('manual-password').value; if (input === UPLOAD_PASSWORD) { const action = pendingManualAction; closeManualPasswordModal(); if (action === 'coa') openCoaModal(); else if (action === 'rekening') openRekeningModal(); } else { document.getElementById('manual-password-error').style.display = 'block'; document.getElementById('manual-password').value = ''; document.getElementById('manual-password').focus(); } }
-function showConfirmModal({ icon, iconText, title, message, details, requirePassword, onConfirm }) { document.getElementById('confirm-icon').className = `confirm-icon ${icon}`; document.getElementById('confirm-icon').textContent = iconText; document.getElementById('confirm-title').textContent = title; document.getElementById('confirm-message').innerHTML = message; const detailsEl = document.getElementById('confirm-details'); if (details) { detailsEl.innerHTML = details; detailsEl.style.display = 'block'; } else { detailsEl.style.display = 'none'; } const passwordBox = document.getElementById('confirm-password-box'); if (requirePassword) { passwordBox.style.display = 'block'; document.getElementById('confirm-password').value = ''; document.getElementById('confirm-password-error').classList.remove('show'); } else { passwordBox.style.display = 'none'; } pendingConfirmAction = onConfirm; document.getElementById('confirm-modal').classList.add('show'); if (requirePassword) { setTimeout(() => document.getElementById('confirm-password').focus(), 100); } }
-function closeConfirmModal() { document.getElementById('confirm-modal').classList.remove('show'); pendingConfirmAction = null; }
-function executeConfirmAction() { const passwordBox = document.getElementById('confirm-password-box'); const requirePassword = passwordBox.style.display !== 'none'; if (requirePassword) { const input = document.getElementById('confirm-password').value; if (input !== UPLOAD_PASSWORD) { document.getElementById('confirm-password-error').classList.add('show'); document.getElementById('confirm-password').value = ''; document.getElementById('confirm-password').classList.add('invalid'); document.getElementById('confirm-password').focus(); setTimeout(() => document.getElementById('confirm-password').classList.remove('invalid'), 1500); return; } } if (pendingConfirmAction) { pendingConfirmAction(); closeConfirmModal(); } }
-function formatFileSize(bytes) { if (bytes < 1024) return bytes + ' B'; if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(2) + ' KB'; return (bytes / (1024 * 1024)).toFixed(2) + ' MB'; }
-function updateDashboardStats() { document.getElementById('stat-coa').textContent = coaDatabase.length; document.getElementById('stat-rekening').textContent = rekeningDatabase.length; }
-function showToast(msg, type = 'success') { const toast = document.getElementById('toast'); toast.textContent = msg; toast.className = 'toast show' + (type === 'error' ? ' error' : type === 'warning' ? ' warning' : ''); setTimeout(() => toast.classList.remove('show'), 4000); }
+// ===== PASSWORD MODAL (TAMBAH MANUAL) =====
+function openManualPasswordModal() {
+document.getElementById('manual-password').value = '';
+document.getElementById('manual-password-error').style.display = 'none';
+document.getElementById('password-manual-modal').classList.add('show');
+setTimeout(() => document.getElementById('manual-password').focus(), 100);
+}
+function closeManualPasswordModal() {
+document.getElementById('password-manual-modal').classList.remove('show');
+pendingManualAction = null;
+}
+function verifyManualPassword() {
+const input = document.getElementById('manual-password').value;
+if (input === UPLOAD_PASSWORD) {
+const action = pendingManualAction;
+closeManualPasswordModal();
+if (action === 'coa') openCoaModal();
+else if (action === 'rekening') openRekeningModal();
+} else {
+document.getElementById('manual-password-error').style.display = 'block';
+document.getElementById('manual-password').value = '';
+document.getElementById('manual-password').focus();
+}
+}
+// ===== CONFIRM MODAL =====
+function showConfirmModal({ icon, iconText, title, message, details, requirePassword, onConfirm }) {
+document.getElementById('confirm-icon').className = `confirm-icon ${icon}`;
+document.getElementById('confirm-icon').textContent = iconText;
+document.getElementById('confirm-title').textContent = title;
+document.getElementById('confirm-message').innerHTML = message;
+const detailsEl = document.getElementById('confirm-details');
+if (details) {
+detailsEl.innerHTML = details;
+detailsEl.style.display = 'block';
+} else {
+detailsEl.style.display = 'none';
+}
+const passwordBox = document.getElementById('confirm-password-box');
+if (requirePassword) {
+passwordBox.style.display = 'block';
+document.getElementById('confirm-password').value = '';
+document.getElementById('confirm-password-error').classList.remove('show');
+} else {
+passwordBox.style.display = 'none';
+}
+pendingConfirmAction = onConfirm;
+document.getElementById('confirm-modal').classList.add('show');
+if (requirePassword) {
+setTimeout(() => document.getElementById('confirm-password').focus(), 100);
+}
+}
+function closeConfirmModal() {
+document.getElementById('confirm-modal').classList.remove('show');
+pendingConfirmAction = null;
+}
+function executeConfirmAction() {
+const passwordBox = document.getElementById('confirm-password-box');
+const requirePassword = passwordBox.style.display !== 'none';
+if (requirePassword) {
+const input = document.getElementById('confirm-password').value;
+if (input !== UPLOAD_PASSWORD) {
+document.getElementById('confirm-password-error').classList.add('show');
+document.getElementById('confirm-password').value = '';
+document.getElementById('confirm-password').classList.add('invalid');
+document.getElementById('confirm-password').focus();
+setTimeout(() => document.getElementById('confirm-password').classList.remove('invalid'), 1500);
+return;
+}
+}
+if (pendingConfirmAction) {
+pendingConfirmAction();
+closeConfirmModal();
+}
+}
+function formatFileSize(bytes) {
+if (bytes < 1024) return bytes + ' B';
+if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(2) + ' KB';
+return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+}
+function updateDashboardStats() {
+document.getElementById('stat-coa').textContent = coaDatabase.length;
+document.getElementById('stat-rekening').textContent = rekeningDatabase.length;
+}
+function showToast(msg, type = 'success') {
+const toast = document.getElementById('toast');
+toast.textContent = msg;
+toast.className = 'toast show' + (type === 'error' ? ' error' : type === 'warning' ? ' warning' : '');
+setTimeout(() => toast.classList.remove('show'), 4000);
+}
 init();
 </script>
 </body>
