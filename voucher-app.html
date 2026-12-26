@@ -162,18 +162,38 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
 .column-mode-select { padding: 6px 9px; background: rgba(30,58,95,0.5); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--gold-light); font-size: 0.73rem; font-weight: 600; cursor: pointer; transition: var(--transition); width: 138px; }
 .column-mode-select:focus { outline: none; border-color: var(--gold); }
 .column-mode-select option { background: var(--navy-2); color: var(--text-primary); }
+.column-account-select { width: 138px; padding: 6px 9px; background: rgba(30,58,95,0.5); border: 1px solid var(--glass-border-soft); border-radius: 8px; color: var(--text-primary); font-size: 0.73rem; font-weight: 600; cursor: pointer; transition: var(--transition); }
+.column-account-select:focus { outline: none; border-color: var(--gold); }
+.column-account-select option { background: var(--navy-2); color: var(--text-primary); }
+.rek-input-wrapper { width: 138px; display: flex; flex-direction: row; align-items: center; gap: 4px; }
+.rek-input { flex: 1; min-width: 0; padding: 6px 8px; background: rgba(96,165,250,0.15); border: 1px solid rgba(96,165,250,0.4); border-radius: 8px; color: var(--text-primary); font-size: 0.73rem; font-weight: 600; font-family: 'Inter', monospace; letter-spacing: 1px; transition: var(--transition); }
+.rek-input:focus { outline: none; border-color: var(--rek-blue); background: rgba(96,165,250,0.2); }
+.rek-input.invalid { border-color: var(--danger); background: rgba(248,113,113,0.1); }
+.rek-input.valid { border-color: var(--success); background: rgba(74,222,128,0.1); }
+.rek-counter { font-size: 0.6rem; color: var(--text-secondary); font-weight: 600; white-space: nowrap; flex-shrink: 0; }
+.rek-counter.invalid { color: var(--danger); }
+.rek-counter.valid { color: var(--success); }
+.single-row { display: flex; flex-direction: row; gap: 8px; align-items: flex-start; }
+.single-row .field-group-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.single-row .field-group-ledger { flex: 0 0 auto; display: flex; flex-direction: column; gap: 4px; }
+.single-row .field-box { padding: 8px 11px; background: rgba(244,212,124,0.08); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--gold-light); font-size: 0.83rem; font-weight: 600; font-style: italic; min-height: 36px; display: flex; align-items: center; word-break: break-word; }
+.single-row .field-group-main .field-box { width: 100%; }
+.single-row .field-group-ledger .field-box { white-space: nowrap; width: max-content; min-width: 100px; }
+.single-row .field-box.empty { background: rgba(30,58,95,0.35); border-color: var(--glass-border-soft); color: var(--text-secondary); font-style: normal; }
+.single-row .field-label { font-size: 0.62rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+.single-row .field-label-dummy { font-size: 0.62rem; visibility: hidden; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; height: 12px; }
 
-/* ✅ SEARCHABLE DROPDOWN SLIP UMUM */
+/* ✅ SEARCHABLE DROPDOWN SLIP UMUM - BARIS MANDIRI */
 .searchable-select-wrapper { position: relative; flex: 1; min-width: 0; }
 .searchable-input { width: 100%; padding: 8px 10px; background: rgba(30,58,95,0.5); border: 1px solid var(--glass-border-soft); border-radius: 8px; color: var(--text-primary); font-size: 0.82rem; transition: var(--transition); }
 .searchable-input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(244,212,124,0.15); }
 .searchable-input::placeholder { color: var(--text-secondary); font-style: italic; }
-.searchable-dropdown { position: absolute; top: 100%; left: 0; right: 0; max-height: 200px; overflow-y: auto; background: rgba(30,58,95,0.95); border: 1px solid var(--gold); border-radius: 8px; margin-top: 4px; z-index: 100; box-shadow: 0 8px 24px rgba(0,0,0,0.4); display: none; }
+.searchable-dropdown { position: absolute; top: 100%; left: 0; right: 0; max-height: 200px; overflow-y: auto; background: rgba(30,58,95,0.98); border: 1px solid var(--gold); border-radius: 8px; margin-top: 4px; z-index: 100; box-shadow: 0 8px 24px rgba(0,0,0,0.5); display: none; }
 .searchable-dropdown.show { display: block; }
 .searchable-option { padding: 8px 12px; cursor: pointer; font-size: 0.82rem; color: var(--text-primary); transition: var(--transition); border-bottom: 1px solid rgba(180,210,240,0.1); }
 .searchable-option:last-child { border-bottom: none; }
-.searchable-option:hover { background: rgba(244,212,124,0.2); color: var(--gold-light); }
-.searchable-option .option-code { font-weight: 600; color: var(--gold-light); margin-right: 8px; }
+.searchable-option:hover { background: rgba(244,212,124,0.25); color: var(--gold-light); }
+.searchable-option .option-code { font-weight: 700; color: var(--gold-light); margin-right: 8px; }
 .searchable-option .option-name { color: var(--text-secondary); }
 .searchable-option:hover .option-name { color: var(--text-primary); }
 .searchable-no-result { padding: 12px; text-align: center; color: var(--text-secondary); font-style: italic; font-size: 0.82rem; }
@@ -431,7 +451,7 @@ body * { visibility: hidden; }
 <div class="greeting-image-card" id="greetingImageCard"></div>
 </div>
 </div>
-<!-- SLIP DEBET -->
+<!-- SLIP DEBET (TIDAK DIUBAH - VERSI ASLI) -->
 <div class="view" id="view-slip-debet">
 <div class="page-header">
 <div><h1 class="page-title">Slip Debet</h1><p class="page-subtitle">Voucher transaksi sederhana (1 Debet ↔ 1 Kredit)</p></div>
@@ -507,7 +527,7 @@ body * { visibility: hidden; }
 </div>
 </div>
 </div>
-<!-- SLIP UMUM -->
+<!-- SLIP UMUM (DIPERBAIKI) -->
 <div class="view" id="view-slip-umum">
 <div class="page-header">
 <div><h1 class="page-title">Slip Umum</h1><p class="page-subtitle">Voucher untuk transaksi kompleks (multi akun)</p></div>
@@ -553,7 +573,7 @@ body * { visibility: hidden; }
 <span class="column-title"><span class="dot"></span> Akun Debet</span>
 </div>
 <div class="column-mode-row">
-<select class="column-mode-select" id="mode-debet-umum" onchange="applyColumnModeUmum('debet','umum')">
+<select class="column-mode-select" id="mode-debet-umum" onchange="onModeChangeUmum('debet','umum')">
 <option value="coa">📒 Akun COA</option>
 <option value="rekening">🏦 No. Rekening</option>
 </select>
@@ -567,7 +587,7 @@ body * { visibility: hidden; }
 <span class="column-title"><span class="dot"></span> Akun Kredit</span>
 </div>
 <div class="column-mode-row">
-<select class="column-mode-select" id="mode-kredit-umum" onchange="applyColumnModeUmum('kredit','umum')">
+<select class="column-mode-select" id="mode-kredit-umum" onchange="onModeChangeUmum('kredit','umum')">
 <option value="coa">📒 Akun COA</option>
 <option value="rekening">🏦 No. Rekening</option>
 </select>
@@ -919,21 +939,33 @@ const ledgerField = document.getElementById(`${column}-ledger-${type}`);
 if (nameField) { nameField.textContent = '-'; nameField.classList.add('empty'); }
 if (ledgerField) { ledgerField.textContent = '-'; ledgerField.classList.add('empty'); }
 }
-function applyColumnModeUmum(column, type) {
+// ✅ FUNGSI BARU: Mengubah mode tanpa menghapus baris yang ada
+function onModeChangeUmum(column, type) {
 const modeSelect = document.getElementById(`mode-${column}-${type}`);
 if (!modeSelect) return;
 const mode = modeSelect.value;
+// Update placeholder semua search input di kolom ini
 const container = document.getElementById(`${column}-accounts-${type}`);
 if (container) {
 container.querySelectorAll('.searchable-input').forEach(input => {
-input.placeholder = `🔍 Ketik untuk cari ${mode === 'coa' ? 'akun' : 'rekening'}...`;
-});
+input.placeholder = `🔍 Ketik untuk cari ${mode === 'coa' ? 'akun COA' : 'No. Rekening'}...`;
+// Kosongkan value dan data-value karena mode berubah
+input.value = '';
+input.dataset.value = '';
+// Kosongkan nama field di baris yang sama
+const row = input.closest('.account-row');
+if (row) {
+const nameField = row.querySelector('.row-field[data-role="name"]');
+if (nameField) {
+nameField.textContent = '-';
+nameField.classList.add('empty');
 }
-if (container && container.children.length === 0) {
-addAccountRow(`${column}-accounts-${type}`, type, true);
+}
+});
 }
 updateTotals(type);
 }
+// ✅ FUNGSI BARU: Filter akun untuk baris tertentu
 function filterRowAccounts(rowId, column, type) {
 const searchInput = document.getElementById(`search-${rowId}`);
 const dropdown = document.getElementById(`dropdown-${rowId}`);
@@ -980,6 +1012,7 @@ nameField.textContent = name;
 nameField.classList.remove('empty');
 }
 hideRowDropdown(rowId);
+// Focus ke input nominal di baris yang sama
 const row = searchInput ? searchInput.closest('.account-row') : null;
 if (row) {
 const amountInput = row.querySelector('.row-amount');
@@ -990,6 +1023,7 @@ function hideRowDropdown(rowId) {
 const dropdown = document.getElementById(`dropdown-${rowId}`);
 if (dropdown) dropdown.classList.remove('show');
 }
+// Tutup dropdown saat klik di luar
 document.addEventListener('click', (e) => {
 if (!e.target.closest('.searchable-select-wrapper')) {
 document.querySelectorAll('.searchable-dropdown').forEach(d => d.classList.remove('show'));
@@ -1166,19 +1200,20 @@ const saved = localStorage.getItem('ytVideoId');
 if (saved) document.getElementById('ytFrame').src = 'https://www.youtube.com/embed/' + saved;
 }
 // ===== ACCOUNT ROWS =====
+let rowCounter = 0;
 function addAccountRow(containerId, type, showDesc = true, savedValue = null, savedName = null, savedAmount = null) {
 const container = document.getElementById(containerId);
 const row = document.createElement('div');
 row.className = 'account-row';
 const modeSelect = document.getElementById(containerId.replace('accounts-', 'mode-'));
 const mode = modeSelect ? modeSelect.value : 'coa';
-const uniqueId = 'row-' + Date.now() + '-' + Math.random().toString(36).substr(2, 5);
+const uniqueId = 'row-' + (++rowCounter) + '-' + Date.now();
 const column = containerId.split('-')[0];
 
 row.innerHTML = `
 <div class="row-top">
 <div class="searchable-select-wrapper">
-<input type="text" class="searchable-input" id="search-${uniqueId}" placeholder="🔍 Ketik untuk cari ${mode === 'coa' ? 'akun' : 'rekening'}..." data-row-id="${uniqueId}" data-column="${column}" data-type="${type}">
+<input type="text" class="searchable-input" id="search-${uniqueId}" placeholder="🔍 Ketik untuk cari ${mode === 'coa' ? 'akun COA' : 'No. Rekening'}..." data-row-id="${uniqueId}" data-column="${column}" data-type="${type}" ${savedValue ? `value="${savedName ? savedValue + ' - ' + savedName : savedValue}"` : ''}>
 <div class="searchable-dropdown" id="dropdown-${uniqueId}"></div>
 </div>
 </div>
@@ -1200,9 +1235,10 @@ const nameField = row.querySelector(`#name-${uniqueId}`);
 
 if (savedValue) {
 searchInput.dataset.value = savedValue;
-searchInput.value = savedName ? `${savedValue} - ${savedName}` : savedValue;
+if (savedName) {
 nameField.textContent = savedName;
 nameField.classList.remove('empty');
+}
 }
 
 searchInput.addEventListener('input', (e) => filterRowAccounts(uniqueId, column, type));
