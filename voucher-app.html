@@ -300,10 +300,6 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
 .layout-editor-panel { background: rgba(30,58,95,0.35); border: 1px solid var(--glass-border-soft); border-radius: 11px; padding: 13px; overflow-y: auto; max-height: 75vh; }
 .layout-editor-panel.preview-panel { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
 .layout-editor-panel h4 { font-size: 0.88rem; margin-bottom: 11px; color: var(--gold-light); }
-.layout-tabs { display: flex; gap: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--glass-border-soft); padding-bottom: 10px; }
-.layout-tab { flex: 1; padding: 8px 12px; background: rgba(30,58,95,0.35); border: 1px solid var(--glass-border-soft); border-radius: 8px; color: var(--text-secondary); font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: var(--transition); text-align: center; }
-.layout-tab:hover { background: rgba(244,212,124,0.1); color: var(--gold-light); }
-.layout-tab.active { background: linear-gradient(135deg, rgba(244,212,124,0.25), rgba(244,212,124,0.1)); border-color: var(--gold); color: var(--gold-light); }
 .layout-editor-row { display: grid; grid-template-columns: 1fr 66px 66px; gap: 8px; align-items: center; padding: 7px 9px; background: rgba(30,58,95,0.4); border: 1px solid var(--glass-border-soft); border-radius: 8px; margin-bottom: 5px; }
 .layout-editor-row .element-name { font-size: 0.78rem; font-weight: 500; color: var(--text-primary); }
 .layout-editor-row .pos-input { display: flex; flex-direction: column; gap: 2px; }
@@ -312,8 +308,8 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
 .layout-editor-row .pos-input input:focus { outline: none; border-color: var(--gold); }
 .a4-preview-wrapper { background: rgba(10,25,45,0.6); padding: 12px; border-radius: 8px; overflow: auto; flex: 1; display: flex; justify-content: center; align-items: flex-start; }
 .a4-paper { width: 21cm; height: 29.7cm; background: white; position: relative; box-shadow: 0 4px 24px rgba(0,0,0,0.5); flex-shrink: 0; transform-origin: top center; transform: scale(0.55); margin-bottom: -13cm; }
-.a4-margin-guide { position: absolute; top: 0; left: 0; right: 0; bottom: 0; border: 1px dashed #d4af37; pointer-events: none; }
-.a4-margin-label { position: absolute; top: 2px; left: 2px; font-size: 8px; color: #b8962e; background: white; padding: 1px 4px; }
+.a4-margin-guide { position: absolute; top: 2.5cm; left: 2cm; right: 2cm; bottom: 2cm; border: 1px dashed #d4af37; pointer-events: none; }
+.a4-margin-label { position: absolute; top: 2.5cm; left: 2cm; font-size: 8px; color: #b8962e; background: white; padding: 1px 4px; }
 .a4-grid { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; background-image: linear-gradient(to right, rgba(0,0,0,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.06) 1px, transparent 1px); background-size: 1cm 1cm; }
 .print-element-preview { position: absolute; color: black; font-family: 'Inter', Arial, sans-serif; }
 .print-value-preview { font-size: 12px; color: black; font-weight: 600; background: transparent; border: none; word-wrap: break-word; overflow: hidden; line-height: 1.4; }
@@ -346,13 +342,13 @@ body.sidebar-collapsed .admin-menu { display: none !important; }
 .file-info-row { display: flex; justify-content: space-between; padding: 4px 0; font-size: 0.82rem; }
 .file-info-row .label { color: var(--text-secondary); }
 .file-info-row .value { color: var(--gold-light); font-weight: 600; word-break: break-all; }
-/* ✅ PERUBAHAN: Print dengan margin 0 cm */
+/* ✅ PRINT MULTI-PAGE */
 @media print {
 @page { size: A4; margin: 0; }
 body * { visibility: hidden; }
 #print-container, #print-container * { visibility: visible; }
-#print-container { position: absolute; left: 0; top: 0; width: 21cm; height: 29.7cm; background: white; }
-.print-page { position: relative; width: 21cm; height: 29.7cm; page-break-after: always; overflow: hidden; }
+#print-container { position: absolute; left: 0; top: 0; width: 21cm; background: white; }
+.print-page { position: relative; width: 21cm; height: 29.7cm; page-break-after: always; overflow: hidden; background: white; }
 .print-page:last-child { page-break-after: auto; }
 .sidebar, .hamburger, .action-buttons, .bg-blob, .modal-overlay, .toast, .nav-menu, .page-header, .top-date-bar, .voucher-info-grid, .journal-section-title, .journal-grid, .balance-indicator { display: none !important; }
 .main-content { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
@@ -653,26 +649,21 @@ body * { visibility: hidden; }
 <h3 style="margin: 0;">⚙️ Edit Layout Cetak</h3>
 <button class="btn btn-secondary" onclick="closeLayoutEditor()" style="padding: 8px 16px;">✕ Tutup</button>
 </div>
-<!-- ✅ PERUBAHAN: Teks info margin 0 cm -->
-<p style="color: var(--text-secondary); font-size: 0.8rem; margin-bottom: 10px;">📐 Kertas A4: 21cm × 29.7cm | Margin: Top 0cm | Left 0cm | Right 0cm | Bottom 0cm | Area efektif: 21cm × 29.7cm (full page)</p>
-<div class="layout-tabs">
-<button class="layout-tab active" id="tab-debet" onclick="switchLayoutTab('debet')">📄 Layout Slip Debet</button>
-<button class="layout-tab" id="tab-umum" onclick="switchLayoutTab('umum')">📑 Layout Slip Umum</button>
-</div>
+<p style="color: var(--text-secondary); font-size: 0.8rem; margin-bottom: 15px;">📐 Kertas A4: 21cm × 29.7cm | Margin: Top 2.5cm | Left 2cm | Right 2cm | Bottom 2cm | Area efektif: 17cm × 25.2cm</p>
 <div class="layout-editor-container">
 <div class="layout-editor-panel preview-panel">
-<h4 id="preview-title">👁️ Preview Cetak Slip Debet (A4)</h4>
+<h4>👁️ Preview Cetak (A4 - Skala Proporsional)</h4>
 <div class="a4-preview-wrapper">
 <div class="a4-paper" id="a4-preview-paper">
 <div class="a4-grid"></div>
 <div class="a4-margin-guide"></div>
-<div class="a4-margin-label">Full Page (21×29.7cm)</div>
+<div class="a4-margin-label">Area Cetak (17×25.2cm)</div>
 <div id="a4-preview-elements"></div>
 </div>
 </div>
 </div>
 <div class="layout-editor-panel">
-<h4 id="editor-title">📋 Posisi Elemen - Slip Debet (cm)</h4>
+<h4>📋 Posisi Elemen (cm)</h4>
 <div id="layout-editor-content"></div>
 </div>
 </div>
@@ -847,8 +838,7 @@ let pendingUploadFile = null;
 let pendingManualAction = null;
 let pendingConfirmAction = null;
 const MAX_ACCOUNTS = 5;
-// ✅ PERUBAHAN: Default layout dengan margin 0 (full page)
-const DEFAULT_LAYOUT_DEBET = {
+const DEFAULT_LAYOUT = {
 tanggal: { top: 0.3, left: 11.5, width: 5, height: 0.8, size: 'normal' },
 deskripsi: { top: 1.5, left: 0, width: 11, height: 2, size: 'large' },
 nominal: { top: 1.5, left: 12, width: 4.5, height: 1, size: 'large' },
@@ -859,20 +849,7 @@ nama_kredit: { top: 5.5, left: 9, width: 8, height: 0.8, size: 'normal' },
 buku_besar_debet: { top: 6.8, left: 2, width: 6, height: 0.8, size: 'normal' },
 buku_besar_kredit: { top: 6.8, left: 9, width: 6, height: 0.8, size: 'normal' },
 };
-const DEFAULT_LAYOUT_UMUM = {
-tanggal: { top: 0.3, left: 11.5, width: 5, height: 0.8, size: 'normal' },
-deskripsi: { top: 1.5, left: 0, width: 11, height: 2, size: 'large' },
-nominal: { top: 1.5, left: 12, width: 4.5, height: 1, size: 'large' },
-kode_debet: { top: 4.2, left: 3, width: 5, height: 0.8, size: 'normal' },
-kode_kredit: { top: 4.2, left: 10, width: 5, height: 0.8, size: 'normal' },
-nama_debet: { top: 5.5, left: 0, width: 8, height: 0.8, size: 'normal' },
-nama_kredit: { top: 5.5, left: 9, width: 8, height: 0.8, size: 'normal' },
-buku_besar_debet: { top: 6.8, left: 2, width: 6, height: 0.8, size: 'normal' },
-buku_besar_kredit: { top: 6.8, left: 9, width: 6, height: 0.8, size: 'normal' },
-};
-let layoutDebet = JSON.parse(localStorage.getItem('slipLayoutDebet')) || JSON.parse(JSON.stringify(DEFAULT_LAYOUT_DEBET));
-let layoutUmum = JSON.parse(localStorage.getItem('slipLayoutUmum')) || JSON.parse(JSON.stringify(DEFAULT_LAYOUT_UMUM));
-let currentLayoutTab = 'debet';
+let layoutConfig = JSON.parse(localStorage.getItem('slipLayout')) || JSON.parse(JSON.stringify(DEFAULT_LAYOUT));
 let rowIdCounter = 0;
 function setTextIf(id, text) { const el = document.getElementById(id); if (el) el.textContent = text; }
 function getCoaData(code) { const acc = coaDatabase.find(a => a.code === code); if (!acc) return null; return { name: acc.name, ledgerName: acc.ledgerName || acc.name }; }
@@ -1235,37 +1212,8 @@ if (type === 'debet') { renderHeaderPick('debet', 'debet'); renderHeaderPick('kr
 else { document.getElementById('debet-accounts-umum').innerHTML = ''; document.getElementById('kredit-accounts-umum').innerHTML = ''; addAccountRow('debet-accounts-umum', type, true); addAccountRow('kredit-accounts-umum', type, true); localStorage.removeItem('slipUmumDraft'); }
 if (type === 'umum') updateTotals(type); updateTerbilang(type);
 }
-// ===== LAYOUT EDITOR - DUA TAB TERPISAH =====
 function openLayoutEditor() {
-currentLayoutTab = 'debet';
-updateLayoutTabUI();
-document.getElementById('layout-modal').classList.add('show');
-}
-function switchLayoutTab(tab) {
-currentLayoutTab = tab;
-updateLayoutTabUI();
-}
-function updateLayoutTabUI() {
-const tabDebet = document.getElementById('tab-debet');
-const tabUmum = document.getElementById('tab-umum');
-const previewTitle = document.getElementById('preview-title');
-const editorTitle = document.getElementById('editor-title');
-if (currentLayoutTab === 'debet') {
-tabDebet.classList.add('active');
-tabUmum.classList.remove('active');
-previewTitle.textContent = '👁️ Preview Cetak Slip Debet (A4 - Full Page)';
-editorTitle.textContent = '📋 Posisi Elemen - Slip Debet (cm)';
-} else {
-tabDebet.classList.remove('active');
-tabUmum.classList.add('active');
-previewTitle.textContent = '👁️ Preview Cetak Slip Umum (A4 - Full Page)';
-editorTitle.textContent = '📋 Posisi Elemen - Slip Umum (cm)';
-}
-renderLayoutEditor();
-}
-function renderLayoutEditor() {
 const content = document.getElementById('layout-editor-content');
-const layout = currentLayoutTab === 'debet' ? layoutDebet : layoutUmum;
 const elementLabels = {
 tanggal: '📅 Tanggal', deskripsi: '📝 Deskripsi', nominal: '💰 Nominal',
 kode_debet: '🔢 Kode/No Rek. (Debet)', kode_kredit: '🔢 Kode/No Rek. (Kredit)',
@@ -1273,165 +1221,133 @@ nama_debet: '👤 Nama Akun (Debet)', nama_kredit: '👤 Nama Akun (Kredit)',
 buku_besar_debet: '📚 Buku Besar (Debet)', buku_besar_kredit: '📚 Buku Besar (Kredit)',
 };
 let html = '';
-for (const [key, config] of Object.entries(layout)) {
-html += `<div class="layout-editor-row"><div class="element-name">${elementLabels[key] || key}</div><div class="pos-input"><label>Atas (cm)</label><input type="number" step="0.1" min="0" max="29.7" id="layout-top-${key}" value="${config.top}" onchange="updateA4Preview()" oninput="updateA4Preview()"></div><div class="pos-input"><label>Kiri (cm)</label><input type="number" step="0.1" min="0" max="21" id="layout-left-${key}" value="${config.left}" onchange="updateA4Preview()" oninput="updateA4Preview()"></div></div>`;
+for (const [key, config] of Object.entries(layoutConfig)) {
+html += `<div class="layout-editor-row"><div class="element-name">${elementLabels[key] || key}</div><div class="pos-input"><label>Atas (cm)</label><input type="number" step="0.1" min="0" max="25" id="layout-top-${key}" value="${config.top}" onchange="updateA4Preview()" oninput="updateA4Preview()"></div><div class="pos-input"><label>Kiri (cm)</label><input type="number" step="0.1" min="0" max="17" id="layout-left-${key}" value="${config.left}" onchange="updateA4Preview()" oninput="updateA4Preview()"></div></div>`;
 }
-content.innerHTML = html;
-updateA4Preview();
+content.innerHTML = html; updateA4Preview(); document.getElementById('layout-modal').classList.add('show');
 }
 function closeLayoutEditor() { document.getElementById('layout-modal').classList.remove('show'); }
-function saveLayout() {
-const layout = currentLayoutTab === 'debet' ? layoutDebet : layoutUmum;
-const storageKey = currentLayoutTab === 'debet' ? 'slipLayoutDebet' : 'slipLayoutUmum';
-for (const key of Object.keys(layout)) {
-const topInput = document.getElementById(`layout-top-${key}`);
-const leftInput = document.getElementById(`layout-left-${key}`);
-if (topInput && leftInput) { layout[key].top = parseFloat(topInput.value) || 0; layout[key].left = parseFloat(leftInput.value) || 0; }
-}
-localStorage.setItem(storageKey, JSON.stringify(layout));
-showToast(`Layout Slip ${currentLayoutTab === 'debet' ? 'Debet' : 'Umum'} berhasil disimpan! ✅`);
-}
-function resetLayout() {
-const layoutName = currentLayoutTab === 'debet' ? 'Slip Debet' : 'Slip Umum';
-if (confirm(`Reset layout ${layoutName} ke default?`)) {
-if (currentLayoutTab === 'debet') {
-layoutDebet = JSON.parse(JSON.stringify(DEFAULT_LAYOUT_DEBET));
-localStorage.setItem('slipLayoutDebet', JSON.stringify(layoutDebet));
-} else {
-layoutUmum = JSON.parse(JSON.stringify(DEFAULT_LAYOUT_UMUM));
-localStorage.setItem('slipLayoutUmum', JSON.stringify(layoutUmum));
-}
-renderLayoutEditor();
-showToast(`Layout ${layoutName} direset ke default! 🔄`);
-}
-}
+function saveLayout() { for (const key of Object.keys(layoutConfig)) { const topInput = document.getElementById(`layout-top-${key}`); const leftInput = document.getElementById(`layout-left-${key}`); if (topInput && leftInput) { layoutConfig[key].top = parseFloat(topInput.value) || 0; layoutConfig[key].left = parseFloat(leftInput.value) || 0; } } localStorage.setItem('slipLayout', JSON.stringify(layoutConfig)); closeLayoutEditor(); showToast('Layout berhasil disimpan! ✅'); }
+function resetLayout() { if (confirm('Reset layout ke default?')) { layoutConfig = JSON.parse(JSON.stringify(DEFAULT_LAYOUT)); localStorage.setItem('slipLayout', JSON.stringify(layoutConfig)); openLayoutEditor(); showToast('Layout direset ke default! 🔄'); } }
 function getSlipData() {
 const date = document.getElementById('date-debet-top').value; const desc = document.getElementById('desc-debet').value.trim() || '-'; const amount = document.getElementById('amount-debet').value || '0';
 const debetData = readDebetRow('debet', 'debet'); const kreditData = readDebetRow('kredit', 'debet');
 return { tanggal: date ? formatDateIndo(date) : '-', deskripsi: desc, nominal: `Rp ${parseInt(amount.replace(/\D/g,'') || 0).toLocaleString('id-ID')}`, kode_debet: debetData ? (debetData.mode === 'coa' ? debetData.code : debetData.rekeningNumber) : '-', kode_kredit: kreditData ? (kreditData.mode === 'coa' ? kreditData.code : kreditData.rekeningNumber) : '-', nama_debet: debetData ? (debetData.mode === 'coa' ? debetData.accountName : debetData.rekeningName) : '-', nama_kredit: kreditData ? (kreditData.mode === 'coa' ? kreditData.accountName : kreditData.rekeningName) : '-', buku_besar_debet: debetData ? debetData.ledgerName : '-', buku_besar_kredit: kreditData ? kreditData.ledgerName : '-' };
 }
-function getSlipDataUmum() {
+function updateA4Preview() {
+const container = document.getElementById('a4-preview-elements'); if (!container) return; const data = getSlipData(); const cmToPx = 30; let html = '';
+for (const [key, config] of Object.entries(layoutConfig)) { const value = data[key]; if (value === undefined || value === null) continue; const topPx = config.top * cmToPx; const leftPx = config.left * cmToPx; const widthPx = (config.width || 5) * cmToPx; const isLarge = config.size === 'large'; html += `<div class="print-element-preview" style="top: ${topPx}px; left: ${leftPx}px; width: ${widthPx}px;"><div class="print-value-preview ${isLarge ? 'large' : ''} ${key === 'deskripsi' ? 'tall' : ''}">${value}</div></div>`; }
+container.innerHTML = html;
+}
+function buildPrintContent() {
+const container = document.getElementById('print-container'); const data = getSlipData(); const cmToPx = 37.8; let html = '';
+for (const [key, config] of Object.entries(layoutConfig)) { const value = data[key]; if (value === undefined || value === null) continue; const topPx = config.top * cmToPx; const leftPx = config.left * cmToPx; const widthPx = (config.width || 5) * cmToPx; const isLarge = config.size === 'large'; html += `<div style="position: absolute; top: ${topPx}px; left: ${leftPx}px; width: ${widthPx}px; color: black; font-family: 'Inter', Arial, sans-serif;"><div style="font-size: ${isLarge ? '15px' : '12px'}; color: black; font-weight: ${isLarge ? '700' : '600'}; background: transparent; border: none; word-wrap: break-word; line-height: 1.4; ${key === 'deskripsi' ? 'white-space: pre-wrap;' : ''}">${value}</div></div>`; }
+container.innerHTML = html;
+}
+// ✅ FUNGSI BARU: Print Slip Umum Multi-Halaman
+function buildPrintContentUmum() {
+const container = document.getElementById('print-container');
 const date = document.getElementById('date-umum-top').value;
 const desc = document.getElementById('desc-umum').value.trim() || '-';
 const amount = document.getElementById('amount-umum').value || '0';
 const debetRows = [];
 const kreditRows = [];
-document.getElementById('debet-accounts-umum').querySelectorAll('.account-row').forEach(r => { const data = readUmumRow(r); if (data) debetRows.push(data); });
-document.getElementById('kredit-accounts-umum').querySelectorAll('.account-row').forEach(r => { const data = readUmumRow(r); if (data) kreditRows.push(data); });
-const totalRows = Math.max(debetRows.length, kreditRows.length);
-return { date, desc, amount, debetRows, kreditRows, totalRows };
-}
-function updateA4Preview() {
-const container = document.getElementById('a4-preview-elements');
-if (!container) return;
-const layout = currentLayoutTab === 'debet' ? layoutDebet : layoutUmum;
-let data;
-if (currentLayoutTab === 'debet') {
-data = getSlipData();
-} else {
-const umumData = getSlipDataUmum();
-const debet = umumData.debetRows[0] || { code: '-', rekeningNumber: '-', accountName: '-', rekeningName: '-', ledgerName: '-', amount: 0, mode: 'coa' };
-const kredit = umumData.kreditRows[0] || { code: '-', rekeningNumber: '-', accountName: '-', rekeningName: '-', ledgerName: '-', amount: 0, mode: 'coa' };
-data = {
-tanggal: umumData.date ? formatDateIndo(umumData.date) : '-',
-deskripsi: umumData.desc,
-nominal: `Rp ${parseInt(umumData.amount.replace(/\D/g,'') || 0).toLocaleString('id-ID')}`,
-kode_debet: debet.mode === 'coa' ? (debet.code || '-') : (debet.rekeningNumber || '-'),
-kode_kredit: kredit.mode === 'coa' ? (kredit.code || '-') : (kredit.rekeningNumber || '-'),
-nama_debet: debet.accountName || debet.rekeningName || '-',
-nama_kredit: kredit.accountName || kredit.rekeningName || '-',
-buku_besar_debet: debet.ledgerName || '-',
-buku_besar_kredit: kredit.ledgerName || '-'
-};
-}
-const cmToPx = 30;
-let html = '';
-for (const [key, config] of Object.entries(layout)) {
-const value = data[key];
-if (value === undefined || value === null) continue;
-const topPx = config.top * cmToPx;
-const leftPx = config.left * cmToPx;
-const widthPx = (config.width || 5) * cmToPx;
-const isLarge = config.size === 'large';
-html += `<div class="print-element-preview" style="top: ${topPx}px; left: ${leftPx}px; width: ${widthPx}px;"><div class="print-value-preview ${isLarge ? 'large' : ''} ${key === 'deskripsi' ? 'tall' : ''}">${value}</div></div>`;
-}
-container.innerHTML = html;
-}
-function buildPrintContentDebet() {
-const container = document.getElementById('print-container');
-const data = getSlipData();
-const layout = layoutDebet;
-const cmToPx = 37.8;
-let html = '<div class="print-page">';
-for (const [key, config] of Object.entries(layout)) {
-const value = data[key];
-if (value === undefined || value === null) continue;
-const topPx = config.top * cmToPx;
-const leftPx = config.left * cmToPx;
-const widthPx = (config.width || 5) * cmToPx;
-const isLarge = config.size === 'large';
-html += `<div style="position: absolute; top: ${topPx}px; left: ${leftPx}px; width: ${widthPx}px; color: black; font-family: 'Inter', Arial, sans-serif;"><div style="font-size: ${isLarge ? '15px' : '12px'}; color: black; font-weight: ${isLarge ? '700' : '600'}; background: transparent; border: none; word-wrap: break-word; line-height: 1.4; ${key === 'deskripsi' ? 'white-space: pre-wrap;' : ''}">${value}</div></div>`;
-}
-html += '</div>';
-container.innerHTML = html;
-}
-function buildPrintContentUmum() {
-const container = document.getElementById('print-container');
-const umumData = getSlipDataUmum();
-const layout = layoutUmum;
+document.getElementById('debet-accounts-umum').querySelectorAll('.account-row').forEach(r => {
+const data = readUmumRow(r); if (data) debetRows.push(data);
+});
+document.getElementById('kredit-accounts-umum').querySelectorAll('.account-row').forEach(r => {
+const data = readUmumRow(r); if (data) kreditRows.push(data);
+});
+const totalPairs = Math.max(debetRows.length, kreditRows.length);
 const cmToPx = 37.8;
 let html = '';
+
+// Helper: render label dengan underline pada kata tertentu
+function renderLabel(text, underlineWords) {
+let result = text;
+underlineWords.forEach(word => {
+const regex = new RegExp(`\\b${word}\\b`, 'gi');
+result = result.replace(regex, `<u>${word}</u>`);
+});
+return result;
+}
+
+// Halaman 1 sampai N-1: Layout Screenshot 1 (1 pasangan per halaman)
+for (let i = 0; i < totalPairs - 1; i++) {
+const debet = debetRows[i] || { mode: 'coa', code: '-', rekeningNumber: '-', accountName: '-', rekeningName: '-', ledgerName: '-', amount: 0 };
+const kredit = kreditRows[i] || { mode: 'coa', code: '-', rekeningNumber: '-', accountName: '-', rekeningName: '-', ledgerName: '-', amount: 0 };
+const debetCode = debet.mode === 'coa' ? (debet.code || '-') : (debet.rekeningNumber || '-');
+const kreditCode = kredit.mode === 'coa' ? (kredit.code || '-') : (kredit.rekeningNumber || '-');
+const debetName = debet.accountName || debet.rekeningName || '-';
+const kreditName = kredit.accountName || kredit.rekeningName || '-';
+const debetLedger = debet.ledgerName || '-';
+const kreditLedger = kredit.ledgerName || '-';
+const pairAmount = debet.amount || kredit.amount || 0;
+
 html += '<div class="print-page">';
-const summaryData = {
-tanggal: umumData.date ? formatDateIndo(umumData.date) : '-',
-deskripsi: umumData.desc,
-nominal: `Rp ${parseInt(umumData.amount.replace(/\D/g,'') || 0).toLocaleString('id-ID')}`,
-kode_debet: '-', kode_kredit: '-',
-nama_debet: '-', nama_kredit: '-',
-buku_besar_debet: '-', buku_besar_kredit: '-'
-};
-for (const [key, config] of Object.entries(layout)) {
-const value = summaryData[key];
-if (value === undefined || value === null) continue;
-const topPx = config.top * cmToPx;
-const leftPx = config.left * cmToPx;
-const widthPx = (config.width || 5) * cmToPx;
-const isLarge = config.size === 'large';
-html += `<div style="position: absolute; top: ${topPx}px; left: ${leftPx}px; width: ${widthPx}px; color: black; font-family: 'Inter', Arial, sans-serif;"><div style="font-size: ${isLarge ? '15px' : '12px'}; color: black; font-weight: ${isLarge ? '700' : '600'}; background: transparent; border: none; word-wrap: break-word; line-height: 1.4; ${key === 'deskripsi' ? 'white-space: pre-wrap;' : ''}">${value}</div></div>`;
-}
+// Garis marka kiri atas
+html += `<div style="position: absolute; top: 1.5cm; left: 1cm; width: 2px; height: 1.2cm; background: #333;"></div>`;
+// Tanggal Transaksi (kanan atas)
+html += `<div style="position: absolute; top: 1.5cm; right: 2cm; color: black; font-family: 'Inter', Arial, sans-serif;"><div style="font-size: 13px; font-weight: 600;"><u>Tanggal Transaksi</u></div><div style="font-size: 13px; font-weight: 600; margin-top: 4px;">${date ? formatDateIndo(date) : '-'}</div></div>`;
+// Deskripsi Transaksi (kiri tengah)
+html += `<div style="position: absolute; top: 3.5cm; left: 3cm; color: black; font-family: 'Inter', Arial, sans-serif;"><div style="font-size: 13px; font-weight: 600;"><u>Deskripsi Transaksi</u></div><div style="font-size: 13px; font-weight: 600; margin-top: 4px; max-width: 8cm; white-space: pre-wrap;">${desc}</div></div>`;
+// Nominal (kanan tengah)
+html += `<div style="position: absolute; top: 3.5cm; right: 2cm; color: black; font-family: 'Inter', Arial, sans-serif;"><div style="font-size: 13px; font-weight: 600;">Nominal</div><div style="font-size: 13px; font-weight: 600; margin-top: 4px;">Rp ${pairAmount.toLocaleString('id-ID')}</div></div>`;
+// Kode Akun Debet/No Rekening (kiri bawah)
+html += `<div style="position: absolute; top: 7cm; left: 2cm; color: black; font-family: 'Inter', Arial, sans-serif;"><div style="font-size: 13px; font-weight: 600;">${renderLabel('Kode Akun Debet/No Rekening', ['Debet', 'Rekening'])}</div><div style="font-size: 13px; font-weight: 600; margin-top: 4px;">${debetCode}</div></div>`;
+// Nama Akun/Nama Pemilik (kiri bawah)
+html += `<div style="position: absolute; top: 9cm; left: 2cm; color: black; font-family: 'Inter', Arial, sans-serif;"><div style="font-size: 13px; font-weight: 600;">${renderLabel('Nama Akun/Nama Pemilik', ['Pemilik'])}</div><div style="font-size: 13px; font-weight: 600; margin-top: 4px;">${debetName}</div></div>`;
+// Nama Buku Besar (kiri bawah)
+html += `<div style="position: absolute; top: 11cm; left: 2cm; color: black; font-family: 'Inter', Arial, sans-serif;"><div style="font-size: 13px; font-weight: 600;">${renderLabel('Nama Buku Besar', ['Buku Besar'])}</div><div style="font-size: 13px; font-weight: 600; margin-top: 4px;">${debetLedger}</div></div>`;
+// Kode Akun Kredit/No Rekening (kanan bawah)
+html += `<div style="position: absolute; top: 7cm; right: 2cm; color: black; font-family: 'Inter', Arial, sans-serif;"><div style="font-size: 13px; font-weight: 600;">${renderLabel('Kode Akun Kredit/No Rekening', ['Kredit', 'Rekening'])}</div><div style="font-size: 13px; font-weight: 600; margin-top: 4px;">${kreditCode}</div></div>`;
+// Nama Akun/Pemilik Rekening (kanan bawah)
+html += `<div style="position: absolute; top: 9cm; right: 2cm; color: black; font-family: 'Inter', Arial, sans-serif;"><div style="font-size: 13px; font-weight: 600;">${renderLabel('Nama Akun/Pemilik Rekening', ['Pemilik Rekening'])}</div><div style="font-size: 13px; font-weight: 600; margin-top: 4px;">${kreditName}</div></div>`;
+// Nama Buku Besar (kanan bawah)
+html += `<div style="position: absolute; top: 11cm; right: 2cm; color: black; font-family: 'Inter', Arial, sans-serif;"><div style="font-size: 13px; font-weight: 600;">${renderLabel('Nama Buku Besar', ['Buku Besar'])}</div><div style="font-size: 13px; font-weight: 600; margin-top: 4px;">${kreditLedger}</div></div>`;
 html += '</div>';
-for (let i = 0; i < umumData.totalRows; i++) {
-const debet = umumData.debetRows[i] || { code: '-', rekeningNumber: '-', accountName: '-', rekeningName: '-', ledgerName: '-', amount: 0, mode: 'coa' };
-const kredit = umumData.kreditRows[i] || { code: '-', rekeningNumber: '-', accountName: '-', rekeningName: '-', ledgerName: '-', amount: 0, mode: 'coa' };
+}
+
+// Halaman terakhir: Layout Screenshot 2 (Summary)
+if (totalPairs > 0) {
+const lastDebet = debetRows[debetRows.length - 1] || { mode: 'coa', code: '-', rekeningNumber: '-', accountName: '-', rekeningName: '-', ledgerName: '-', amount: 0 };
+const lastKredit = kreditRows[kreditRows.length - 1] || { mode: 'coa', code: '-', rekeningNumber: '-', accountName: '-', rekeningName: '-', ledgerName: '-', amount: 0 };
+const lastKreditCode = lastKredit.mode === 'coa' ? (lastKredit.code || '-') : (lastKredit.rekeningNumber || '-');
+const lastKreditName = lastKredit.accountName || lastKredit.rekeningName || '-';
+const lastKreditLedger = lastKredit.ledgerName || '-';
+
 html += '<div class="print-page">';
-const pageData = {
-tanggal: umumData.date ? formatDateIndo(umumData.date) : '-',
-deskripsi: umumData.desc,
-nominal: `Rp ${(debet.amount || kredit.amount || 0).toLocaleString('id-ID')}`,
-kode_debet: debet.mode === 'coa' ? (debet.code || '-') : (debet.rekeningNumber || '-'),
-kode_kredit: kredit.mode === 'coa' ? (kredit.code || '-') : (kredit.rekeningNumber || '-'),
-nama_debet: debet.accountName || debet.rekeningName || '-',
-nama_kredit: kredit.accountName || kredit.rekeningName || '-',
-buku_besar_debet: debet.ledgerName || '-',
-buku_besar_kredit: kredit.ledgerName || '-'
-};
-for (const [key, config] of Object.entries(layout)) {
-const value = pageData[key];
-if (value === undefined || value === null) continue;
-const topPx = config.top * cmToPx;
-const leftPx = config.left * cmToPx;
-const widthPx = (config.width || 5) * cmToPx;
-const isLarge = config.size === 'large';
-html += `<div style="position: absolute; top: ${topPx}px; left: ${leftPx}px; width: ${widthPx}px; color: black; font-family: 'Inter', Arial, sans-serif;"><div style="font-size: ${isLarge ? '15px' : '12px'}; color: black; font-weight: ${isLarge ? '700' : '600'}; background: transparent; border: none; word-wrap: break-word; line-height: 1.4; ${key === 'deskripsi' ? 'white-space: pre-wrap;' : ''}">${value}</div></div>`;
-}
+// Garis marka kiri atas
+html += `<div style="position: absolute; top: 1.5cm; left: 1cm; width: 2px; height: 1.2cm; background: #333;"></div>`;
+// Tanggal Transaksi (kanan atas)
+html += `<div style="position: absolute; top: 1.5cm; right: 2cm; color: black; font-family: 'Inter', Arial, sans-serif;"><div style="font-size: 13px; font-weight: 600;"><u>Tanggal Transaksi</u></div><div style="font-size: 13px; font-weight: 600; margin-top: 4px;">${date ? formatDateIndo(date) : '-'}</div></div>`;
+// Deskripsi Transaksi (kiri tengah)
+html += `<div style="position: absolute; top: 3.5cm; left: 3cm; color: black; font-family: 'Inter', Arial, sans-serif;"><div style="font-size: 13px; font-weight: 600;"><u>Deskripsi Transaksi</u></div><div style="font-size: 13px; font-weight: 600; margin-top: 4px; max-width: 8cm; white-space: pre-wrap;">${desc}</div></div>`;
+// Nominal (kanan tengah)
+html += `<div style="position: absolute; top: 3.5cm; right: 2cm; color: black; font-family: 'Inter', Arial, sans-serif;"><div style="font-size: 13px; font-weight: 600;">Nominal</div><div style="font-size: 13px; font-weight: 600; margin-top: 4px;">Rp ${parseInt(amount.replace(/\D/g,'') || 0).toLocaleString('id-ID')}</div></div>`;
+// Kode Akun Kredit/No Rekening (kanan)
+html += `<div style="position: absolute; top: 6cm; right: 2cm; color: black; font-family: 'Inter', Arial, sans-serif;"><div style="font-size: 13px; font-weight: 600;">${renderLabel('Kode Akun Kredit/No Rekening', ['Kredit', 'Rekening'])}</div><div style="font-size: 13px; font-weight: 600; margin-top: 4px;">${lastKreditCode}</div></div>`;
+// Nama Akun/Nama Pemilik (kiri, bertingkat) + Nominal (tengah, bertingkat)
+debetRows.forEach((d, idx) => {
+const dName = d.accountName || d.rekeningName || '-';
+const dAmount = d.amount || 0;
+const topPos = 8 + (idx * 1.2);
+html += `<div style="position: absolute; top: ${topPos}cm; left: 2cm; color: black; font-family: 'Inter', Arial, sans-serif;"><div style="font-size: 13px; font-weight: 600;">${renderLabel(`Nama Akun/Nama Pemilik ${idx + 1}`, ['Pemilik'])}</div><div style="font-size: 13px; font-weight: 600; margin-top: 2px;">${dName}</div></div>`;
+html += `<div style="position: absolute; top: ${topPos}cm; left: 8cm; color: black; font-family: 'Inter', Arial, sans-serif;"><div style="font-size: 13px; font-weight: 600;">Nominal ${idx + 1}</div><div style="font-size: 13px; font-weight: 600; margin-top: 2px;">Rp ${dAmount.toLocaleString('id-ID')}</div></div>`;
+});
+// Nama Akun/Pemilik Rekening (kanan)
+html += `<div style="position: absolute; top: 8cm; right: 2cm; color: black; font-family: 'Inter', Arial, sans-serif;"><div style="font-size: 13px; font-weight: 600;">${renderLabel('Nama Akun/Pemilik Rekening', ['Pemilik Rekening'])}</div><div style="font-size: 13px; font-weight: 600; margin-top: 4px;">${lastKreditName}</div></div>`;
+// Nama Buku Besar (kanan bawah)
+html += `<div style="position: absolute; top: 11cm; right: 2cm; color: black; font-family: 'Inter', Arial, sans-serif;"><div style="font-size: 13px; font-weight: 600;">${renderLabel('Nama Buku Besar', ['Buku Besar'])}</div><div style="font-size: 13px; font-weight: 600; margin-top: 4px;">${lastKreditLedger}</div></div>`;
 html += '</div>';
 }
+
 container.innerHTML = html;
 }
 function printVoucher(type) {
 const container = document.getElementById('print-container');
 if (type === 'debet') {
-buildPrintContentDebet();
+buildPrintContent();
 } else {
 buildPrintContentUmum();
 }
