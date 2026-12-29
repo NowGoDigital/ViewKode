@@ -846,26 +846,26 @@ let pendingManualAction = null;
 let pendingConfirmAction = null;
 const MAX_ACCOUNTS = 5;
 const DEFAULT_LAYOUT_DEBET = {
-tanggal: { top: 0.5, left: 12, width: 5, height: 0.8, size: 'normal' },
-deskripsi: { top: 2, left: 2, width: 10, height: 2, size: 'large' },
-nominal: { top: 2, left: 12, width: 5, height: 1, size: 'large' },
-kode_debet: { top: 5, left: 2, width: 5, height: 0.8, size: 'normal' },
-kode_kredit: { top: 5, left: 12, width: 5, height: 0.8, size: 'normal' },
-nama_debet: { top: 6.5, left: 2, width: 8, height: 0.8, size: 'normal' },
-nama_kredit: { top: 6.5, left: 12, width: 8, height: 0.8, size: 'normal' },
-buku_besar_debet: { top: 8, left: 2, width: 6, height: 0.8, size: 'normal' },
-buku_besar_kredit: { top: 8, left: 12, width: 6, height: 0.8, size: 'normal' },
+tanggal: { top: 0.3, left: 11.5, width: 5, height: 0.8, size: 'normal' },
+deskripsi: { top: 1.5, left: 0, width: 11, height: 2, size: 'large' },
+nominal: { top: 1.5, left: 12, width: 4.5, height: 1, size: 'large' },
+kode_debet: { top: 4.2, left: 3, width: 5, height: 0.8, size: 'normal' },
+kode_kredit: { top: 4.2, left: 10, width: 5, height: 0.8, size: 'normal' },
+nama_debet: { top: 5.5, left: 0, width: 8, height: 0.8, size: 'normal' },
+nama_kredit: { top: 5.5, left: 9, width: 8, height: 0.8, size: 'normal' },
+buku_besar_debet: { top: 6.8, left: 2, width: 6, height: 0.8, size: 'normal' },
+buku_besar_kredit: { top: 6.8, left: 9, width: 6, height: 0.8, size: 'normal' },
 };
 const DEFAULT_LAYOUT_UMUM = {
-tanggal: { top: 0.5, left: 12, width: 5, height: 0.8, size: 'normal' },
-deskripsi: { top: 2, left: 2, width: 10, height: 2, size: 'large' },
-nominal: { top: 2, left: 12, width: 5, height: 1, size: 'large' },
-kode_debet: { top: 5, left: 2, width: 5, height: 0.8, size: 'normal' },
-kode_kredit: { top: 5, left: 12, width: 5, height: 0.8, size: 'normal' },
-nama_debet: { top: 6.5, left: 2, width: 8, height: 0.8, size: 'normal' },
-nama_kredit: { top: 6.5, left: 12, width: 8, height: 0.8, size: 'normal' },
-buku_besar_debet: { top: 8, left: 2, width: 6, height: 0.8, size: 'normal' },
-buku_besar_kredit: { top: 8, left: 12, width: 6, height: 0.8, size: 'normal' },
+tanggal: { top: 0.3, left: 11.5, width: 5, height: 0.8, size: 'normal' },
+deskripsi: { top: 1.5, left: 0, width: 11, height: 2, size: 'large' },
+nominal: { top: 1.5, left: 12, width: 4.5, height: 1, size: 'large' },
+kode_debet: { top: 4.2, left: 3, width: 5, height: 0.8, size: 'normal' },
+kode_kredit: { top: 4.2, left: 10, width: 5, height: 0.8, size: 'normal' },
+nama_debet: { top: 5.5, left: 0, width: 8, height: 0.8, size: 'normal' },
+nama_kredit: { top: 5.5, left: 9, width: 8, height: 0.8, size: 'normal' },
+buku_besar_debet: { top: 6.8, left: 2, width: 6, height: 0.8, size: 'normal' },
+buku_besar_kredit: { top: 6.8, left: 9, width: 6, height: 0.8, size: 'normal' },
 };
 let layoutDebet = JSON.parse(localStorage.getItem('slipLayoutDebet')) || JSON.parse(JSON.stringify(DEFAULT_LAYOUT_DEBET));
 let layoutUmum = JSON.parse(localStorage.getItem('slipLayoutUmum')) || JSON.parse(JSON.stringify(DEFAULT_LAYOUT_UMUM));
@@ -1249,12 +1249,12 @@ const editorTitle = document.getElementById('editor-title');
 if (currentLayoutTab === 'debet') {
 tabDebet.classList.add('active');
 tabUmum.classList.remove('active');
-previewTitle.textContent = '👁️ Preview Cetak Slip Debet (A4 - Full Page)';
+previewTitle.textContent = '👁️ Preview Cetak Slip Debet (A4)';
 editorTitle.textContent = '📋 Posisi Elemen - Slip Debet (cm)';
 } else {
 tabDebet.classList.remove('active');
 tabUmum.classList.add('active');
-previewTitle.textContent = '👁️ Preview Cetak Slip Umum (A4 - Full Page)';
+previewTitle.textContent = '👁️ Preview Cetak Slip Umum (A4)';
 editorTitle.textContent = '📋 Posisi Elemen - Slip Umum (cm)';
 }
 renderLayoutEditor();
@@ -1344,7 +1344,7 @@ const cmToPx = 30;
 let html = '';
 for (const [key, config] of Object.entries(layout)) {
 const value = data[key];
-if (value === undefined || value === null || value === '-') continue;
+if (value === undefined || value === null) continue;
 const topPx = config.top * cmToPx;
 const leftPx = config.left * cmToPx;
 const widthPx = (config.width || 5) * cmToPx;
@@ -1353,48 +1353,39 @@ html += `<div class="print-element-preview" style="top: ${topPx}px; left: ${left
 }
 container.innerHTML = html;
 }
-// ✅ FUNGSI BARU: Build print content untuk Slip Debet (1 halaman, tanpa label)
 function buildPrintContentDebet() {
 const container = document.getElementById('print-container');
 const data = getSlipData();
 const layout = layoutDebet;
 const cmToPx = 37.8;
 let html = '<div class="print-page">';
-// Garis marka kiri atas
-html += `<div style="position: absolute; top: 1cm; left: 1cm; width: 2px; height: 1.2cm; background: #333;"></div>`;
-// Render semua elemen TANPA LABEL, hanya nilai
-const elements = [
-{ key: 'tanggal', top: layout.tanggal.top, left: layout.tanggal.left, width: layout.tanggal.width, size: layout.tanggal.size },
-{ key: 'deskripsi', top: layout.deskripsi.top, left: layout.deskripsi.left, width: layout.deskripsi.width, size: layout.deskripsi.size },
-{ key: 'nominal', top: layout.nominal.top, left: layout.nominal.left, width: layout.nominal.width, size: layout.nominal.size },
-{ key: 'kode_debet', top: layout.kode_debet.top, left: layout.kode_debet.left, width: layout.kode_debet.width, size: layout.kode_debet.size },
-{ key: 'kode_kredit', top: layout.kode_kredit.top, left: layout.kode_kredit.left, width: layout.kode_kredit.width, size: layout.kode_kredit.size },
-{ key: 'nama_debet', top: layout.nama_debet.top, left: layout.nama_debet.left, width: layout.nama_debet.width, size: layout.nama_debet.size },
-{ key: 'nama_kredit', top: layout.nama_kredit.top, left: layout.nama_kredit.left, width: layout.nama_kredit.width, size: layout.nama_kredit.size },
-{ key: 'buku_besar_debet', top: layout.buku_besar_debet.top, left: layout.buku_besar_debet.left, width: layout.buku_besar_debet.width, size: layout.buku_besar_debet.size },
-{ key: 'buku_besar_kredit', top: layout.buku_besar_kredit.top, left: layout.buku_besar_kredit.left, width: layout.buku_besar_kredit.width, size: layout.buku_besar_kredit.size },
-];
-elements.forEach(el => {
-const value = data[el.key];
-if (value === undefined || value === null || value === '-') return;
-const topPx = el.top * cmToPx;
-const leftPx = el.left * cmToPx;
-const widthPx = (el.width || 5) * cmToPx;
-const isLarge = el.size === 'large';
-html += `<div style="position: absolute; top: ${topPx}px; left: ${leftPx}px; width: ${widthPx}px; color: black; font-family: 'Inter', Arial, sans-serif;"><div style="font-size: ${isLarge ? '15px' : '13px'}; color: black; font-weight: ${isLarge ? '700' : '600'}; background: transparent; border: none; word-wrap: break-word; line-height: 1.4; ${el.key === 'deskripsi' ? 'white-space: pre-wrap;' : ''}">${value}</div></div>`;
-});
+for (const [key, config] of Object.entries(layout)) {
+const value = data[key];
+if (value === undefined || value === null) continue;
+const topPx = config.top * cmToPx;
+const leftPx = config.left * cmToPx;
+const widthPx = (config.width || 5) * cmToPx;
+const isLarge = config.size === 'large';
+html += `<div style="position: absolute; top: ${topPx}px; left: ${leftPx}px; width: ${widthPx}px; color: black; font-family: 'Inter', Arial, sans-serif;"><div style="font-size: ${isLarge ? '15px' : '12px'}; color: black; font-weight: ${isLarge ? '700' : '600'}; background: transparent; border: none; word-wrap: break-word; line-height: 1.4; ${key === 'deskripsi' ? 'white-space: pre-wrap;' : ''}">${value}</div></div>`;
+}
 html += '</div>';
 container.innerHTML = html;
 }
-// ✅ FUNGSI BARU: Build print content untuk Slip Umum (multi-halaman, tanpa label)
+// ✅ FUNGSI BARU: Print Slip Umum dengan kredit tetap (kredit ke-1) di setiap halaman
 function buildPrintContentUmum() {
 const container = document.getElementById('print-container');
 const umumData = getSlipDataUmum();
 const layout = layoutUmum;
 const cmToPx = 37.8;
 let html = '';
-const totalPairs = Math.max(umumData.debetRows.length, umumData.kreditRows.length);
-// Helper: render elemen tanpa label
+
+// Akun kredit utama (ke-1) yang akan digunakan di semua halaman
+const mainKredit = umumData.kreditRows[0] || { mode: 'coa', code: '-', rekeningNumber: '-', accountName: '-', rekeningName: '-', ledgerName: '-', amount: 0 };
+const mainKreditCode = mainKredit.mode === 'coa' ? (mainKredit.code || '-') : (mainKredit.rekeningNumber || '-');
+const mainKreditName = mainKredit.accountName || mainKredit.rekeningName || '-';
+const mainKreditLedger = mainKredit.ledgerName || '-';
+
+// Helper: render elemen layout TANPA LABEL (hanya nilai)
 function renderElements(data, layout, cmToPx, skipKeys = []) {
 let result = '';
 const elements = [
@@ -1420,52 +1411,45 @@ result += `<div style="position: absolute; top: ${topPx}px; left: ${leftPx}px; w
 });
 return result;
 }
-// Halaman 1 sampai N-1: Layout screenshot 1 (1 pasangan debet+kredit per halaman)
-for (let i = 0; i < totalPairs - 1; i++) {
-const debet = umumData.debetRows[i] || { mode: 'coa', code: '-', rekeningNumber: '-', accountName: '-', rekeningName: '-', ledgerName: '-', amount: 0 };
-const kredit = umumData.kreditRows[i] || { mode: 'coa', code: '-', rekeningNumber: '-', accountName: '-', rekeningName: '-', ledgerName: '-', amount: 0 };
+
+// ✅ HALAMAN 1 sampai N: Setiap halaman = 1 Akun Debet + Akun Kredit UTAMA (ke-1)
+umumData.debetRows.forEach((debet, idx) => {
 const debetCode = debet.mode === 'coa' ? (debet.code || '-') : (debet.rekeningNumber || '-');
-const kreditCode = kredit.mode === 'coa' ? (kredit.code || '-') : (kredit.rekeningNumber || '-');
 const debetName = debet.accountName || debet.rekeningName || '-';
-const kreditName = kredit.accountName || kredit.rekeningName || '-';
 const debetLedger = debet.ledgerName || '-';
-const kreditLedger = kredit.ledgerName || '-';
-const pairAmount = debet.amount || kredit.amount || 0;
+const pairAmount = debet.amount || 0;
+
 html += '<div class="print-page">';
-html += `<div style="position: absolute; top: 1cm; left: 1cm; width: 2px; height: 1.2cm; background: #333;"></div>`;
 const pageData = {
 tanggal: umumData.date ? formatDateIndo(umumData.date) : '-',
 deskripsi: umumData.desc,
 nominal: `Rp ${pairAmount.toLocaleString('id-ID')}`,
 kode_debet: debetCode,
-kode_kredit: kreditCode,
+kode_kredit: mainKreditCode,
 nama_debet: debetName,
-nama_kredit: kreditName,
+nama_kredit: mainKreditName,
 buku_besar_debet: debetLedger,
-buku_besar_kredit: kreditLedger
+buku_besar_kredit: mainKreditLedger
 };
 html += renderElements(pageData, layout, cmToPx);
 html += '</div>';
-}
-// Halaman terakhir: Layout screenshot 2 (summary tanpa label)
-if (totalPairs > 0) {
-const lastKredit = umumData.kreditRows[umumData.kreditRows.length - 1] || { mode: 'coa', code: '-', rekeningNumber: '-', accountName: '-', rekeningName: '-', ledgerName: '-', amount: 0 };
-const lastKreditCode = lastKredit.mode === 'coa' ? (lastKredit.code || '-') : (lastKredit.rekeningNumber || '-');
-const lastKreditName = lastKredit.accountName || lastKredit.rekeningName || '-';
-const lastKreditLedger = lastKredit.ledgerName || '-';
+});
+
+// ✅ HALAMAN TERAKHIR (N+1): Layout Screenshot 2 - Summary tanpa label
+if (umumData.debetRows.length > 0) {
 html += '<div class="print-page">';
-html += `<div style="position: absolute; top: 1cm; left: 1cm; width: 2px; height: 1.2cm; background: #333;"></div>`;
 // Header: tanggal, deskripsi, nominal total
 const headerData = {
 tanggal: umumData.date ? formatDateIndo(umumData.date) : '-',
 deskripsi: umumData.desc,
 nominal: `Rp ${parseInt(umumData.amount.replace(/\D/g,'') || 0).toLocaleString('id-ID')}`,
-kode_kredit: lastKreditCode,
-nama_kredit: lastKreditName,
-buku_besar_kredit: lastKreditLedger
+kode_kredit: mainKreditCode,
+nama_kredit: mainKreditName,
+buku_besar_kredit: mainKreditLedger
 };
 html += renderElements(headerData, layout, cmToPx, ['kode_debet', 'nama_debet', 'buku_besar_debet']);
-// Nama Akun/Nama Pemilik bertingkat (kiri) + Nominal bertingkat (tengah)
+
+// Akun debet bertingkat di kiri + Nominal bertingkat di tengah
 const rowHeight = 1.2; // cm per baris
 umumData.debetRows.forEach((d, idx) => {
 const dName = d.accountName || d.rekeningName || '-';
@@ -1477,6 +1461,7 @@ html += `<div style="position: absolute; top: ${topPos * cmToPx}px; left: ${nomi
 });
 html += '</div>';
 }
+
 container.innerHTML = html;
 }
 function printVoucher(type) {
