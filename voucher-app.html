@@ -846,26 +846,26 @@ let pendingManualAction = null;
 let pendingConfirmAction = null;
 const MAX_ACCOUNTS = 5;
 const DEFAULT_LAYOUT_DEBET = {
-tanggal: { top: 2, left: 17.5, width: 3.5, height: 0.8, size: 'normal' },
-deskripsi: { top: 3.5, left: 2, width: 15, height: 2, size: 'large' },
-nominal: { top: 3.5, left: 17, width: 4, height: 1, size: 'large' },
-kode_debet: { top: 5.75, left: 8, width: 10, height: 0.8, size: 'normal' },
-kode_kredit: { top: 5.75, left: 18, width: 3, height: 0.8, size: 'normal' },
-nama_debet: { top: 6.5, left: 2, width: 10, height: 0.8, size: 'normal' },
-nama_kredit: { top: 6.5, left: 12, width: 9, height: 0.8, size: 'normal' },
-buku_besar_debet: { top: 8, left: 5, width: 10, height: 0.8, size: 'normal' },
-buku_besar_kredit: { top: 8, left: 15, width: 6, height: 0.8, size: 'normal' },
+tanggal: { top: 0.3, left: 11.5, width: 5, height: 0.8, size: 'normal' },
+deskripsi: { top: 1.5, left: 0, width: 11, height: 2, size: 'large' },
+nominal: { top: 1.5, left: 12, width: 4.5, height: 1, size: 'large' },
+kode_debet: { top: 4.2, left: 3, width: 5, height: 0.8, size: 'normal' },
+kode_kredit: { top: 4.2, left: 10, width: 5, height: 0.8, size: 'normal' },
+nama_debet: { top: 5.5, left: 0, width: 8, height: 0.8, size: 'normal' },
+nama_kredit: { top: 5.5, left: 9, width: 8, height: 0.8, size: 'normal' },
+buku_besar_debet: { top: 6.8, left: 2, width: 6, height: 0.8, size: 'normal' },
+buku_besar_kredit: { top: 6.8, left: 9, width: 6, height: 0.8, size: 'normal' },
 };
 const DEFAULT_LAYOUT_UMUM = {
-tanggal: { top: 2, left: 17.5, width: 3.5, height: 0.8, size: 'normal' },
-deskripsi: { top: 3.5, left: 2, width: 15, height: 2, size: 'large' },
-nominal: { top: 3.5, left: 17, width: 4, height: 1, size: 'large' },
-kode_debet: { top: 5.75, left: 8, width: 10, height: 0.8, size: 'normal' },
-kode_kredit: { top: 5.75, left: 18, width: 3, height: 0.8, size: 'normal' },
-nama_debet: { top: 6.5, left: 2, width: 10, height: 0.8, size: 'normal' },
-nama_kredit: { top: 6.5, left: 12, width: 9, height: 0.8, size: 'normal' },
-buku_besar_debet: { top: 8, left: 5, width: 10, height: 0.8, size: 'normal' },
-buku_besar_kredit: { top: 8, left: 15, width: 6, height: 0.8, size: 'normal' },
+tanggal: { top: 0.3, left: 11.5, width: 5, height: 0.8, size: 'normal' },
+deskripsi: { top: 1.5, left: 0, width: 11, height: 2, size: 'large' },
+nominal: { top: 1.5, left: 12, width: 4.5, height: 1, size: 'large' },
+kode_debet: { top: 4.2, left: 3, width: 5, height: 0.8, size: 'normal' },
+kode_kredit: { top: 4.2, left: 10, width: 5, height: 0.8, size: 'normal' },
+nama_debet: { top: 5.5, left: 0, width: 8, height: 0.8, size: 'normal' },
+nama_kredit: { top: 5.5, left: 9, width: 8, height: 0.8, size: 'normal' },
+buku_besar_debet: { top: 6.8, left: 2, width: 6, height: 0.8, size: 'normal' },
+buku_besar_kredit: { top: 6.8, left: 9, width: 6, height: 0.8, size: 'normal' },
 };
 let layoutDebet = JSON.parse(localStorage.getItem('slipLayoutDebet')) || JSON.parse(JSON.stringify(DEFAULT_LAYOUT_DEBET));
 let layoutUmum = JSON.parse(localStorage.getItem('slipLayoutUmum')) || JSON.parse(JSON.stringify(DEFAULT_LAYOUT_UMUM));
@@ -1153,25 +1153,47 @@ const headerAmount = parseAmount(document.getElementById(`amount-${type}`).value
 if (mode === 'coa') { const pickSelect = document.getElementById(`pick-${column}-${type}`); const value = pickSelect ? pickSelect.value : ''; if (!value) return null; const acc = coaDatabase.find(a => a.code === value); return { mode: 'coa', code: value, accountName: acc ? acc.name : value, ledgerName: (ledgerField && !ledgerField.classList.contains('empty')) ? ledgerField.textContent : (acc ? (acc.ledgerName || acc.name) : ''), amount: headerAmount }; }
 else { const pickInput = document.getElementById(`pick-${column}-${type}`); const value = pickInput ? pickInput.value : ''; if (!value || value.length !== 10) return null; const rek = rekeningDatabase.find(r => r.number === value); return { mode: 'rekening', rekeningNumber: value, rekeningName: rek ? rek.name : '(tidak terdaftar)', ledgerName: (ledgerField && !ledgerField.classList.contains('empty')) ? ledgerField.textContent : (rek ? `Rekening a.n. ${rek.name}` : `Rekening a.n. ???`), amount: headerAmount }; }
 }
+// ✅ PERBAIKAN TOTAL: readUmumRow() sekarang super robust - coba dataset.value DULU, kalau kosong parse dari searchInput.value
 function readUmumRow(r) {
 const container = r.parentElement; const columnId = container.id; const column = columnId.split('-')[0]; const type = columnId.split('-')[2];
 const modeSelect = r.querySelector('.row-mode-select'); const mode = modeSelect ? modeSelect.value : 'coa';
-const searchInput = r.querySelector('.searchable-input'); const value = searchInput ? searchInput.dataset.value : '';
-const amountEl = r.querySelector('.row-amount'); if (!value) return null; const amt = amountEl ? parseAmount(amountEl.value) : 0;
+const searchInput = r.querySelector('.searchable-input');
+const amountEl = r.querySelector('.row-amount');
+const amt = amountEl ? parseAmount(amountEl.value) : 0;
+const nameField = r.querySelector('[data-role="name"]');
+const nameText = nameField && !nameField.classList.contains('empty') ? nameField.textContent : '';
+
+// ✅ PRIORITAS 1: dataset.value (paling reliable)
+let value = searchInput ? searchInput.dataset.value : '';
+
+// ✅ PRIORITAS 2: Parse dari searchInput.value jika dataset.value kosong
+// Format: "10102 - KAS TELLER" → ambil "10102"
+if (!value && searchInput && searchInput.value.trim()) {
+const match = searchInput.value.trim().match(/^([^\s-]+)\s*[-–]\s*(.+)$/);
+if (match) {
+value = match[1].trim();
+} else {
+// Fallback: ambil bagian sebelum spasi pertama
+value = searchInput.value.trim().split(/\s+/)[0];
+}
+}
+
+if (!value) return null;
+
 if (mode === 'coa') {
 const acc = coaDatabase.find(a => a.code === value);
 return {
 mode: 'coa', code: value,
-accountName: acc ? acc.name : value,
-ledgerName: acc ? (acc.ledgerName || acc.name) : value,
+accountName: acc ? acc.name : (nameText || value),
+ledgerName: acc ? (acc.ledgerName || acc.name) : (nameText || value),
 amount: amt
 };
 } else {
 const rek = rekeningDatabase.find(x => x.number === value);
 return {
 mode: 'rekening', rekeningNumber: value,
-rekeningName: rek ? rek.name : '',
-ledgerName: rek ? (rek.ledgerName || `Rekening a.n. ${rek.name}`) : `Rekening a.n. ???`,
+rekeningName: rek ? rek.name : (nameText || ''),
+ledgerName: rek ? (rek.ledgerName || `Rekening a.n. ${rek.name}`) : (nameText || `Rekening a.n. ${value}`),
 amount: amt
 };
 }
@@ -1385,7 +1407,7 @@ html += `<div style="position: absolute; top: ${topPx}px; left: ${leftPx}px; wid
 html += '</div>';
 container.innerHTML = html;
 }
-// ✅ FUNGSI DIPERBAIKI: Print Slip Umum - kode kredit sekarang muncul
+// ✅ PERBAIKAN TOTAL: Print Slip Umum - kode kredit PASTI muncul
 function buildPrintContentUmum() {
 const container = document.getElementById('print-container');
 const umumData = getSlipDataUmum();
@@ -1393,13 +1415,32 @@ const layout = layoutUmum;
 const cmToPx = 37.8;
 let html = '';
 
-// Akun kredit utama (ke-1) yang akan digunakan di semua halaman
-const mainKredit = umumData.kreditRows[0] || { mode: 'coa', code: '-', rekeningNumber: '-', accountName: '-', rekeningName: '-', ledgerName: '-', amount: 0 };
+// ✅ LANGKAH 1: Ambil akun kredit utama - PRIORITAS dari kreditRows, FALLBACK dari DOM
+let mainKredit = null;
+if (umumData.kreditRows && umumData.kreditRows.length > 0) {
+mainKredit = umumData.kreditRows[0];
+}
+// ✅ FALLBACK: Jika kreditRows kosong, baca langsung dari DOM
+if (!mainKredit) {
+const kreditContainer = document.getElementById('kredit-accounts-umum');
+if (kreditContainer) {
+const firstRow = kreditContainer.querySelector('.account-row');
+if (firstRow) {
+const data = readUmumRow(firstRow);
+if (data) mainKredit = data;
+}
+}
+}
+// ✅ DEFAULT: Jika masih kosong, pakai placeholder
+if (!mainKredit) {
+mainKredit = { mode: 'coa', code: '-', rekeningNumber: '-', accountName: '-', rekeningName: '-', ledgerName: '-', amount: 0 };
+}
+
 const mainKreditCode = mainKredit.mode === 'coa' ? (mainKredit.code || '-') : (mainKredit.rekeningNumber || '-');
 const mainKreditName = mainKredit.accountName || mainKredit.rekeningName || '-';
 const mainKreditLedger = mainKredit.ledgerName || '-';
 
-// ✅ Helper: render elemen layout TANPA LABEL (hanya nilai) - TIDAK skip nilai '-'
+// ✅ LANGKAH 2: Helper renderElements - TANPA skip '-' (FIXED!)
 function renderElements(data, layout, cmToPx, skipKeys = []) {
 let result = '';
 const elements = [
@@ -1416,7 +1457,7 @@ const elements = [
 elements.forEach(el => {
 if (skipKeys.includes(el.key)) return;
 const value = data[el.key];
-// ✅ PERBAIKAN: Tampilkan meskipun nilai '-' (jangan skip)
+// ✅ FIX: HANYA skip undefined/null, TIDAK skip '-'
 if (value === undefined || value === null) return;
 const topPx = el.top * cmToPx;
 const leftPx = el.left * cmToPx;
@@ -1427,7 +1468,7 @@ result += `<div style="position: absolute; top: ${topPx}px; left: ${leftPx}px; w
 return result;
 }
 
-// ✅ HALAMAN 1 sampai N: Setiap halaman = 1 Akun Debet + Akun Kredit UTAMA (ke-1)
+// ✅ LANGKAH 3: Render halaman 1 sampai N (satu akun debet + kredit utama per halaman)
 umumData.debetRows.forEach((debet) => {
 const debetCode = debet.mode === 'coa' ? (debet.code || '-') : (debet.rekeningNumber || '-');
 const debetName = debet.accountName || debet.rekeningName || '-';
@@ -1440,38 +1481,36 @@ tanggal: umumData.date ? formatDateIndo(umumData.date) : '-',
 deskripsi: umumData.desc,
 nominal: `Rp ${pairAmount.toLocaleString('id-ID')}`,
 kode_debet: debetCode,
-kode_kredit: mainKreditCode, // ✅ Kode Kredit utama
+kode_kredit: mainKreditCode,
 nama_debet: debetName,
-nama_kredit: mainKreditName, // ✅ Nama Kredit utama
+nama_kredit: mainKreditName,
 buku_besar_debet: debetLedger,
-buku_besar_kredit: mainKreditLedger // ✅ Buku Besar Kredit yang benar
+buku_besar_kredit: mainKreditLedger
 };
 html += renderElements(pageData, layout, cmToPx);
 html += '</div>';
 });
 
-// ✅ HALAMAN TERAKHIR (N+1): Layout Summary - semua debet bertingkat + 1 kredit
+// ✅ LANGKAH 4: Render halaman terakhir (N+1) - Summary dengan semua debet bertingkat
 if (umumData.debetRows.length > 0) {
 html += '<div class="print-page">';
-// Header: tanggal, deskripsi, nominal total, dan info kredit
 const headerData = {
 tanggal: umumData.date ? formatDateIndo(umumData.date) : '-',
 deskripsi: umumData.desc,
 nominal: `Rp ${parseInt(umumData.amount.replace(/\D/g,'') || 0).toLocaleString('id-ID')}`,
-kode_kredit: mainKreditCode, // ✅ Kode Kredit sekarang akan muncul
+kode_kredit: mainKreditCode,
 nama_kredit: mainKreditName,
-buku_besar_kredit: mainKreditLedger // ✅ Buku Besar Kredit yang benar
+buku_besar_kredit: mainKreditLedger
 };
-// Skip elemen debet karena akan diganti dengan list bertingkat
 html += renderElements(headerData, layout, cmToPx, ['kode_debet', 'nama_debet', 'buku_besar_debet']);
 
 // Akun debet bertingkat di kiri + Nominal bertingkat di tengah
-const rowHeight = 1.2; // cm per baris
+const rowHeight = 1.2;
 umumData.debetRows.forEach((d, idx) => {
 const dName = d.accountName || d.rekeningName || '-';
 const dAmount = d.amount || 0;
 const topPos = layout.nama_debet.top + (idx * rowHeight);
-const nominalLeft = 7; // posisi kolom nominal di tengah
+const nominalLeft = 7;
 html += `<div style="position: absolute; top: ${topPos * cmToPx}px; left: ${layout.nama_debet.left * cmToPx}px; width: ${layout.nama_debet.width * cmToPx}px; color: black; font-family: 'Inter', Arial, sans-serif;"><div style="font-size: 13px; color: black; font-weight: 600; background: transparent; border: none; word-wrap: break-word; line-height: 1.4;">${dName}</div></div>`;
 html += `<div style="position: absolute; top: ${topPos * cmToPx}px; left: ${nominalLeft * cmToPx}px; width: 4cm; color: black; font-family: 'Inter', Arial, sans-serif;"><div style="font-size: 13px; color: black; font-weight: 600; background: transparent; border: none; word-wrap: break-word; line-height: 1.4; text-align: right;">Rp ${dAmount.toLocaleString('id-ID')}</div></div>`;
 });
