@@ -1153,7 +1153,7 @@ const headerAmount = parseAmount(document.getElementById(`amount-${type}`).value
 if (mode === 'coa') { const pickSelect = document.getElementById(`pick-${column}-${type}`); const value = pickSelect ? pickSelect.value : ''; if (!value) return null; const acc = coaDatabase.find(a => a.code === value); return { mode: 'coa', code: value, accountName: acc ? acc.name : value, ledgerName: (ledgerField && !ledgerField.classList.contains('empty')) ? ledgerField.textContent : (acc ? (acc.ledgerName || acc.name) : ''), amount: headerAmount }; }
 else { const pickInput = document.getElementById(`pick-${column}-${type}`); const value = pickInput ? pickInput.value : ''; if (!value || value.length !== 10) return null; const rek = rekeningDatabase.find(r => r.number === value); return { mode: 'rekening', rekeningNumber: value, rekeningName: rek ? rek.name : '(tidak terdaftar)', ledgerName: (ledgerField && !ledgerField.classList.contains('empty')) ? ledgerField.textContent : (rek ? `Rekening a.n. ${rek.name}` : `Rekening a.n. ???`), amount: headerAmount }; }
 }
-// ✅ PERBAIKAN BUG: readUmumRow() sekarang mengembalikan ledgerName yang benar dari database
+// ✅ PERBAIKAN BUG #1: readUmumRow() sekarang mengambil ledgerName dari database, bukan dari nameText
 function readUmumRow(r) {
 const container = r.parentElement; const columnId = container.id; const column = columnId.split('-')[0]; const type = columnId.split('-')[2];
 const modeSelect = r.querySelector('.row-mode-select'); const mode = modeSelect ? modeSelect.value : 'coa';
@@ -1164,7 +1164,7 @@ const acc = coaDatabase.find(a => a.code === value);
 return {
 mode: 'coa', code: value,
 accountName: acc ? acc.name : value,
-ledgerName: acc ? (acc.ledgerName || acc.name) : value, // ✅ Ambil dari database, bukan dari nameText
+ledgerName: acc ? (acc.ledgerName || acc.name) : value, // ✅ Dari database
 amount: amt
 };
 } else {
@@ -1172,7 +1172,7 @@ const rek = rekeningDatabase.find(x => x.number === value);
 return {
 mode: 'rekening', rekeningNumber: value,
 rekeningName: rek ? rek.name : '',
-ledgerName: rek ? (rek.ledgerName || `Rekening a.n. ${rek.name}`) : `Rekening a.n. ???`, // ✅ Ambil dari database
+ledgerName: rek ? (rek.ledgerName || `Rekening a.n. ${rek.name}`) : `Rekening a.n. ???`, // ✅ Dari database
 amount: amt
 };
 }
@@ -1386,7 +1386,7 @@ html += `<div style="position: absolute; top: ${topPx}px; left: ${leftPx}px; wid
 html += '</div>';
 container.innerHTML = html;
 }
-// ✅ FUNGSI DIPERBAIKI: Print Slip Umum dengan Buku Besar & Kode Kredit yang benar
+// ✅ FUNGSI DIPERBAIKI: Print Slip Umum dengan kredit tetap + kode kredit selalu muncul
 function buildPrintContentUmum() {
 const container = document.getElementById('print-container');
 const umumData = getSlipDataUmum();
@@ -1417,7 +1417,7 @@ const elements = [
 elements.forEach(el => {
 if (skipKeys.includes(el.key)) return;
 const value = data[el.key];
-// ✅ PERBAIKAN: Tampilkan meskipun nilai '-' (jangan skip)
+// ✅ PERBAIKAN BUG #2: Tampilkan meskipun nilai '-' (jangan skip)
 if (value === undefined || value === null) return;
 const topPx = el.top * cmToPx;
 const leftPx = el.left * cmToPx;
@@ -1441,9 +1441,9 @@ tanggal: umumData.date ? formatDateIndo(umumData.date) : '-',
 deskripsi: umumData.desc,
 nominal: `Rp ${pairAmount.toLocaleString('id-ID')}`,
 kode_debet: debetCode,
-kode_kredit: mainKreditCode,
+kode_kredit: mainKreditCode, // ✅ Kode Kredit utama
 nama_debet: debetName,
-nama_kredit: mainKreditName,
+nama_kredit: mainKreditName, // ✅ Nama Kredit utama
 buku_besar_debet: debetLedger, // ✅ Buku Besar Debet yang benar
 buku_besar_kredit: mainKreditLedger // ✅ Buku Besar Kredit yang benar
 };
