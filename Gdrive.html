@@ -1,1 +1,509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Google Drive Manager</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+    .loader {
+      border: 3px solid #e2e8f0;
+      border-top: 3px solid #3b82f6;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="text-slate-800 h-screen flex overflow-hidden">
 
+  <!-- Sidebar -->
+  <aside class="w-64 bg-white border-r border-slate-200 flex flex-col justify-between hidden md:flex">
+    <div class="p-5">
+      <div class="flex items-center gap-3 mb-8">
+        <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center text-xl shadow-md">
+          <i class="fa-brands fa-google-drive"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg leading-tight text-slate-800">DriveHub</h1>
+          <p class="text-xs text-slate-500">File Manager Pro</p>
+        </div>
+      </div>
+
+      <!-- Tombol Aksi Utama -->
+      <div class="space-y-2 mb-6">
+        <button onclick="openUploadModal()" class="w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-medium text-sm flex items-center justify-center gap-2 shadow-sm transition">
+          <i class="fa-solid fa-cloud-arrow-up"></i> Upload File
+        </button>
+        <button onclick="openNewFolderModal()" class="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-medium text-sm flex items-center justify-center gap-2 transition">
+          <i class="fa-solid fa-folder-plus"></i> Folder Baru
+        </button>
+      </div>
+
+      <!-- Filter Kategori -->
+      <nav class="space-y-1">
+        <p class="px-3 text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Filter Kategori</p>
+        <button onclick="setFilter('all')" id="filter-all" class="filter-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium bg-blue-50 text-blue-700 transition">
+          <i class="fa-solid fa-layer-group w-4"></i> Semua File
+        </button>
+        <button onclick="setFilter('folder')" id="filter-folder" class="filter-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 transition">
+          <i class="fa-solid fa-folder w-4 text-amber-500"></i> Folder
+        </button>
+        <button onclick="setFilter('document')" id="filter-document" class="filter-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 transition">
+          <i class="fa-solid fa-file-lines w-4 text-blue-500"></i> Dokumen
+        </button>
+        <button onclick="setFilter('image')" id="filter-image" class="filter-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 transition">
+          <i class="fa-solid fa-image w-4 text-emerald-500"></i> Gambar
+        </button>
+        <button onclick="setFilter('video')" id="filter-video" class="filter-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 transition">
+          <i class="fa-solid fa-video w-4 text-purple-500"></i> Video
+        </button>
+      </nav>
+    </div>
+
+    <!-- Info Penyimpanan -->
+    <div class="p-5 border-t border-slate-100 bg-slate-50">
+      <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-2">
+        <span><i class="fa-solid fa-hard-drive mr-1"></i> Penyimpanan</span>
+        <span id="storage-percent">0%</span>
+      </div>
+      <div class="w-full bg-slate-200 rounded-full h-2 mb-2 overflow-hidden">
+        <div id="storage-bar" class="bg-blue-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+      </div>
+      <p id="storage-text" class="text-xs text-slate-500">Memuat kuota...</p>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 flex flex-col h-full overflow-hidden">
+    <!-- Topbar -->
+    <header class="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between gap-4">
+      <!-- Search Bar -->
+      <div class="relative flex-1 max-w-xl">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+        <input type="text" id="searchInput" onkeypress="handleSearchKey(event)" placeholder="Cari file atau folder di seluruh Drive..." class="w-full pl-10 pr-20 py-2 bg-slate-100 border-transparent focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100 rounded-xl text-sm outline-none transition">
+        <button onclick="executeSearch()" class="absolute right-2 top-1/2 -translate-y-1/2 px-3 py-1 bg-white border border-slate-200 hover:bg-slate-50 text-xs font-medium rounded-lg text-slate-600 transition">Cari</button>
+      </div>
+
+      <!-- Tombol Mobile & Switch View -->
+      <div class="flex items-center gap-2">
+        <button onclick="openUploadModal()" class="md:hidden p-2 bg-blue-600 text-white rounded-lg text-sm" title="Upload">
+          <i class="fa-solid fa-upload"></i>
+        </button>
+        <button onclick="openNewFolderModal()" class="md:hidden p-2 bg-slate-100 text-slate-700 rounded-lg text-sm" title="Folder Baru">
+          <i class="fa-solid fa-folder-plus"></i>
+        </button>
+        <div class="bg-slate-100 p-1 rounded-lg flex items-center">
+          <button onclick="setViewMode('grid')" id="btn-grid" class="p-1.5 px-2.5 rounded-md text-sm bg-white shadow-sm text-blue-600 transition" title="Tampilan Grid">
+            <i class="fa-solid fa-border-all"></i>
+          </button>
+          <button onclick="setViewMode('list')" id="btn-list" class="p-1.5 px-2.5 rounded-md text-sm text-slate-500 hover:text-slate-700 transition" title="Tampilan List">
+            <i class="fa-solid fa-list"></i>
+          </button>
+        </div>
+        <button onclick="loadFolder(currentFolderId)" class="p-2 text-slate-500 hover:bg-slate-100 rounded-lg transition" title="Muat Ulang">
+          <i class="fa-solid fa-rotate-right"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Bar -->
+    <div class="px-6 py-3 bg-white border-b border-slate-100 flex items-center justify-between">
+      <div id="breadcrumb" class="flex items-center gap-2 text-sm font-medium text-slate-600 overflow-x-auto whitespace-nowrap">
+        <!-- Diisi via JS -->
+      </div>
+      <span id="item-count" class="text-xs text-slate-400 font-medium whitespace-nowrap ml-4">0 item</span>
+    </div>
+
+    <!-- Content Area -->
+    <div class="flex-1 overflow-y-auto p-6 relative">
+      <!-- Loader -->
+      <div id="loader" class="hidden absolute inset-0 bg-white/70 backdrop-blur-[1px] flex flex-col items-center justify-center z-10">
+        <div class="loader mb-3"></div>
+        <p class="text-sm font-medium text-slate-600">Memuat data Google Drive...</p>
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden flex flex-col items-center justify-center py-20 text-center">
+        <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center text-slate-400 text-2xl mb-4">
+          <i class="fa-regular fa-folder-open"></i>
+        </div>
+        <h3 class="text-slate-700 font-semibold mb-1">Tidak ada item ditemukan</h3>
+        <p class="text-sm text-slate-400">Folder ini kosong atau tidak sesuai dengan filter pencarian Anda.</p>
+      </div>
+
+      <!-- Container Grid / List -->
+      <div id="items-container"></div>
+    </div>
+  </main>
+
+  <!-- Modal Folder Baru -->
+  <div id="modal-folder" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl">
+      <h3 class="font-bold text-lg text-slate-800 mb-4">Buat Folder Baru</h3>
+      <input type="text" id="newFolderName" placeholder="Masukkan nama folder..." class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none mb-5">
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('modal-folder')" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-xl transition">Batal</button>
+        <button onclick="submitNewFolder()" id="btn-submit-folder" class="px-4 py-2 text-sm font-medium bg-blue-600 hover:bg-blue-700 text-white rounded-xl transition">Buat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Upload File -->
+  <div id="modal-upload" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
+      <h3 class="font-bold text-lg text-slate-800 mb-2">Upload File ke Folder Ini</h3>
+      <p class="text-xs text-slate-500 mb-4">Pilih file dari perangkat Anda untuk diunggah langsung ke Google Drive.</p>
+      
+      <div class="border-2 border-dashed border-slate-200 rounded-xl p-6 text-center hover:border-blue-400 transition mb-5 bg-slate-50">
+        <input type="file" id="fileInput" class="w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer">
+      </div>
+
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('modal-upload')" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-xl transition">Batal</button>
+        <button onclick="submitUpload()" id="btn-submit-upload" class="px-4 py-2 text-sm font-medium bg-blue-600 hover:bg-blue-700 text-white rounded-xl transition">Upload Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="fixed bottom-5 right-5 transform translate-y-20 opacity-0 transition-all duration-300 z-50 bg-slate-800 text-white px-4 py-3 rounded-xl shadow-lg text-sm flex items-center gap-2">
+    <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toast-msg">Berhasil!</span>
+  </div>
+
+  <script>
+    // State Aplikasi
+    let currentFolderId = 'root';
+    let folderHistory = [{ id: 'root', name: 'Drive Saya' }];
+    let allItems = [];
+    let currentFilter = 'all';
+    let viewMode = 'grid';
+
+    // Inisialisasi saat halaman dimuat
+    window.onload = function() {
+      loadStorageInfo();
+      loadFolder('root');
+    };
+
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toast');
+      const icon = document.getElementById('toast-icon');
+      document.getElementById('toast-msg').innerText = msg;
+      icon.className = isError ? 'fa-solid fa-circle-exclamation text-rose-400' : 'fa-solid fa-circle-check text-emerald-400';
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3000);
+    }
+
+    function setLoading(show) {
+      document.getElementById('loader').classList.toggle('hidden', !show);
+    }
+
+    function loadStorageInfo() {
+      google.script.run.withSuccessHandler(res => {
+        if (res.error) return;
+        document.getElementById('storage-percent').innerText = res.percentage + '%';
+        document.getElementById('storage-bar').style.width = res.percentage + '%';
+        document.getElementById('storage-text').innerText = `${res.usedFormatted} dari ${res.limitFormatted}`;
+      }).getStorageInfo();
+    }
+
+    function loadFolder(folderId, folderName = null, searchQuery = '') {
+      setLoading(true);
+      if (!searchQuery) {
+        currentFolderId = folderId;
+        if (folderId === 'root') {
+          folderHistory = [{ id: 'root', name: 'Drive Saya' }];
+        } else if (folderName) {
+          const existingIdx = folderHistory.findIndex(f => f.id === folderId);
+          if (existingIdx !== -1) {
+            folderHistory = folderHistory.slice(0, existingIdx + 1);
+          } else {
+            folderHistory.push({ id: folderId, name: folderName });
+          }
+        }
+        renderBreadcrumbs();
+      } else {
+        document.getElementById('breadcrumb').innerHTML = `
+          <button onclick="clearSearch()" class="text-blue-600 hover:underline flex items-center gap-1">
+            <i class="fa-solid fa-arrow-left"></i> Kembali
+          </button>
+          <span class="text-slate-300">/</span>
+          <span class="text-slate-700 font-semibold">Hasil pencarian: "${searchQuery}"</span>
+        `;
+      }
+
+      google.script.run
+        .withSuccessHandler(res => {
+          allItems = res.items;
+          renderItems();
+          setLoading(false);
+        })
+        .withFailureHandler(err => {
+          showToast(err.message, true);
+          setLoading(false);
+        })
+        .getDriveContents(folderId, searchQuery);
+    }
+
+    function renderBreadcrumbs() {
+      const container = document.getElementById('breadcrumb');
+      container.innerHTML = folderHistory.map((item, index) => {
+        const isLast = index === folderHistory.length - 1;
+        return `
+          ${index > 0 ? '<i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>' : ''}
+          <button onclick="loadFolder('${item.id}', '${item.name}')" class="${isLast ? 'text-slate-800 font-semibold' : 'text-slate-500 hover:text-blue-600'} transition flex items-center gap-1.5">
+            ${index === 0 ? '<i class="fa-solid fa-house text-xs"></i>' : ''}
+            ${item.name}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function handleSearchKey(e) {
+      if (e.key === 'Enter') executeSearch();
+    }
+
+    function executeSearch() {
+      const q = document.getElementById('searchInput').value.trim();
+      if (!q) return clearSearch();
+      loadFolder(currentFolderId, null, q);
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      loadFolder(currentFolderId);
+    }
+
+    function setFilter(category) {
+      currentFilter = category;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('bg-blue-50', 'text-blue-700');
+        btn.classList.add('text-slate-600');
+      });
+      const activeBtn = document.getElementById('filter-' + category);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-blue-50', 'text-blue-700');
+        activeBtn.classList.remove('text-slate-600');
+      }
+      renderItems();
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      const btnGrid = document.getElementById('btn-grid');
+      const btnList = document.getElementById('btn-list');
+      if (mode === 'grid') {
+        btnGrid.className = 'p-1.5 px-2.5 rounded-md text-sm bg-white shadow-sm text-blue-600 transition';
+        btnList.className = 'p-1.5 px-2.5 rounded-md text-sm text-slate-500 hover:text-slate-700 transition';
+      } else {
+        btnList.className = 'p-1.5 px-2.5 rounded-md text-sm bg-white shadow-sm text-blue-600 transition';
+        btnGrid.className = 'p-1.5 px-2.5 rounded-md text-sm text-slate-500 hover:text-slate-700 transition';
+      }
+      renderItems();
+    }
+
+    function getFileIcon(item) {
+      if (item.type === 'folder') return '<i class="fa-solid fa-folder text-amber-400"></i>';
+      if (item.category === 'image') return '<i class="fa-solid fa-file-image text-emerald-500"></i>';
+      if (item.category === 'video') return '<i class="fa-solid fa-file-video text-purple-500"></i>';
+      if (item.mimeType.includes('pdf')) return '<i class="fa-solid fa-file-pdf text-rose-500"></i>';
+      if (item.mimeType.includes('spreadsheet') || item.mimeType.includes('excel')) return '<i class="fa-solid fa-file-excel text-emerald-600"></i>';
+      if (item.mimeType.includes('document') || item.mimeType.includes('word')) return '<i class="fa-solid fa-file-word text-blue-600"></i>';
+      if (item.mimeType.includes('presentation')) return '<i class="fa-solid fa-file-powerpoint text-orange-500"></i>';
+      return '<i class="fa-solid fa-file text-slate-400"></i>';
+    }
+
+    function renderItems() {
+      const container = document.getElementById('items-container');
+      const emptyState = document.getElementById('empty-state');
+      const filtered = currentFilter === 'all' 
+        ? allItems 
+        : allItems.filter(item => item.category === currentFilter);
+
+      document.getElementById('item-count').innerText = `${filtered.length} item`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      if (viewMode === 'grid') {
+        container.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4';
+        container.innerHTML = filtered.map(item => `
+          <div class="group bg-white border border-slate-200 rounded-2xl p-4 hover:shadow-md hover:border-blue-300 transition flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div onclick="${item.type === 'folder' ? `loadFolder('${item.id}', '${escapeHtml(item.name)}')` : `window.open('${item.url}', '_blank')`}" class="w-11 h-11 rounded-xl bg-slate-50 flex items-center justify-center text-2xl cursor-pointer group-hover:scale-105 transition">
+                ${getFileIcon(item)}
+              </div>
+              <div class="flex items-center gap-1 opacity-80 group-hover:opacity-100">
+                ${item.type === 'file' ? `<a href="${item.downloadUrl}" target="_blank" class="p-1.5 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition" title="Unduh"><i class="fa-solid fa-download text-xs"></i></a>` : ''}
+                <button onclick="promptRename('${item.id}', '${item.type}', '${escapeHtml(item.name)}')" class="p-1.5 text-slate-400 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition" title="Ubah Nama"><i class="fa-solid fa-pen text-xs"></i></button>
+                <button onclick="confirmDelete('${item.id}', '${item.type}', '${escapeHtml(item.name)}')" class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition" title="Hapus"><i class="fa-solid fa-trash text-xs"></i></button>
+              </div>
+            </div>
+            <div onclick="${item.type === 'folder' ? `loadFolder('${item.id}', '${escapeHtml(item.name)}')` : `window.open('${item.url}', '_blank')`}" class="cursor-pointer">
+              <h4 class="font-semibold text-sm text-slate-800 truncate mb-1" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</h4>
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span>${item.sizeFormatted}</span>
+                <span>${item.lastUpdated.split(',')[0]}</span>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      } else {
+        container.className = 'bg-white border border-slate-200 rounded-2xl overflow-hidden';
+        container.innerHTML = `
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                  <th class="px-5 py-3">Nama</th>
+                  <th class="px-5 py-3">Ukuran</th>
+                  <th class="px-5 py-3">Terakhir Diubah</th>
+                  <th class="px-5 py-3 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-sm">
+                ${filtered.map(item => `
+                  <tr class="hover:bg-slate-50 transition group">
+                    <td class="px-5 py-3">
+                      <div onclick="${item.type === 'folder' ? `loadFolder('${item.id}', '${escapeHtml(item.name)}')` : `window.open('${item.url}', '_blank')`}" class="flex items-center gap-3 cursor-pointer">
+                        <span class="text-xl w-6 text-center">${getFileIcon(item)}</span>
+                        <span class="font-medium text-slate-700 group-hover:text-blue-600 truncate max-w-xs">${escapeHtml(item.name)}</span>
+                      </div>
+                    </td>
+                    <td class="px-5 py-3 text-slate-500 text-xs whitespace-nowrap">${item.sizeFormatted}</td>
+                    <td class="px-5 py-3 text-slate-500 text-xs whitespace-nowrap">${item.lastUpdated}</td>
+                    <td class="px-5 py-3 text-right whitespace-nowrap">
+                      ${item.type === 'file' ? `<a href="${item.downloadUrl}" target="_blank" class="p-1.5 text-slate-400 hover:text-blue-600 transition mr-1" title="Unduh"><i class="fa-solid fa-download"></i></a>` : ''}
+                      <button onclick="promptRename('${item.id}', '${item.type}', '${escapeHtml(item.name)}')" class="p-1.5 text-slate-400 hover:text-amber-600 transition mr-1" title="Ubah Nama"><i class="fa-solid fa-pen"></i></button>
+                      <button onclick="confirmDelete('${item.id}', '${item.type}', '${escapeHtml(item.name)}')" class="p-1.5 text-slate-400 hover:text-rose-600 transition" title="Hapus"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+    }
+
+    function escapeHtml(text) {
+      return text.replace(/[&<>"']/g, function(m) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m];
+      });
+    }
+
+    // --- Modal Controls ---
+    function openNewFolderModal() {
+      document.getElementById('newFolderName').value = '';
+      document.getElementById('modal-folder').classList.remove('hidden');
+      document.getElementById('newFolderName').focus();
+    }
+
+    function openUploadModal() {
+      document.getElementById('fileInput').value = '';
+      document.getElementById('modal-upload').classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    // --- Backend Actions ---
+    function submitNewFolder() {
+      const name = document.getElementById('newFolderName').value.trim();
+      if (!name) return showToast('Nama folder tidak boleh kosong!', true);
+
+      const btn = document.getElementById('btn-submit-folder');
+      btn.disabled = true; btn.innerText = 'Membuat...';
+
+      google.script.run
+        .withSuccessHandler(() => {
+          btn.disabled = false; btn.innerText = 'Buat';
+          closeModal('modal-folder');
+          showToast('Folder berhasil dibuat!');
+          loadFolder(currentFolderId);
+        })
+        .withFailureHandler(err => {
+          btn.disabled = false; btn.innerText = 'Buat';
+          showToast(err.message, true);
+        })
+        .createNewFolder(currentFolderId, name);
+    }
+
+    function submitUpload() {
+      const fileInput = document.getElementById('fileInput');
+      if (fileInput.files.length === 0) return showToast('Pilih file terlebih dahulu!', true);
+
+      const file = fileInput.files[0];
+      const reader = new FileReader();
+      const btn = document.getElementById('btn-submit-upload');
+      btn.disabled = true; btn.innerText = 'Mengunggah...';
+
+      reader.onload = function(e) {
+        google.script.run
+          .withSuccessHandler(() => {
+            btn.disabled = false; btn.innerText = 'Upload Sekarang';
+            closeModal('modal-upload');
+            showToast('File berhasil diunggah!');
+            loadFolder(currentFolderId);
+            loadStorageInfo();
+          })
+          .withFailureHandler(err => {
+            btn.disabled = false; btn.innerText = 'Upload Sekarang';
+            showToast(err.message, true);
+          })
+          .uploadFile(currentFolderId, e.target.result, file.name, file.type);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function promptRename(id, type, oldName) {
+      const newName = prompt(`Ubah nama ${type === 'folder' ? 'folder' : 'file'}:`, oldName);
+      if (!newName || newName.trim() === '' || newName === oldName) return;
+
+      setLoading(true);
+      google.script.run
+        .withSuccessHandler(() => {
+          showToast('Nama berhasil diubah!');
+          loadFolder(currentFolderId);
+        })
+        .withFailureHandler(err => {
+          showToast(err.message, true);
+          setLoading(false);
+        })
+        .renameItem(id, type, newName.trim());
+    }
+
+    function confirmDelete(id, type, name) {
+      if (!confirm(`Pindahkan "${name}" ke Sampah (Trash)?`)) return;
+
+      setLoading(true);
+      google.script.run
+        .withSuccessHandler(() => {
+          showToast('Item dipindahkan ke Sampah!');
+          loadFolder(currentFolderId);
+          loadStorageInfo();
+        })
+        .withFailureHandler(err => {
+          showToast(err.message, true);
+          setLoading(false);
+        })
+        .deleteItem(id, type);
+    }
+  </script>
+</body>
+</html>
